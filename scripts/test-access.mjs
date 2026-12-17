@@ -56,8 +56,8 @@ try {
   await sql(`reset role;
     alter table auth.users add column email text, add column email_confirmed_at timestamptz;
     update auth.users set email=id::text || '@example.test', email_confirmed_at=now();`);
-  await sql(await readFile(new URL("../supabase/migrations/20261217220000_patient_directory.sql", import.meta.url), "utf8"));
-  await sql(await readFile(new URL("../supabase/migrations/20261217220100_invite_registration.sql", import.meta.url), "utf8"));
+  await sql(await readFile(new URL("../supabase/migrations/20261217215137_patient_directory.sql", import.meta.url), "utf8"));
+  await sql(await readFile(new URL("../supabase/migrations/20261217215143_invite_registration.sql", import.meta.url), "utf8"));
   const asUser = async user => sql(`reset role; set role authenticated; set request.jwt.claim.sub = '${user}'`);
   const scalar = async query => (await db.query(query)).rows[0].value;
   await sql("set role anon");
