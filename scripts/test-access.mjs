@@ -22,7 +22,7 @@ try {
     grant usage on schema auth to authenticated;
     insert into auth.users values ('${t}'), ('${u}'), ('${p}'), ('${q}'), ('${r}'), ('${other}');
   `);
-  await sql(await readFile(new URL("../supabase/migrations/20261217000100_practices.sql", import.meta.url), "utf8"));
+  await sql(await readFile(new URL("../supabase/migrations/20261217204503_practices.sql", import.meta.url), "utf8"));
   await sql(`
     insert into practices values ('${a}','A'), ('${b}','B');
     insert into practice_memberships values

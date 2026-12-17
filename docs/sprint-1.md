@@ -21,6 +21,12 @@ Non collegare lo Sprint a questo progetto nella configurazione attuale. Preferir
 - **Visibilità** · Un utente legge solo le proprie appartenenze, gli studi corrispondenti e le assegnazioni di cui fa parte. Nessuna lettura anonima o modifica diretta dal client. La rimozione dell’appartenenza elimina le relative assegnazioni in quello studio. Non sono presenti cartelle cliniche.
 - **Futuro** · Ogni nuova tabella clinica dovrà vincolare lo studio insieme al percorso e verificare l’assegnazione attiva. Le bozze manuali e assistite condivideranno il flusso di approvazione. La knowledge base rimane separata.
 
+## Produzione
+
+L’area riservata usa il progetto Supabase dedicato `rehab` (Francoforte). Vercel riceve solo `SUPABASE_URL` e `SUPABASE_PUBLISHABLE_KEY` in produzione. La migrazione iniziale è `20261217204503_practices.sql`. Per i successivi aggiornamenti verificare il riferimento del progetto e confrontare la cronologia prima di applicare migrazioni.
+
+Non caricare account o credenziali di prova su Vercel. Il comando di preparazione degli account è riservato allo stack locale.
+
 ## Avvio locale con dati fittizi
 
 Servono Docker e Node 24. Dalla radice del progetto eseguire in ordine
