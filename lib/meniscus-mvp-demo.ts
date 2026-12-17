@@ -66,6 +66,7 @@ export type MeniscusPlan = {
   createdAt: string;
   publishedAt: string | null;
   effectiveFrom: string;
+  sessionDays?: number[]; // Offsets from effectiveFrom, starting at zero.
   approvedBy: string;
 };
 
@@ -146,7 +147,7 @@ export const meniscusPlanTemplate: MeniscusPlan = {
   ],
   createdAt: "2026-10-15T09:00:00+02:00",
   publishedAt: null,
-  effectiveFrom: "2026-10-19",
+  effectiveFrom: "",
   approvedBy: ""
 };
 
@@ -255,14 +256,4 @@ export const mockMeniscusMilestones = [
     detail: "Test di forza e funzione, tolleranza al carico e via libera del team clinico.",
     status: "future" as const
   }
-];
-
-export const mockWeek = [
-  { date: "2026-10-19", day: "Lun", status: "scheduled" as const },
-  { date: "2026-10-20", day: "Mar", status: "rest" as const },
-  { date: "2026-10-21", day: "Mer", status: "scheduled" as const },
-  { date: "2026-10-22", day: "Gio", status: "rest" as const },
-  { date: "2026-10-23", day: "Ven", status: "scheduled" as const },
-  { date: "2026-10-24", day: "Sab", status: "scheduled" as const },
-  { date: "2026-10-25", day: "Dom", status: "rest" as const }
 ];
