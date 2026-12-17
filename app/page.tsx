@@ -10,7 +10,7 @@ export default function Home() {
             <span className="brand-mark"><Activity aria-hidden="true" size={22} /></span>
             <span>RE.HAB</span>
           </Link>
-          <span className="pill green">Demo MVP</span>
+          <Link className="button ghost" href="/area" prefetch={false}>Area riservata</Link>
         </header>
 
         <section className="hero">

@@ -1,0 +1,36 @@
+project_id = "rehab-sprint1"
+
+[api]
+port = 56321
+schemas = ["public"]
+
+[db]
+port = 56322
+shadow_port = 56320
+major_version = 17
+
+[db.seed]
+enabled = false
+
+[auth]
+site_url = "http://localhost:3000"
+enable_signup = false
+enable_anonymous_sign_ins = false
+
+[studio]
+enabled = false
+
+[storage]
+enabled = false
+
+[analytics]
+enabled = false
+
+[realtime]
+enabled = false
+
+[edge_runtime]
+enabled = false
+
+[local_smtp]
+enabled = false

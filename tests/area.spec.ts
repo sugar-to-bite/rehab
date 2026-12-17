@@ -1,0 +1,42 @@
+import { expect, test } from "@playwright/test";
+import { existsSync, readFileSync } from "node:fs";
+
+test("le pagine riservate non sono accessibili senza sessione", async ({ page }) => {
+  for (const path of ["/area", "/area/00000000-0000-4000-8000-000000000001"]) {
+    await page.goto(path);
+    await expect(page).toHaveURL(/\/area\/accesso$/);
+    await expect(page.getByRole("heading", { name: "I tuoi studi" })).toHaveCount(0);
+  }
+  await page.getByRole("link", { name: /Apri la demo/ }).click();
+  await expect(page.getByRole("button", { name: "Fisioterapista" })).toBeVisible();
+});
+
+if (existsSync(".local-accounts.json")) {
+  const accounts = JSON.parse(readFileSync(".local-accounts.json","utf8"));
+  for (const role of ["therapist", "patient"]) {
+    test("accesso e isolamento dello studio · " + role, async ({page}) => {
+      const therapist = role === "therapist";
+      await page.goto("/area/accesso");
+      await page.getByLabel("Email").fill(accounts[role].email);
+      await page.getByLabel("Password").fill(accounts[role].password);
+      await page.getByRole("button",{name:"Accedi"}).click();
+      await expect(page.getByRole("heading",{name:"I tuoi studi"})).toBeVisible();
+      await expect(page.getByText(/Studio Bosco/)).toHaveCount(therapist ? 1 : 0);
+      await page.getByText(/Studio Aurora/).click();
+      await expect(page.getByRole("heading", { name: "Studio Aurora" })).toBeVisible();
+      await page.reload();
+      await expect(page.getByText(therapist ? "Pazienti assegnati · 1" : "Fisioterapisti associati · 1")).toBeVisible();
+      await page.goto("/area/" + accounts.second);
+      if (therapist) await expect(page.getByText("Pazienti assegnati · 0")).toBeVisible();
+      else {
+        await expect(page.getByText(/404/)).toBeVisible();
+        await expect(page.getByText(/Studio Bosco/)).toHaveCount(0);
+      }
+      await page.goto("/area");
+      await page.getByRole("button",{name:"Esci"}).click();
+      await expect(page).toHaveURL(/\/area\/accesso$/);
+      await page.goto("/area");
+      await expect(page).toHaveURL(/\/area\/accesso$/);
+    });
+  }
+}
