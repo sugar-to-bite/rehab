@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { requireUser } from "@/lib/auth/server";
 import { logout } from "../actions";
+import { Directory, type Card } from "./directory";
 
 export default async function Studio({ params }: { params: Promise<{ studio: string }> }) {
   const { db, user } = await requireUser();
@@ -13,6 +14,10 @@ export default async function Studio({ params }: { params: Promise<{ studio: str
   if (error) throw new Error("Studio non disponibile");
   if (!membership) notFound();
   const therapist = membership.role === "therapist";
+  const cards = therapist ? await db.from("patient_cards")
+    .select("id,full_name,email,archived,patient_id,expires_at")
+    .eq("practice_id",studio).eq("therapist_id",user.id)
+    .order("full_name").returns<Card[]>() : null;
   const result = await db.from("care_assignments").select("practice_id", { count: "exact", head: true })
     .eq("practice_id", studio).eq(therapist ? "therapist_id" : "patient_id", user.id);
   return <>
@@ -20,6 +25,8 @@ export default async function Studio({ params }: { params: Promise<{ studio: str
     <h1>{membership.practices.name}</h1>
     {result.error ? <p role="alert">Assegnazioni non disponibili.</p> :
       <p>{therapist ? "Pazienti assegnati" : "Fisioterapisti associati"} · {result.count}</p>}
+    {cards && (cards.error ? <p role="alert">Elenco pazienti non disponibile.</p> :
+      <Directory cards={cards.data} studio={studio} now={new Date().getTime()} />)}
     <Link className="button" href="/area">Tutti gli studi</Link>
     <form action={logout}><button className="button ghost">Esci</button></form>
   </>;

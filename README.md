@@ -6,6 +6,8 @@ La prima versione contiene una demo navigabile del percorso post-operatorio del 
 
 L’[area riservata dello Sprint 1](docs/sprint-1.md) è separata dalla demo. Supporta autenticazione, più studi e assegnazioni tra professionisti e pazienti. Per provarla con account fittizi segui la guida locale.
 
+Lo [Sprint 2](docs/sprint-2.md) aggiunge la dashboard del fisioterapista, la gestione dei pazienti e gli inviti tramite link e QR. La guida descrive anche come confermare la registrazione nella posta di prova locale.
+
 ## Avvio locale
 
 ```bash
