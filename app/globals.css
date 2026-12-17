@@ -281,6 +281,19 @@ p {
   line-height: 1.5;
 }
 
+.schedule-days {
+  grid-column: 1 / -1;
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+}
+
+.schedule-days .check-row {
+  min-height: 44px;
+  align-items: center;
+  cursor: pointer;
+}
+
 .check-row input {
   margin-top: 4px;
 }

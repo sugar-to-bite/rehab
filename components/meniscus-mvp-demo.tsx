@@ -25,7 +25,6 @@ import {
   initialMeniscusDemoState,
   meniscusPlanTemplate,
   mockMeniscusMilestones,
-  mockWeek,
   type MeniscusClinicalRecord,
   type MeniscusDemoState,
   type MeniscusExerciseFeedback,
@@ -124,6 +123,22 @@ function clonePlan(plan: MeniscusPlan) {
   return JSON.parse(JSON.stringify(plan)) as MeniscusPlan;
 }
 
+const difficultyLabels = { easy: "Facile", adequate: "Adeguata", hard: "Difficile" };
+const exampleDays = [0, 2, 4, 5];
+
+function planWeek(plan: MeniscusPlan) {
+  const start = new Date(`${plan.effectiveFrom}T12:00:00`);
+  return Array.from({ length: 7 }, (_, offset) => {
+    const date = new Date(start);
+    date.setDate(start.getDate() + offset);
+    return {
+      date,
+      label: date.toLocaleDateString("it-IT", { weekday: "short", day: "numeric", month: "short" }),
+      scheduled: (plan.sessionDays ?? exampleDays).includes(offset)
+    };
+  });
+}
+
 function formatDate(value: string) {
   return new Intl.DateTimeFormat("it-IT", {
     day: "2-digit",
@@ -163,14 +178,13 @@ export function MeniscusMvpDemo() {
   const [fatigue, setFatigue] = useState(0);
   const [sessionNote, setSessionNote] = useState("");
   const [message, setMessage] = useState("");
+  const [storageReady, setStorageReady] = useState(false);
 
   useEffect(() => {
-    const saved = window.localStorage.getItem(MENISCUS_DEMO_STORAGE_KEY);
-
-    if (!saved) return;
-
     const frame = window.requestAnimationFrame(() => {
       try {
+        const saved = window.localStorage.getItem(MENISCUS_DEMO_STORAGE_KEY);
+        if (!saved) return;
         const next = JSON.parse(saved) as MeniscusDemoState;
         setState(next);
         setClinicalDraft(next.clinicalRecord);
@@ -178,6 +192,8 @@ export function MeniscusMvpDemo() {
         setExerciseFeedbacks(next.publishedPlan ? buildExerciseFeedbacks(next.publishedPlan) : []);
       } catch {
         window.localStorage.removeItem(MENISCUS_DEMO_STORAGE_KEY);
+      } finally {
+        setStorageReady(true);
       }
     });
 
@@ -185,8 +201,9 @@ export function MeniscusMvpDemo() {
   }, []);
 
   useEffect(() => {
+    if (!storageReady) return;
     window.localStorage.setItem(MENISCUS_DEMO_STORAGE_KEY, JSON.stringify(state));
-  }, [state]);
+  }, [state, storageReady]);
 
   const pendingFeedbackCount = state.feedbacks.length;
   const latestFeedback = state.feedbacks[0];
@@ -220,7 +237,7 @@ export function MeniscusMvpDemo() {
     }));
     setClinicalDraft(nextRecord);
     setClinicalEditing(false);
-    setMessage("Scheda clinica mock aggiornata.");
+    setMessage("Scheda clinica aggiornata.");
   }
 
   function updateClinicalField(section: string, field: string, value: string) {
@@ -234,6 +251,7 @@ export function MeniscusMvpDemo() {
   }
 
   function updatePlanExercise(index: number, field: "sets" | "reps" | "instructions", value: string) {
+    setApprovalChecked(false);
     setPlanDraft((current) => ({
       ...current,
       exercises: current.exercises.map((exercise, exerciseIndex) =>
@@ -246,7 +264,9 @@ export function MeniscusMvpDemo() {
 
   function startPlanCreation() {
     planActionTriggerRef.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
-    setPlanDraft(clonePlan(meniscusPlanTemplate));
+    const today = new Date();
+    today.setMinutes(today.getMinutes() - today.getTimezoneOffset());
+    setPlanDraft({ ...clonePlan(meniscusPlanTemplate), effectiveFrom: today.toISOString().slice(0, 10), sessionDays: exampleDays });
     setPlanEditorMode("create");
     setApprovalChecked(false);
   }
@@ -296,7 +316,9 @@ export function MeniscusMvpDemo() {
     setPlanDraft(nextPlan);
     setPlanEditorMode("closed");
     setApprovalChecked(false);
-    setMessage("Bozza salvata. Il piano non è ancora visibile al paziente.");
+    setMessage(state.publishedPlan
+      ? "Revisione salvata in bozza. Il paziente continua a vedere la versione pubblicata."
+      : "Bozza salvata. Il piano non è ancora visibile al paziente.");
     if (shouldRestoreFocus) {
       window.requestAnimationFrame(() => planActionTriggerRef.current?.focus());
     }
@@ -310,8 +332,7 @@ export function MeniscusMvpDemo() {
       status: "published",
       createdAt: planToPublish.createdAt || new Date().toISOString(),
       approvedBy: "Dott.ssa Giulia Bianchi",
-      publishedAt: new Date().toISOString(),
-      effectiveFrom: "2026-10-19"
+      publishedAt: new Date().toISOString()
     };
 
     setState((current) => ({
@@ -326,7 +347,7 @@ export function MeniscusMvpDemo() {
           title: current.publishedPlan ? "Revisione del piano approvata e pubblicata" : "Piano iniziale approvato e pubblicato",
           detail: current.publishedPlan
             ? `Pubblicata la versione ${nextPlan.version} del piano.`
-            : "Avviato il percorso RE.HAB con decorrenza 19 ottobre 2026."
+            : `Avviato il percorso RE.HAB dal ${formatDate(nextPlan.effectiveFrom)}.`
         },
         ...current.planLog
       ]
@@ -373,7 +394,7 @@ export function MeniscusMvpDemo() {
     };
 
     setState((current) => ({ ...current, feedbacks: [feedback, ...current.feedbacks] }));
-    setMessage("Feedback mock inviato. Ora è visibile al fisioterapista.");
+    setMessage("Feedback inviato. Ora è visibile al fisioterapista.");
   }
 
   function resetDemo() {
@@ -408,7 +429,7 @@ export function MeniscusMvpDemo() {
           <ShieldCheck size={20} aria-hidden="true" />
           <div>
             <strong>Demo con dati e piano fittizi</strong>
-            <span>Nessun contenuto clinico è generato dalla KB. Il primo piano viene preparato e approvato manualmente dal fisioterapista.</span>
+            <span>Il fisioterapista prepara e approva manualmente ogni versione del piano.</span>
           </div>
         </div>
 
@@ -467,7 +488,7 @@ export function MeniscusMvpDemo() {
                   onExerciseChange={updatePlanExercise}
                   onPublish={publishPlanFromCreation}
                   onSave={savePlanDraft}
-                  onUpdate={setPlanDraft}
+                  onUpdate={plan => { setPlanDraft(plan); setApprovalChecked(false); }}
                 />
               ) : null}
               {therapistSection === "clinical" ? (
@@ -554,7 +575,7 @@ export function MeniscusMvpDemo() {
             {patientSection === "plan" ? (
               patientPlan ? <PatientPlan plan={patientPlan} publishedSummary={publishedSummary} /> : <PatientWaitingForPlan />
             ) : null}
-            {patientSection === "calendar" && patientPlan ? <WeekCalendar /> : null}
+            {patientSection === "calendar" && patientPlan ? <WeekCalendar plan={patientPlan} /> : null}
             {patientSection === "calendar" && !patientPlan ? <PatientWaitingForPlan /> : null}
           </section>
         )}
@@ -648,29 +669,30 @@ function PlanInfoPanel({
   return (
     <section className="panel plan-editor-panel">
       <div className="panel-header">
-        <div><p className="eyebrow">Primo piano RE.HAB</p><h2>Informazioni generali</h2></div>
+        <div><p className="eyebrow">Piano RE.HAB</p><h2>Informazioni generali</h2></div>
         {editing ? (
           <div className="actions compact"><button className="button ghost" onClick={onCancel} type="button">Annulla</button><button className="button primary" onClick={onSave} type="button"><Save size={17} /> Salva bozza</button></div>
         ) : (
           <div className="actions compact"><span className={published ? "pill green" : hasPublishedPlan ? "pill blue" : "pill amber"}>{published ? `Piano v${plan.version} attivo` : hasPublishedPlan ? "Revisione in bozza" : "Bozza non pubblicata"}</span><button className="button" onClick={onEdit} type="button"><Pencil size={16} /> Modifica</button></div>
         )}
       </div>
-      <div className="source-note"><strong>Contenuto dimostrativo.</strong> È il primo piano del paziente: viene preparato manualmente e non è generato dalla KB.</div>
+      <div className="source-note"><strong>Contenuto dimostrativo.</strong> I dati iniziali sono esempi modificabili.</div>
       {editing ? (
         <PlanInfoFields draft={draft} onUpdate={onUpdate} />
       ) : (
         <div className="plan-read-grid">
+          <div className="read-value wide"><span>Sessioni della prima settimana dal {formatDate(visiblePlan.effectiveFrom)}</span><strong>{planWeek(visiblePlan).filter(day => day.scheduled).map(day => day.label).join(" · ")}</strong></div>
           <div className="read-value"><span>Fase iniziale</span><strong>{visiblePlan.phase}</strong></div>
           <div className="read-value"><span>Obiettivo del piano</span><strong>{visiblePlan.objective}</strong></div>
           <div className="read-value wide"><span>Restrizioni approvate</span><ul className="restriction-list">{visiblePlan.restrictions.map((restriction) => <li key={restriction}>{restriction}</li>)}</ul></div>
         </div>
       )}
       {!editing && published ? (
-        <div className="form-success"><strong>Piano iniziale pubblicato.</strong> Il paziente può vedere piano, calendario e sessioni.</div>
+        <div className="form-success"><strong>Piano v{plan.version} pubblicato.</strong> Il paziente può vedere piano, calendario e sessioni.</div>
       ) : null}
       {!editing && !published ? (
         <div className="approval-box">
-          <label className="check-row"><input checked={approvalChecked} onChange={(event) => onApprovalChange(event.target.checked)} type="checkbox" /><span><strong>Ho verificato quadro clinico, restrizioni ed esercizi</strong><br /><span className="muted">Con questa approvazione inizia il primo percorso RE.HAB del paziente.</span></span></label>
+          <label className="check-row"><input checked={approvalChecked} onChange={(event) => onApprovalChange(event.target.checked)} type="checkbox" /><span><strong>Ho verificato quadro clinico, restrizioni ed esercizi</strong><br /><span className="muted">{hasPublishedPlan ? "La nuova versione sostituirà quella attualmente visibile al paziente." : "Il piano diventerà visibile al paziente."}</span></span></label>
           <button className="button primary" disabled={!approvalChecked} onClick={onPublish} type="button"><CheckCircle2 size={18} /> Approva e pubblica</button>
         </div>
       ) : null}
@@ -715,12 +737,7 @@ function WeeklyExercisesPanel({
           <div className="actions compact"><span className={plan.status === "published" ? "pill green" : hasPublishedPlan ? "pill blue" : "pill amber"}>{plan.status === "published" ? "Approvati" : hasPublishedPlan ? "Revisione in bozza" : "Bozza non pubblicata"}</span><button className="button" onClick={onEdit} type="button"><Pencil size={16} /> Modifica</button></div>
         )}
       </div>
-      <div className="source-note"><strong>Proposta mock dichiarata.</strong> Mostra come in futuro verranno considerati quadro clinico, informazioni iniziali e feedback. La logica clinica di generazione non è ancora implementata.</div>
-      <div className="plan-input-summary">
-        <span><strong>Quadro clinico</strong> dolore 2–4/10, flessione 82°, lieve versamento</span>
-        <span><strong>Contesto</strong> 20 minuti, 5 giorni/settimana, attrezzatura domestica</span>
-        <span><strong>Feedback precedenti</strong> nessuno: primo piano del percorso</span>
-      </div>
+      <div className="source-note"><strong>Esercizi dimostrativi.</strong> Verifica dosaggio e istruzioni prima di pubblicare.</div>
       <div className="plan-exercise-editor-list">
         {visiblePlan.exercises.map((exercise, index) => (
           <article className="plan-exercise-editor" key={exercise.id}>
@@ -768,7 +785,7 @@ function PlanCreationDialog({
     <dialog aria-labelledby="create-plan-title" className="plan-creation-dialog" onCancel={(event) => { event.preventDefault(); onCancel(); }} ref={dialogRef}>
       <section className="plan-creation-editor">
         <div className="panel-header">
-          <div><p className="eyebrow">Nuovo piano RE.HAB</p><h2 id="create-plan-title">Crea il primo piano</h2><p className="muted">Rivedi i dati precompilati, poi salva la bozza.</p></div>
+          <div><p className="eyebrow">Nuovo piano RE.HAB</p><h2 id="create-plan-title">Crea il primo piano</h2><p className="muted">Rivedi i dati precompilati, poi salva la bozza o approva e pubblica.</p></div>
           <div className="actions compact"><span className="pill amber">Non visibile al paziente</span><button aria-label="Chiudi creazione piano" className="icon-button" onClick={onCancel} type="button"><X size={20} /></button></div>
         </div>
         <div className="editor-section-heading"><span>1</span><div><h3>Informazioni del piano</h3><p>Obiettivo clinico e restrizioni da rispettare.</p></div></div>
@@ -794,6 +811,27 @@ function PlanCreationDialog({
 function PlanInfoFields({ draft, onUpdate }: { draft: MeniscusPlan; onUpdate: (plan: MeniscusPlan) => void }) {
   return (
     <div className="field-grid">
+      <div className="field wide">
+        <label htmlFor="plan-start">Inizio della settimana</label>
+        <input id="plan-start" type="date" value={draft.effectiveFrom} onChange={event => {
+          if (event.target.value) onUpdate({ ...draft, effectiveFrom: event.target.value });
+        }} />
+      </div>
+      <fieldset className="schedule-days wide">
+        <legend>Giorni di esercizio · seleziona almeno un giorno</legend>
+        <div className="pill-row">
+          {planWeek(draft).map(({ label, scheduled }, index) => {
+            const days = draft.sessionDays ?? exampleDays;
+            return (
+              <label className="check-row" key={index}>
+                <input type="checkbox" checked={scheduled} disabled={scheduled && days.length === 1}
+                  onChange={() => onUpdate({ ...draft, sessionDays: scheduled ? days.filter(day => day !== index) : [...days, index] })} />
+                {label}
+              </label>
+            );
+          })}
+        </div>
+      </fieldset>
       <div className="field"><label htmlFor="plan-phase">Fase iniziale</label><input id="plan-phase" onChange={(event) => onUpdate({ ...draft, phase: event.target.value })} value={draft.phase} /></div>
       <div className="field"><label htmlFor="plan-objective">Obiettivo del piano</label><input id="plan-objective" onChange={(event) => onUpdate({ ...draft, objective: event.target.value })} value={draft.objective} /></div>
       <div className="field wide"><label htmlFor="plan-restrictions">Restrizioni approvate (una per riga)</label><textarea id="plan-restrictions" onChange={(event) => onUpdate({ ...draft, restrictions: event.target.value.split("\n") })} value={draft.restrictions.join("\n")} /></div>
@@ -838,7 +876,7 @@ function ProgressPanel() {
         ))}
       </div>
       <div className="evidence-note">
-        <strong>Riferimenti per il mock</strong>
+        <strong>Riferimenti della demo</strong>
         <a href="https://www.massgeneral.org/assets/MGH/pdf/orthopaedics/sports-medicine/physical-therapy/rehabilitation-protocol-for-meniscus-repair.pdf" rel="noreferrer" target="_blank">Mass General Brigham · protocollo riabilitativo dopo riparazione meniscale</a>
         <span>Il dato sul fumo è raccolto come fattore contestuale; la letteratura specifica sul menisco non è uniforme.</span>
       </div>
@@ -866,7 +904,7 @@ function TherapistFeedbackPanel({ feedbacks }: { feedbacks: MeniscusDemoState["f
   return (
     <section className="panel">
       <div className="panel-header"><div><p className="eyebrow">Da controllare</p><h2>Feedback di Marco</h2></div><span className="pill coral">{feedbacks.length} ricevuti</span></div>
-      {feedbacks.length === 0 ? <div className="empty-state"><Activity size={28} /><strong>Nessun feedback ancora</strong><span>Passa alla vista paziente e completa la sessione mock.</span></div> : (
+      {feedbacks.length === 0 ? <div className="empty-state"><Activity size={28} /><strong>Nessun feedback ancora</strong><span>Passa alla vista paziente e completa la sessione dimostrativa.</span></div> : (
         <div className="feedback-session-list">
           {feedbacks.map((feedback) => (
             <article className="feedback-session" key={feedback.id}>
@@ -874,7 +912,7 @@ function TherapistFeedbackPanel({ feedbacks }: { feedbacks: MeniscusDemoState["f
               {feedback.exercises.map((exercise) => (
                 <div className="feedback-exercise-row" key={exercise.exerciseId}>
                   <div><strong>{exercise.exerciseName}</strong><span>{exercise.outcome === "completed" ? "Completato" : exercise.outcome === "partial" ? "Parziale" : "Saltato"}</span></div>
-                  <div className="pill-row"><span className="pill">dolore {exercise.painDuring}/10</span><span className="pill">{exercise.difficulty}</span></div>
+                  <div className="pill-row"><span className="pill">dolore {exercise.painDuring}/10</span><span className="pill">{difficultyLabels[exercise.difficulty]}</span></div>
                   {exercise.reason || exercise.note ? <p>{[exercise.reason, exercise.note].filter(Boolean).join(" · ")}</p> : null}
                 </div>
               ))}
@@ -919,7 +957,7 @@ function PatientSession({
 }) {
   return (
     <section className="patient-demo-stack">
-      <div className="mobile-card today-card"><p className="eyebrow">Sessione mock</p><h2>Attivazione e mobilità</h2><p className="muted">Compila un feedback per ogni esercizio. Piano v{plan.version}.</p></div>
+      <div className="mobile-card today-card"><p className="eyebrow">Sessione dimostrativa</p><h2>Attivazione e mobilità</h2><p className="muted">Compila un feedback per ogni esercizio. Piano v{plan.version}.</p></div>
       {feedbacks.map((feedback, index) => {
         const exercise = plan.exercises.find((item) => item.id === feedback.exerciseId);
         if (!exercise) return null;
@@ -934,7 +972,7 @@ function PatientSession({
           </article>
         );
       })}
-      <section className="mobile-card session-summary-form"><h2>Fine sessione</h2><div className="field-grid"><div className="field"><label htmlFor="session-pain">Dolore dopo</label><select id="session-pain" onChange={(event) => onPainAfterChange(Number(event.target.value))} value={painAfter}>{Array.from({ length: 11 }, (_, value) => <option key={value} value={value}>{value}/10</option>)}</select></div><div className="field"><label htmlFor="session-fatigue">Fatica</label><select id="session-fatigue" onChange={(event) => onFatigueChange(Number(event.target.value))} value={fatigue}>{Array.from({ length: 11 }, (_, value) => <option key={value} value={value}>{value}/10</option>)}</select></div></div><div className="field"><label htmlFor="session-swelling">Gonfiore rispetto all'inizio</label><select id="session-swelling" onChange={(event) => onSwellingChange(event.target.value as "less" | "same" | "more")} value={swelling}><option value="less">Ridotto</option><option value="same">Invariato</option><option value="more">Aumentato</option></select></div><div className="field"><label htmlFor="session-note">Nota opzionale</label><textarea id="session-note" onChange={(event) => onNoteChange(event.target.value)} value={note} /></div><button className="button primary" onClick={onSubmit} type="button"><Save size={18} /> {hasSubmitted ? "Invia un nuovo feedback mock" : "Invia feedback"}</button></section>
+      <section className="mobile-card session-summary-form"><h2>Fine sessione</h2><div className="field-grid"><div className="field"><label htmlFor="session-pain">Dolore dopo</label><select id="session-pain" onChange={(event) => onPainAfterChange(Number(event.target.value))} value={painAfter}>{Array.from({ length: 11 }, (_, value) => <option key={value} value={value}>{value}/10</option>)}</select></div><div className="field"><label htmlFor="session-fatigue">Fatica</label><select id="session-fatigue" onChange={(event) => onFatigueChange(Number(event.target.value))} value={fatigue}>{Array.from({ length: 11 }, (_, value) => <option key={value} value={value}>{value}/10</option>)}</select></div></div><div className="field"><label htmlFor="session-swelling">Gonfiore rispetto all'inizio</label><select id="session-swelling" onChange={(event) => onSwellingChange(event.target.value as "less" | "same" | "more")} value={swelling}><option value="less">Ridotto</option><option value="same">Invariato</option><option value="more">Aumentato</option></select></div><div className="field"><label htmlFor="session-note">Nota opzionale</label><textarea id="session-note" onChange={(event) => onNoteChange(event.target.value)} value={note} /></div><button className="button primary" onClick={onSubmit} type="button"><Save size={18} /> {hasSubmitted ? "Invia un nuovo feedback" : "Invia feedback"}</button></section>
     </section>
   );
 }
@@ -948,7 +986,7 @@ function PatientPlan({ plan, publishedSummary }: { plan: MeniscusPlan; published
     <section className="patient-demo-stack">
       <div className="mobile-card patient-plan-hero"><p className="eyebrow">Il mio piano · {publishedSummary}</p><h2>{plan.phase}</h2><p>{plan.objective}</p></div>
       <div className="mobile-card"><h3>Restrizioni approvate</h3><ul className="restriction-list">{plan.restrictions.map((restriction) => <li key={restriction}>{restriction}</li>)}</ul></div>
-      <div className="mobile-card"><div className="panel-header"><h3>Avvio del percorso</h3><span className="pill green">Dal {formatDate(plan.effectiveFrom)}</span></div><p>Questo è il tuo primo piano RE.HAB.</p><p className="muted">Approvato da {plan.approvedBy}</p></div>
+      <div className="mobile-card"><div className="panel-header"><h3>Piano v{plan.version}</h3><span className="pill green">Dal {formatDate(plan.effectiveFrom)}</span></div><p className="muted">Approvato da {plan.approvedBy}</p></div>
       {plan.exercises.map((exercise) => <article className="mobile-card" key={exercise.id}><div className="panel-header"><h3>{exercise.name}</h3><span className="pill">{exercise.sets} × {exercise.reps}</span></div><p>{exercise.instructions}</p></article>)}
     </section>
   );
@@ -963,8 +1001,26 @@ function PatientWaitingForPlan() {
   );
 }
 
-function WeekCalendar() {
+function WeekCalendar({ plan }: { plan: MeniscusPlan }) {
+  const week = planWeek(plan);
+  const range = new Intl.DateTimeFormat("it-IT", { dateStyle: "medium" });
   return (
-    <section className="week-calendar"><div className="panel-header"><div><p className="eyebrow">Calendario mock</p><h3>19–25 ottobre 2026</h3></div><CalendarDays size={20} color="var(--teal)" /></div><div className="week-grid">{mockWeek.map((day) => <div className={`week-day ${day.status}`} key={day.date}><strong>{day.day}</strong><span>{new Date(`${day.date}T12:00:00`).getDate()}</span><small>{day.status === "rest" ? "Riposo" : "Esercizi"}</small></div>)}</div></section>
+    <section className="week-calendar">
+      <div className="panel-header">
+        <div><p className="eyebrow">Calendario · Piano v{plan.version}</p>
+          <h3>{range.formatRange(week[0].date, week[6].date)}</h3>
+        </div>
+        <CalendarDays size={20} color="var(--teal)" />
+      </div>
+      <div className="week-grid">
+        {week.map(({ date, scheduled }) => (
+          <div className={scheduled ? "week-day scheduled" : "week-day rest"} key={date.getTime()}>
+            <strong>{date.toLocaleDateString("it-IT", { weekday: "short" })}</strong>
+            <span>{date.getDate()}</span>
+            <small>{scheduled ? "Esercizi" : "Riposo"}</small>
+          </div>
+        ))}
+      </div>
+    </section>
   );
 }
