@@ -5,3 +5,7 @@ node_modules/
 *.tsbuildinfo
 /test-results/
 /playwright-report/
+supabase/.temp/
+supabase/.branches/
+.env
+.local-accounts.json

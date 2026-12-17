@@ -4,6 +4,8 @@ Repository condiviso ufficiale per lo sviluppo dell'MVP RE.HAB.
 
 La prima versione contiene una demo navigabile del percorso post-operatorio del menisco. I dati, il piano e i feedback sono fittizi e vengono salvati esclusivamente nel `localStorage` del browser.
 
+L’[area riservata dello Sprint 1](docs/sprint-1.md) è separata dalla demo. Supporta autenticazione, più studi e assegnazioni tra professionisti e pazienti. Per provarla con account fittizi segui la guida locale.
+
 ## Avvio locale
 
 ```bash

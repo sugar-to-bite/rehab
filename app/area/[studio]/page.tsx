@@ -1,0 +1,26 @@
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { requireUser } from "@/lib/auth/server";
+import { logout } from "../actions";
+
+export default async function Studio({ params }: { params: Promise<{ studio: string }> }) {
+  const { db, user } = await requireUser();
+  const { studio } = await params;
+  if (!/^[\da-f]{8}-(?:[\da-f]{4}-){3}[\da-f]{12}$/i.test(studio)) notFound();
+  const { data: membership, error } = await db.from("practice_memberships")
+    .select("role,practices!inner(name)").eq("practice_id", studio).eq("user_id", user.id)
+    .maybeSingle<{ role: "therapist" | "patient"; practices: { name: string } }>();
+  if (error) throw new Error("Studio non disponibile");
+  if (!membership) notFound();
+  const therapist = membership.role === "therapist";
+  const result = await db.from("care_assignments").select("practice_id", { count: "exact", head: true })
+    .eq("practice_id", studio).eq(therapist ? "therapist_id" : "patient_id", user.id);
+  return <>
+    <p className="eyebrow">{therapist ? "Area fisioterapista" : "Area paziente"}</p>
+    <h1>{membership.practices.name}</h1>
+    {result.error ? <p role="alert">Assegnazioni non disponibili.</p> :
+      <p>{therapist ? "Pazienti assegnati" : "Fisioterapisti associati"} · {result.count}</p>}
+    <Link className="button" href="/area">Tutti gli studi</Link>
+    <form action={logout}><button className="button ghost">Esci</button></form>
+  </>;
+}

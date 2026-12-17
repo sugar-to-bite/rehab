@@ -1,0 +1,15 @@
+.area {
+  width: min(100% - 32px, 560px);
+  margin: 0 auto;
+  padding: 32px 0;
+  display: grid;
+  gap: 20px;
+  overflow-wrap: anywhere;
+}
+.area section, .area form { display: grid; gap: 18px; }
+.area section { padding: clamp(18px, 4vw, 32px); }
+.area h1 { font-size: 2rem; line-height: 1.15; margin: 0; letter-spacing: -.03em; }
+.area p { margin: 0; line-height: 1.5; }
+.area input, .area button, .area a { min-height: 44px; }
+.area [role="alert"] { color: #983d30; }
+.area :focus-visible { outline: 3px solid var(--teal-dark); outline-offset: 3px; }
