@@ -21,6 +21,26 @@ npm run typecheck
 npm run build
 ```
 
+### Test della demo con Playwright
+
+Dopo `npm ci`, installa Chromium una volta e ripeti l'installazione quando aggiorni Playwright.
+
+```bash
+npx playwright install --only-shell chromium
+npm test
+```
+
+Il comando compila la versione di produzione e avvia un server temporaneo su
+`127.0.0.1:3217`. Lascia libera questa porta. I test usano dati fittizi in contesti
+isolati su Chromium desktop e mobile emulato, senza aprire finestre o contattare Vercel.
+Per limitare una prova al desktop usa `npm test -- --project=desktop`.
+
+GitHub Actions esegue la suite su push e pull request. Puoi anche avviarla da
+**Actions → Demo menisco → Run workflow**. Il report mostra un punto per test
+superato. Solo in caso di errore trovi screenshot e contesto in `test-results/`
+o nell'artefatto GitHub `errori-demo`, conservato per cinque giorni.
+Video, tracce e tentativi automatici sono disattivati.
+
 ## Perimetro
 
 La demo copre il passaggio fra vista fisioterapista e vista paziente: quadro clinico, piano dimostrativo, pubblicazione, calendario, sessione, feedback e consultazione dello storico. Non include ancora autenticazione, backend o dati clinici reali.
