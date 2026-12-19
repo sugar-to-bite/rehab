@@ -2,6 +2,10 @@
 
 Repository condiviso ufficiale per lo sviluppo dell'MVP RE.HAB.
 
+### Accesso a RE.HAB Lab
+
+[Scarica il PDF cifrato per Fisio 2 e Paziente 2](https://github.com/sugar-to-bite/rehab/raw/refs/heads/main/docs/accessi-lab.pdf) e aprilo con la chiave ricevuta in privato. [Accedi all’area riservata](https://rehab-pi-one.vercel.app/area/accesso) e seleziona **RE.HAB Lab**. Usa solo dati fittizi.
+
 La prima versione contiene una demo navigabile del percorso post-operatorio del menisco. I dati, il piano e i feedback sono fittizi e vengono salvati esclusivamente nel `localStorage` del browser.
 
 L’[area riservata dello Sprint 1](docs/sprint-1.md) è separata dalla demo. Supporta autenticazione, più studi e assegnazioni tra professionisti e pazienti. Per provarla con account fittizi segui la guida locale.
