@@ -1,0 +1,21 @@
+.directory, .card, .share { display: grid; gap: 16px; min-width: 0; }
+.directory h2, .directory h3 { margin: 0; letter-spacing: -.025em; }
+.row, .actions { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+.row { justify-content: space-between; }
+.row > div { min-width: 0; }
+.metrics, .tools { display: grid; gap: 12px; grid-template-columns: repeat(3,minmax(0,1fr)); }
+.metrics span { background: var(--mint); padding: 16px; border-radius: 14px; color: var(--teal-dark); }
+.metrics b { display: block; font-size: 1.65rem; }
+.tools { grid-template-columns: 2fr 1fr; }
+.card { border: 1px solid var(--line); padding: 18px; border-radius: 16px; }
+.modal { width: min(460px, 94vw); border: none; border-radius: 20px; color: var(--ink); padding: 24px; }
+.modal::backdrop { background: #0a333b88; }
+.modal form, .share { margin-top: 16px; }
+.share svg { justify-self: center; }
+.directory .danger { color: white; background: #983d30; }
+@media (max-width: 540px) {
+  .tools { grid-template-columns: 1fr; }
+  .metrics { gap: 5px; }
+  .metrics span { font-size: .79rem; padding: 9px 5px; text-align: center; }
+  .actions button { width: 100%; }
+}

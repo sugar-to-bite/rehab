@@ -1,3 +1,5 @@
+.area:has(article), .area:has(dialog) { width: min(100% - 32px, 920px); }
+.area section, .area form { grid-template-columns: minmax(0, 1fr); }
 .area {
   width: min(100% - 32px, 560px);
   margin: 0 auto;
