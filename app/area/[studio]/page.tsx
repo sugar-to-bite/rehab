@@ -3,31 +3,99 @@ import { notFound } from "next/navigation";
 import { requireUser } from "@/lib/auth/server";
 import { logout } from "../actions";
 import { Directory, type Card } from "./directory";
+import { Program, type Version } from "../plans/program";
 
-export default async function Studio({ params }: { params: Promise<{ studio: string }> }) {
+export default async function Studio({
+  params,
+}: {
+  params: Promise<{ studio: string }>;
+}) {
   const { db, user } = await requireUser();
   const { studio } = await params;
   if (!/^[\da-f]{8}-(?:[\da-f]{4}-){3}[\da-f]{12}$/i.test(studio)) notFound();
-  const { data: membership, error } = await db.from("practice_memberships")
-    .select("role,practices!inner(name)").eq("practice_id", studio).eq("user_id", user.id)
-    .maybeSingle<{ role: "therapist" | "patient"; practices: { name: string } }>();
+  const { data: membership, error } = await db
+    .from("practice_memberships")
+    .select("role,practices!inner(name)")
+    .eq("practice_id", studio)
+    .eq("user_id", user.id)
+    .maybeSingle<{
+      role: "therapist" | "patient";
+      practices: { name: string };
+    }>();
   if (error) throw new Error("Studio non disponibile");
   if (!membership) notFound();
   const therapist = membership.role === "therapist";
-  const cards = therapist ? await db.from("patient_cards")
-    .select("id,full_name,email,archived,patient_id,expires_at")
-    .eq("practice_id",studio).eq("therapist_id",user.id)
-    .order("full_name").returns<Card[]>() : null;
-  const result = await db.from("care_assignments").select("practice_id", { count: "exact", head: true })
-    .eq("practice_id", studio).eq(therapist ? "therapist_id" : "patient_id", user.id);
-  return <>
-    <p className="eyebrow">{therapist ? "Area fisioterapista" : "Area paziente"}</p>
-    <h1>{membership.practices.name}</h1>
-    {result.error ? <p role="alert">Assegnazioni non disponibili.</p> :
-      <p>{therapist ? "Pazienti assegnati" : "Fisioterapisti associati"} · {result.count}</p>}
-    {cards && (cards.error ? <p role="alert">Elenco pazienti non disponibile.</p> :
-      <Directory cards={cards.data} studio={studio} now={new Date().getTime()} />)}
-    <Link className="button" href="/area">Tutti gli studi</Link>
-    <form action={logout}><button className="button ghost">Esci</button></form>
-  </>;
+  const cards = therapist
+    ? await db
+        .from("patient_cards")
+        .select("id,full_name,email,archived,patient_id,expires_at")
+        .eq("practice_id", studio)
+        .eq("therapist_id", user.id)
+        .order("full_name")
+        .returns<Card[]>()
+    : null;
+  const result = await db
+    .from("care_assignments")
+    .select("practice_id", { count: "exact", head: true })
+    .eq("practice_id", studio)
+    .eq(therapist ? "therapist_id" : "patient_id", user.id);
+  const plans = therapist
+    ? null
+    : ((await db.rpc("read_plans", { studio, card: null })) as {
+        error: unknown;
+        data: { id: string; current: Version | null }[];
+      });
+  return (
+    <>
+      <p className="eyebrow">
+        {therapist ? "Area fisioterapista" : "Area paziente"}
+      </p>
+      <h1>{membership.practices.name}</h1>
+      {therapist && (
+        <Link className="button" href={`/area/${studio}/esercizi`}>
+          Libreria esercizi
+        </Link>
+      )}
+      {plans &&
+        (plans.error ? (
+          <p role="alert">Piani non disponibili</p>
+        ) : plans.data.length ? (
+          plans.data.map((p) => (
+            <article key={p.id}>
+              {p.current ? (
+                <Program version={p.current} />
+              ) : (
+                <p>Piano sospeso</p>
+              )}
+            </article>
+          ))
+        ) : (
+          <p>Nessun piano pubblicato</p>
+        ))}
+      {result.error ? (
+        <p role="alert">Assegnazioni non disponibili.</p>
+      ) : (
+        <p>
+          {therapist ? "Pazienti assegnati" : "Fisioterapisti associati"} ·{" "}
+          {result.count}
+        </p>
+      )}
+      {cards &&
+        (cards.error ? (
+          <p role="alert">Elenco pazienti non disponibile.</p>
+        ) : (
+          <Directory
+            cards={cards.data}
+            studio={studio}
+            now={new Date().getTime()}
+          />
+        ))}
+      <Link className="button" href="/area">
+        Tutti gli studi
+      </Link>
+      <form action={logout}>
+        <button className="button ghost">Esci</button>
+      </form>
+    </>
+  );
 }

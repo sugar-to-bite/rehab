@@ -1,0 +1,235 @@
+"use client";
+import { useState } from "react";
+import { Modal, Library } from "./library";
+import { Editor } from "./editor";
+import { save } from "./actions";
+import { Calendar, Program, type Exercise, type Plan } from "./program";
+import s from "./plans.module.css";
+const events: Record<string, string> = {
+  create: "Creazione",
+  edit: "Modifica",
+  revise: "Revisione",
+  save: "Bozza salvata",
+  approve: "Approvazione",
+  publish: "Pubblicazione",
+  pause: "Sospensione",
+  resume: "Ripresa",
+  close: "Chiusura",
+};
+export function Workspace({
+  studio,
+  patient,
+  list,
+  plans,
+  assessments,
+}: {
+  studio: string;
+  patient: {
+    id: string;
+    email: string;
+    patient_id: string | null;
+    archived: boolean;
+  };
+  list: Exercise[];
+  plans: Plan[];
+  assessments: {
+    id: string;
+    recorded_at: string;
+    summary: string;
+    notes: string;
+  }[];
+}) {
+  const [tab, select] = useState("Piano");
+  const current = plans.find((p) => p.state !== "closed"),
+    latest = current?.versions[0],
+    active = current?.versions.find((v) => v.published),
+    paused = current?.state === "paused";
+  const props = {
+    studio,
+    card: patient.id,
+    linked: !!patient.patient_id,
+    list,
+    expected: current?.revision ?? null,
+  };
+  function action(operation: string, label: string, text: string) {
+    return (
+      <Modal
+        label={label}
+        title={label}
+        accept="Conferma"
+        onSave={() =>
+          save(studio, {
+            kind: "plan",
+            card: patient.id,
+            expected: props.expected,
+            operation,
+            body: null,
+            approved: false,
+          })
+        }
+      >
+        <p>{text}</p>
+      </Modal>
+    );
+  }
+  return (
+    <article className={s.stack}>
+      {patient.archived && <p>Scheda archiviata · sola lettura</p>}
+      <div className={s.row}>
+        {[
+          "Anagrafica",
+          "Valutazioni",
+          "Piano",
+          "Esercizi",
+          "Calendario",
+          "Feedback",
+          "Storico",
+        ].map((t) => (
+          <button
+            key={t}
+            className="button"
+            aria-pressed={t === tab}
+            onClick={() => select(t)}
+          >
+            {t}
+          </button>
+        ))}
+      </div>
+      {tab === "Anagrafica" && (
+        <>
+          <p>
+            {patient.email} ·{" "}
+            {patient.patient_id ? "Collegato" : "Da collegare"}
+          </p>
+          <p>Puoi modificare i dati dall’elenco pazienti.</p>
+        </>
+      )}
+      {tab === "Valutazioni" && (
+        <>
+          <p>Valutazioni e note private, visibili solo a te.</p>
+          {!patient.archived && (
+            <Modal
+              primary
+              label="Nuova valutazione"
+              title="Nuova valutazione"
+              onSave={(data) =>
+                save(studio, { kind: "assessment", card: patient.id, data })
+              }
+            >
+              <label>
+                Valutazione clinica
+                <textarea required name="summary" maxLength={3000} />
+              </label>
+              <label>
+                Note private
+                <textarea name="notes" maxLength={4000} />
+              </label>
+            </Modal>
+          )}
+          {assessments.map((a) => (
+            <div className={s.box} key={a.id}>
+              <strong>{new Date(a.recorded_at).toLocaleString("it-IT")}</strong>
+              <p>{a.summary}</p>
+              <p>{a.notes}</p>
+            </div>
+          ))}
+        </>
+      )}
+      {tab === "Esercizi" && <Library studio={studio} list={list} />}
+      {tab === "Piano" && (
+        <>
+          <div className={s.row}>
+            <h2>{paused ? "Piano sospeso" : "Piano manuale"}</h2>
+            {!patient.archived && (
+              <>
+                {!paused && (
+                  <Editor key={props.expected} {...props} source={latest} />
+                )}
+                {active && (
+                  <>
+                    {paused
+                      ? action(
+                          "resume",
+                          "Riprendi",
+                          "Rendi nuovamente visibile la versione pubblicata?",
+                        )
+                      : action(
+                          "pause",
+                          "Sospendi",
+                          "Nascondi temporaneamente il programma al paziente?",
+                        )}
+                    {action(
+                      "close",
+                      "Chiudi piano",
+                      "Il piano e le eventuali bozze resteranno solo nello storico. La chiusura è definitiva.",
+                    )}
+                  </>
+                )}
+              </>
+            )}
+          </div>
+          {active && !latest?.published && !paused && (
+            <p>Il paziente vede ancora la versione {active.version}.</p>
+          )}
+          {latest ? (
+            <Program version={latest} />
+          ) : (
+            <p>
+              Nessun piano in corso. Prepara la libreria in Esercizi o salva una
+              prima bozza.
+            </p>
+          )}
+        </>
+      )}
+      {tab === "Calendario" &&
+        (latest ? (
+          <>
+            <p>
+              Versione {latest.version} ·{" "}
+              {latest.published ? "Pubblicata" : "Bozza"}
+            </p>
+            <Calendar version={latest} />
+          </>
+        ) : (
+          <p>Nessuna seduta programmata.</p>
+        ))}
+      {tab === "Feedback" && (
+        <p>Il monitoraggio delle sedute sarà disponibile nello Sprint 4.</p>
+      )}
+      {tab === "Storico" &&
+        (!plans.length ? (
+          <p>Nessuna modifica registrata.</p>
+        ) : (
+          plans.map((p) => (
+            <div key={p.id} className={s.box}>
+              <h2>
+                {p.state === "closed" ? "Piano chiuso" : "Piano in corso"}
+              </h2>
+              {p.versions.map((v) => (
+                <details key={v.id}>
+                  <summary>
+                    v{v.version} · {v.objective} ·{" "}
+                    {v.published
+                      ? new Date(v.published).toLocaleString("it-IT")
+                      : "Bozza"}
+                  </summary>
+                  {!patient.archived &&
+                    !paused &&
+                    (!latest || latest.published) && (
+                      <Editor {...props} source={v} duplicate />
+                    )}
+                  <Program version={v} />
+                </details>
+              ))}
+              {p.events.map((e, i) => (
+                <p key={i}>
+                  {new Date(e.at).toLocaleString("it-IT")} · {events[e.action]}{" "}
+                  v{e.version} · {e.author}
+                </p>
+              ))}
+            </div>
+          ))
+        ))}
+    </article>
+  );
+}

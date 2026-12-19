@@ -1,0 +1,48 @@
+import { requireUser } from "@/lib/auth/server";
+import { notFound } from "next/navigation";
+import Link from "next/link";
+import { Workspace } from "../../../plans/workspace";
+export default async function Page({
+  params,
+}: {
+  params: Promise<{ studio: string; card: string }>;
+}) {
+  const { studio, card } = await params;
+  const { db, user } = await requireUser();
+  const { data } = await db
+    .from("patient_cards")
+    .select("id,full_name,email,patient_id,archived")
+    .eq("practice_id", studio)
+    .eq("id", card)
+    .eq("therapist_id", user.id)
+    .maybeSingle();
+  if (!data) notFound();
+  const [list, assessments, plans] = await Promise.all([
+    db
+      .from("exercises")
+      .select("*")
+      .eq("practice_id", studio)
+      .order("name")
+      .throwOnError(),
+    db
+      .from("clinical_assessments")
+      .select("*")
+      .eq("card_id", card)
+      .order("recorded_at", { ascending: false })
+      .throwOnError(),
+    db.rpc("read_plans", { studio, card }).throwOnError(),
+  ]);
+  return (
+    <>
+      <Link href={"/area/" + studio}>← Pazienti</Link>
+      <h1>{data.full_name}</h1>
+      <Workspace
+        studio={studio}
+        patient={data}
+        list={list.data}
+        assessments={assessments.data}
+        plans={plans.data}
+      />
+    </>
+  );
+}

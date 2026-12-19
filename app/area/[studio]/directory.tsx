@@ -2,6 +2,7 @@
 
 import { useRef, useState, useTransition } from "react";
 import { QRCodeSVG } from "qrcode.react";
+import Link from "next/link";
 import { Archive, Link2, UserPlus, Users, X } from "lucide-react";
 import { managePatient } from "../patients";
 import styles from "./directory.module.css";
@@ -98,6 +99,7 @@ export function Directory({ cards, studio, now }: { cards: Card[]; studio: strin
         {card.expires_at && <small>Scadenza {new Date(card.expires_at).toLocaleString("it-IT", {timeZone:"Europe/Rome", dateStyle:"short", timeStyle:"short"})} (Roma)</small>}
       </div>
       <div className={styles.actions}>
+        <Link className="button" href={`/area/${studio}/pazienti/${card.id}`}>Apri scheda</Link>
         {card.archived ? <button className="button" onClick={()=>open("restore",card)}>Ripristina</button> : <>
           {!card.patient_id && <button className="button" onClick={()=>open("invite",card)}><Link2 size={16}/>{card.expires_at ? "Rigenera invito" : "Crea invito"}</button>}
           {card.expires_at && <button className="button ghost" onClick={()=>open("revoke",card)}>Revoca invito</button>}
@@ -128,7 +130,7 @@ export function Directory({ cards, studio, now }: { cards: Card[]; studio: strin
         </> : <>
           <strong>{selected?.full_name} · {selected?.email}</strong>
           {mode==="invite" && <p>Genera un link e un QR validi 72 ore. Ogni link precedente verrà revocato. Nessuna email sarà inviata automaticamente.</p>}
-          {mode==="archive" && <p>La scheda passa in archivio. Gli inviti vengono revocati. Un eventuale collegamento già attivo resta valido.</p>}
+          {mode==="archive" && <p>La scheda passa in archivio. Gli inviti vengono revocati. Un eventuale collegamento già attivo resta valido. Il paziente continua a vedere il piano pubblicato se non lo sospendi o chiudi prima.</p>}
           {mode==="restore" && <p>La scheda tornerà tra i pazienti attivi.</p>}
           {mode==="revoke" && <p>Il link e il QR smetteranno di funzionare.</p>}
         </>}

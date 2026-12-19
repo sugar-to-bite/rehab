@@ -1,0 +1,219 @@
+"use client";
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import { save } from "./actions";
+import { Instructions, type Exercise } from "./program";
+import s from "./plans.module.css";
+
+export function Modal({
+  label,
+  title,
+  children,
+  accept = "Salva",
+  onSave,
+  primary = false,
+  review = false,
+  reset,
+}: {
+  label: string;
+  title: string;
+  children: ReactNode;
+  accept?: string;
+  onSave: (data: FormData, publish: boolean) => Promise<string>;
+  primary?: boolean;
+  review?: boolean;
+  reset?: () => void;
+}) {
+  const [approved, approve] = useState(false);
+  const ref = useRef<HTMLDialogElement>(null);
+  const [open, setOpen] = useState(false),
+    [busy, setBusy] = useState(false),
+    [error, setError] = useState("");
+  useEffect(() => {
+    if (open) ref.current?.showModal();
+  }, [open]);
+  return (
+    <>
+      <button
+        className={primary ? "button primary" : "button"}
+        onClick={() => {
+          reset?.();
+          approve(false);
+          setOpen(true);
+          setError("");
+        }}
+      >
+        {label}
+      </button>
+      <dialog
+        className={s.dialog}
+        aria-label={title}
+        ref={ref}
+        onCancel={(e) => {
+          if (busy) e.preventDefault();
+        }}
+        onClose={() => setOpen(false)}
+      >
+        {open && (
+          <form
+            onSubmit={async (e) => {
+              e.preventDefault();
+              if (busy) return;
+              const publish =
+                (e.nativeEvent as SubmitEvent).submitter?.getAttribute(
+                  "value",
+                ) === "publish";
+              if (publish && (!review || !approved)) return;
+              setBusy(true);
+              try {
+                const msg = await onSave(
+                  new FormData(e.currentTarget),
+                  publish,
+                );
+                setError(msg);
+                if (!msg) ref.current?.close();
+              } catch {
+                setError(
+                  "Connessione interrotta. Verifica prima di riprovare.",
+                );
+              } finally {
+                setBusy(false);
+              }
+            }}
+          >
+            <div className={s.row}>
+              <h2>{title}</h2>
+              <button
+                className="button ghost"
+                type="button"
+                aria-label="Chiudi"
+                disabled={busy}
+                onClick={() => ref.current?.close()}
+              >
+                ×
+              </button>
+            </div>
+            <div
+              className={s.stack}
+              inert={busy}
+              onChange={() => approve(false)}
+              onClick={(e) => {
+                if ((e.target as Element).closest("button")) approve(false);
+              }}
+            >
+              {children}
+            </div>
+            <div className={s.foot}>
+              {error && <p role="alert">{error}</p>}
+              {review && (
+                <label className={s.row}>
+                  <input
+                    type="checkbox"
+                    checked={approved}
+                    onChange={(e) => approve(e.target.checked)}
+                  />
+                  Ho verificato dosi, istruzioni e calendario
+                </label>
+              )}
+              <button
+                className="button ghost"
+                type="button"
+                disabled={busy}
+                onClick={() => ref.current?.close()}
+              >
+                Annulla
+              </button>
+              <button
+                disabled={busy}
+                className={
+                  accept === "Salva bozza" ? "button" : "button primary"
+                }
+              >
+                {accept}
+              </button>
+              {accept === "Salva bozza" && (
+                <button
+                  value="publish"
+                  disabled={busy || !approved}
+                  className="button primary"
+                >
+                  Approva e pubblica
+                </button>
+              )}
+            </div>
+          </form>
+        )}
+      </dialog>
+    </>
+  );
+}
+const fields = {
+  name: "Nome esercizio",
+  region: "Distretto",
+  description: "Descrizione",
+  instructions: "Istruzioni",
+  equipment: "Attrezzatura",
+  variants: "Varianti",
+  video: "Video HTTPS",
+};
+export function Library({
+  studio,
+  list,
+}: {
+  studio: string;
+  list: Exercise[];
+}) {
+  function edit(e?: Exercise) {
+    return (
+      <Modal
+        label={e ? "Modifica" : "Nuovo esercizio"}
+        title={e ? "Modifica esercizio" : "Nuovo esercizio"}
+        primary={!e}
+        onSave={(data) => save(studio, { kind: "exercise", id: e?.id, data })}
+      >
+        {Object.entries(fields).map(([k, label]) => (
+          <label key={k}>
+            {label}
+            {k === "instructions" ? (
+              <textarea
+                name={k}
+                required
+                maxLength={2000}
+                defaultValue={e?.instructions}
+              />
+            ) : (
+              <input
+                name={k}
+                required={k === "name"}
+                maxLength={k === "name" ? 120 : 800}
+                defaultValue={e?.[k as keyof Exercise]}
+                type={k === "video" ? "url" : "text"}
+                pattern={k === "video" ? "https://.+" : undefined}
+              />
+            )}
+          </label>
+        ))}
+      </Modal>
+    );
+  }
+  return (
+    <div className={s.stack}>
+      <div className={s.row}>
+        <h2>Libreria personale</h2>
+        {edit()}
+      </div>
+      <p>
+        Gli esercizi sono disponibili per tutti i tuoi pazienti dello studio. Le
+        modifiche non cambiano i piani già salvati.
+      </p>
+      {list.map((e) => (
+        <article className={s.box} key={e.id}>
+          <div className={s.row}>
+            <h3>{e.name}</h3>
+            {edit(e)}
+          </div>
+          <Instructions exercise={e} />
+        </article>
+      ))}
+    </div>
+  );
+}

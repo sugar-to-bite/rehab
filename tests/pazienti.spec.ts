@@ -19,24 +19,42 @@ async function login(page: Page, account: {email: string; password: string}) {
   await page.getByLabel("Password", {exact:true}).fill(account.password);
 }
 
-test("gestione paziente e invito monouso tra due sessioni", async ({page,browser,request}, info) => {
+test("gestione paziente e invito monouso tra due sessioni", async ({
+  page,
+  browser,
+  request,
+}, info) => {
   test.setTimeout(90000);
   page.setDefaultTimeout(7000);
   const admin = localAdmin();
   const id = randomUUID();
-  const therapist = {email: "staff-" + id + "@example.test", password:randomUUID()};
+  const therapist = {
+    email: "staff-" + id + "@example.test",
+    password: randomUUID(),
+  };
   const register = info.project.name === "desktop";
-  const patient = register ? {email: "patient-"+id+"@example.test", password:randomUUID()}
-    : JSON.parse(readFileSync(".local-accounts.json","utf8")).patient;
-  const { data: {user}, error } = await admin.auth.admin.createUser({...therapist,email_confirm:true});
+  const patient = register
+    ? { email: "patient-" + id + "@example.test", password: randomUUID() }
+    : JSON.parse(readFileSync(".local-accounts.json", "utf8")).patient;
+  const {
+    data: { user },
+    error,
+  } = await admin.auth.admin.createUser({ ...therapist, email_confirm: true });
   if (error || !user) throw new Error("Creazione fixture locale fallita");
-  const guest = await browser.newPage({viewport:page.viewportSize()});
+  const guest = await browser.newPage({ viewport: page.viewportSize() });
   try {
-    await admin.from("practices").insert({id,name:"Studio Prova"}).throwOnError();
-    await admin.from("practice_memberships").insert({practice_id:id,user_id:user.id,role:"therapist"}).throwOnError();
+    await admin
+      .from("practices")
+      .insert({ id, name: "Studio Prova" })
+      .throwOnError();
+    await admin
+      .from("practice_memberships")
+      .insert({ practice_id: id, user_id: user.id, role: "therapist" })
+      .throwOnError();
     await page.goto("/area/accesso");
-    await login(page,therapist);
-    const click = (name:string) => page.getByRole("button",{name,exact:true}).click();
+    await login(page, therapist);
+    const click = (name: string) =>
+      page.getByRole("button", { name, exact: true }).click();
     await click("Accedi");
     await page.getByText(/Studio Prova/).click();
     await expect(page.getByText("Nessun paziente")).toBeVisible();
@@ -61,7 +79,9 @@ test("gestione paziente e invito monouso tra due sessioni", async ({page,browser
     await click("Archivia");
     await click("Archivia paziente");
     await expect(row).toHaveCount(0);
-    await page.getByRole("combobox",{name:"Stato"}).selectOption("Archiviato");
+    await page
+      .getByRole("combobox", { name: "Stato" })
+      .selectOption("Archiviato");
     await click("Ripristina");
     await click("Ripristina paziente");
     async function invite() {
@@ -76,55 +96,245 @@ test("gestione paziente e invito monouso tra due sessioni", async ({page,browser
     }
     const revoked = await invite();
     await click("Revoca invito");
-    await dialog.getByRole("button",{name:"Revoca invito"}).click();
+    await dialog.getByRole("button", { name: "Revoca invito" }).click();
     await guest.goto(revoked);
-    if (register) await guest.getByRole("button",{name:"Non ho un account"}).click();
-    await login(guest,patient);
-    await guest.getByRole("button",{name:register ? "Crea account" : "Accedi e accetta"}).click();
+    if (register)
+      await guest.getByRole("button", { name: "Non ho un account" }).click();
+    await login(guest, patient);
+    await guest
+      .getByRole("button", {
+        name: register ? "Crea account" : "Accedi e accetta",
+      })
+      .click();
     await expect(guest.getByText(/Invito non valido/)).toBeVisible();
     const url = await invite();
     await guest.goto(url);
     await guest.reload();
-    await login(guest,therapist);
-    await guest.getByRole("button",{name:"Accedi e accetta"}).click();
+    await login(guest, therapist);
+    await guest.getByRole("button", { name: "Accedi e accetta" }).click();
     await expect(guest.getByText(/Invito non valido/)).toBeVisible();
     await guest.reload();
     if (register) {
-      await guest.getByRole("button",{name:"Non ho un account"}).click();
-      await login(guest,patient);
-      await guest.getByRole("button",{name:"Crea account"}).click();
+      await guest.getByRole("button", { name: "Non ho un account" }).click();
+      await login(guest, patient);
+      await guest.getByRole("button", { name: "Crea account" }).click();
       await expect(guest.getByText(/Controlla la tua posta/)).toBeVisible();
       const inbox = "http://127.0.0.1:56324/api/v1";
-      const search = async () => (await (await request.get(inbox+"/search",{
-        params:{ query: "to:"+patient.email }
-      })).json()).messages[0]?.ID;
+      const search = async () =>
+        (
+          await (
+            await request.get(inbox + "/search", {
+              params: { query: "to:" + patient.email },
+            })
+          ).json()
+        ).messages[0]?.ID;
       await expect.poll(search).toBeTruthy();
-      const message = await (await request.get(inbox+"/message/"+await search())).json();
-      const href = message.HTML.match(/href="([^"]+\/verify\?[^"]+)"/)?.[1]?.replaceAll("&amp;","&");
-      if (!href || new URL(href).origin !== "http://127.0.0.1:56321") throw new Error("Conferma locale assente");
-      const confirmation = await request.get(href,{maxRedirects:0});
+      const message = await (
+        await request.get(inbox + "/message/" + (await search()))
+      ).json();
+      const href = message.HTML.match(
+        /href="([^"]+\/verify\?[^"]+)"/,
+      )?.[1]?.replaceAll("&amp;", "&");
+      if (!href || new URL(href).origin !== "http://127.0.0.1:56321")
+        throw new Error("Conferma locale assente");
+      const confirmation = await request.get(href, { maxRedirects: 0 });
       expect(confirmation.status()).toBe(303);
       await guest.reload();
     }
-    await login(guest,patient);
-    await guest.getByRole("button",{name:"Accedi e accetta"}).click();
+    await login(guest, patient);
+    await guest.getByRole("button", { name: "Accedi e accetta" }).click();
     await expect(guest.getByText("Fisioterapisti associati · 1")).toBeVisible();
-    await expect(guest.getByRole("button",{name:"Nuovo paziente"})).toHaveCount(0);
+    await expect(
+      guest.getByRole("button", { name: "Nuovo paziente" }),
+    ).toHaveCount(0);
     await guest.goto(url);
-    await guest.getByRole("button",{name:"Accetta invito",exact:true}).click();
+    await guest
+      .getByRole("button", { name: "Accetta invito", exact: true })
+      .click();
     await expect(guest.getByText(/Invito non valido/)).toBeVisible();
     await page.reload();
     await expect(row).toContainText("Collegato");
     await expect(page.getByText("Pazienti assegnati · 1")).toBeVisible();
   } finally {
     await guest.close();
-    await admin.from("practice_memberships").delete().eq("practice_id",id).throwOnError();
-    await admin.from("practices").delete().eq("id",id).throwOnError();
+    await admin
+      .from("practice_memberships")
+      .delete()
+      .eq("practice_id", id)
+      .throwOnError();
+    await admin.from("practices").delete().eq("id", id).throwOnError();
     await admin.auth.admin.deleteUser(user.id);
     if (register) {
-      const { data } = await admin.auth.admin.listUsers({perPage:1000});
-      const fixture = data.users.find(account=>account.email===patient.email);
+      const { data } = await admin.auth.admin.listUsers({ perPage: 1000 });
+      const fixture = data.users.find(
+        (account) => account.email === patient.email,
+      );
       if (fixture) await admin.auth.admin.deleteUser(fixture.id);
     }
+  }
+});
+
+test("piani manuali e isolamento nello stesso studio", async ({
+  page,
+  browser,
+}) => {
+  test.setTimeout(120000);
+  const admin = localAdmin(),
+    id = randomUUID(),
+    users: string[] = [];
+  const pages = [
+    page,
+    ...(await Promise.all(
+      [1, 2, 3].map(() => browser.newPage({ viewport: page.viewportSize() })),
+    )),
+  ];
+  const [, second, patient, other] = pages;
+  const click = (name: string) =>
+    page.getByRole("button", { name, exact: true }).click();
+  const dialog = page.getByRole("dialog");
+  async function submit(name = "Salva") {
+    await dialog.getByRole("button", { name, exact: true }).click();
+    await expect(dialog).toBeHidden();
+  }
+  try {
+    await admin
+      .from("practices")
+      .insert({ id, name: "Studio Piano" })
+      .throwOnError();
+    const accounts = pages.map((_, i) => ({
+      email: "plan" + i + "-" + id + "@example.test",
+      password: randomUUID(),
+    }));
+    for (const account of accounts) {
+      const { data, error } = await admin.auth.admin.createUser({
+        ...account,
+        email_confirm: true,
+      });
+      if (error) throw error;
+      users.push(data.user.id);
+    }
+    await admin
+      .from("practice_memberships")
+      .insert(
+        users.map((user_id, i) => ({
+          practice_id: id,
+          user_id,
+          role: i < 2 ? "therapist" : "patient",
+        })),
+      )
+      .throwOnError();
+    await admin
+      .from("care_assignments")
+      .insert(
+        [0, 1].map((i) => ({
+          practice_id: id,
+          therapist_id: users[i],
+          patient_id: users[i + 2],
+        })),
+      )
+      .throwOnError();
+    await Promise.all(
+      pages.map(async (p, i) => {
+        await p.goto("/area/accesso");
+        await login(p, accounts[i]);
+        await p.getByRole("button", { name: "Accedi" }).click();
+        await p.getByText(/Studio Piano/).click();
+        await p.waitForURL("**/area/" + id);
+      }),
+    );
+    const open = (p: Page) =>
+      p.getByRole("link", { name: "Apri scheda" }).click();
+    await open(page);
+    await click("Valutazioni");
+    await click("Nuova valutazione");
+    await dialog
+      .getByLabel("Valutazione clinica")
+      .fill("Valutazione riservata");
+    await dialog.getByLabel("Note private").fill("Solo titolare");
+    await submit();
+    await expect(page.getByText("Solo titolare")).toBeVisible();
+    await click("Esercizi");
+    await click("Nuovo esercizio");
+    await dialog.getByLabel("Nome esercizio").fill("Movimento A");
+    await dialog.getByLabel("Istruzioni").fill("Prima istruzione");
+    await submit();
+    await click("Piano");
+    await click("Nuovo piano");
+    await dialog.getByLabel("Obiettivo").fill("Prima fase");
+    await dialog.getByLabel("Fase", { exact: true }).fill("A");
+    await dialog.getByLabel("Settimane").selectOption("2");
+    await dialog
+      .getByLabel("Aggiungi esercizio")
+      .selectOption({ label: "Movimento A" });
+    await dialog.getByLabel("Ripetizioni").fill("5");
+    await dialog.locator("[aria-pressed]").first().click();
+    await click("Ripeti la prima settimana su tutte");
+    await expect(dialog.getByText(/2 sedute/)).toBeVisible();
+    await submit("Salva bozza");
+    await patient.reload();
+    await expect(patient.getByText("Nessun piano pubblicato")).toBeVisible();
+    await click("Modifica");
+    const publish = dialog.getByRole("button", { name: "Approva e pubblica" });
+    await expect(publish).toBeDisabled();
+    const approval = dialog.getByRole("checkbox");
+    await approval.check();
+    await dialog.getByLabel("Serie").fill("3");
+    await expect(publish).toBeDisabled();
+    await approval.check();
+    await submit("Approva e pubblica");
+    await open(second);
+    await second.getByRole("button", { name: "Esercizi", exact: true }).click();
+    await expect(second.getByText("Libreria personale")).toBeVisible();
+    await expect(second.getByText("Movimento A")).toHaveCount(0);
+    await second.goto(page.url());
+    await expect(second.locator("body")).not.toContainText("Prima fase");
+    await expect(
+      second.getByRole("button", { name: "Piano", exact: true }),
+    ).toHaveCount(0);
+    await other.reload();
+    await expect(other.getByText("Nessun piano pubblicato")).toBeVisible();
+    await click("Esercizi");
+    await click("Modifica");
+    await dialog.getByLabel("Istruzioni").fill("Nuova istruzione");
+    await submit();
+    await click("Piano");
+    await click("Modifica");
+    await dialog.getByLabel("Obiettivo").fill("Seconda fase");
+    await submit("Salva bozza");
+    await patient.reload();
+    await expect(patient.getByText("Prima fase")).toBeVisible();
+    await expect(patient.getByText("Prima istruzione")).toBeVisible();
+    await expect(patient.locator("body")).not.toContainText("Solo titolare");
+    await expect(patient.locator("body")).not.toContainText("Seconda fase");
+    await click("Modifica");
+    await approval.check();
+    await submit("Approva e pubblica");
+    for (const [name, text] of [
+      ["Sospendi", "Piano sospeso"],
+      ["Riprendi", "Seconda fase"],
+      ["Chiudi piano", "Nessun piano pubblicato"],
+    ]) {
+      await click(name);
+      await submit("Conferma");
+      await patient.reload();
+      await expect(patient.getByText(text)).toBeVisible();
+    }
+    await click("Storico");
+    await expect(page.getByText(/Pubblicazione v2/)).toBeVisible();
+    await page.locator("summary").filter({ hasText: "Prima fase" }).click();
+    await click("Duplica");
+    await expect(dialog.getByLabel("Obiettivo")).toHaveValue("Prima fase");
+    await submit("Salva bozza");
+    await click("Piano");
+    await expect(page.getByText("Prima fase")).toBeVisible();
+  } finally {
+    await Promise.all(pages.slice(1).map((p) => p.close()));
+    await admin
+      .from("practice_memberships")
+      .delete()
+      .eq("practice_id", id)
+      .throwOnError();
+    await admin.from("practices").delete().eq("id", id).throwOnError();
+    for (const uid of users) await admin.auth.admin.deleteUser(uid);
   }
 });

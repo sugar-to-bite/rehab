@@ -8,6 +8,8 @@ L’[area riservata dello Sprint 1](docs/sprint-1.md) è separata dalla demo. Su
 
 Lo [Sprint 2](docs/sprint-2.md) aggiunge la dashboard del fisioterapista, la gestione dei pazienti e gli inviti tramite link e QR. La guida descrive anche come confermare la registrazione nella posta di prova locale.
 
+Lo [Sprint 3](docs/sprint-3.md) introduce scheda clinica, libreria personale e piani manuali con calendario, pubblicazione e storico nell’area riservata.
+
 ## Avvio locale
 
 ```bash

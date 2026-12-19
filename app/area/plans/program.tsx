@@ -1,0 +1,139 @@
+import s from "./plans.module.css";
+export type Exercise = {
+  id: string;
+  name: string;
+  description: string;
+  instructions: string;
+  region: string;
+  equipment: string;
+  variants: string;
+  video: string;
+};
+export type Item = Exercise & {
+  days: number[];
+  sets: number;
+  reps: number;
+  seconds: number;
+  rest: number;
+  load: string;
+  notes: string;
+};
+export type Draft = {
+  objective: string;
+  phase: string;
+  restrictions: string;
+  starts: string;
+  weeks: number;
+  items: Item[];
+};
+export type Version = Draft & {
+  id: string;
+  version: number;
+  author: string;
+  published: string | null;
+};
+export type Plan = {
+  id: string;
+  revision: string;
+  state: "open" | "paused" | "closed";
+  versions: Version[];
+  events: { author: string; at: string; action: string; version: number }[];
+};
+export function date(start: string, i = 0) {
+  return start
+    ? new Date(Date.parse(start) + 86400000 * i).toLocaleDateString("it-IT", {
+        weekday: "short",
+        day: "numeric",
+        month: "short",
+        year: "numeric",
+        timeZone: "UTC",
+      })
+    : "Giorno " + (i + 1);
+}
+export function Instructions({ exercise: e }: { exercise: Exercise }) {
+  return (
+    <>
+      {[
+        e.region,
+        e.description,
+        e.instructions,
+        e.equipment && "Attrezzi · " + e.equipment,
+        e.variants && "Varianti · " + e.variants,
+      ]
+        .filter(Boolean)
+        .map((v, i) => (
+          <p key={i}>{v}</p>
+        ))}
+      {e.video && (
+        <a href={e.video} target="_blank" rel="noreferrer">
+          Video esercizio ↗
+        </a>
+      )}
+    </>
+  );
+}
+export function Calendar({ version: v }: { version: Draft }) {
+  return (
+    <div className={s.stack}>
+      <h3>Calendario</h3>
+      {Array.from({ length: v.weeks }, (_, w) => (
+        <details key={w} open={w === 0}>
+          <summary>
+            Settimana {w + 1} · {date(v.starts, w * 7)}
+          </summary>
+          {Array.from({ length: 7 }, (_, i) => {
+            const d = w * 7 + i;
+            return (
+              <p key={d}>
+                <strong>{date(v.starts, d)}</strong> ·{" "}
+                {v.items
+                  .filter((e) => e.days.includes(d))
+                  .map((e) => e.name)
+                  .join(", ") || "Riposo"}
+              </p>
+            );
+          })}
+        </details>
+      ))}
+    </div>
+  );
+}
+export function Program({ version: v }: { version: Version }) {
+  return (
+    <div className={s.stack}>
+      <div>
+        <span
+          className={
+            "pill " + (v.published ? "green" : v.version > 1 ? "blue" : "amber")
+          }
+        >
+          {v.published
+            ? "Pubblicato"
+            : v.version > 1
+              ? "In revisione"
+              : "Bozza"}{" "}
+          · v{v.version}
+        </span>
+      </div>
+      <h2>{v.objective}</h2>
+      <p>
+        {v.author} · {date(v.starts)} – {date(v.starts, v.weeks * 7 - 1)}
+      </p>
+      {v.phase && <p>Fase · {v.phase}</p>}
+      {v.restrictions && <p>Precauzioni · {v.restrictions}</p>}
+      {v.items.map((e, i) => (
+        <div className={s.box} key={i}>
+          <h3>{e.name}</h3>
+          <strong>
+            {e.sets} serie{e.reps ? " × " + e.reps + " rip." : ""}
+            {e.seconds ? " · " + e.seconds + " s" : ""} · Recupero {e.rest} s{" "}
+            {e.load}
+          </strong>
+          <Instructions exercise={e} />
+          <p>{e.notes}</p>
+        </div>
+      ))}
+      <Calendar version={v} />
+    </div>
+  );
+}
