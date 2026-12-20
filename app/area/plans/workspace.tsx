@@ -26,6 +26,7 @@ export function Workspace({
   studio: string;
   patient: {
     id: string;
+    full_name: string;
     email: string;
     patient_id: string | null;
     archived: boolean;
@@ -47,6 +48,8 @@ export function Workspace({
   const props = {
     studio,
     card: patient.id,
+    recipient: patient.full_name,
+    targetVersion: latest ? latest.version + Number(!!latest.published) : 1,
     linked: !!patient.patient_id,
     list,
     expected: current?.revision ?? null,

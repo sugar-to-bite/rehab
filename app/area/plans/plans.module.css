@@ -79,8 +79,44 @@
   justify-content: flex-end;
 }
 .foot label,
+.recipient,
 .foot p {
   width: 100%;
+}
+.recipient {
+  color: var(--teal-dark);
+  font-size: .92rem;
+  overflow-wrap: anywhere;
+}
+.foot label {
+  display: grid;
+  grid-template-columns: auto 1fr;
+}
+.today {
+  display: grid;
+  gap: 8px;
+  padding: 16px;
+  background: var(--mint);
+  border-radius: 16px;
+  color: var(--ink);
+}
+.today h3 { margin: 0; }
+.task {
+  display: grid;
+  gap: 4px;
+  border-top: 1px solid #b5d7cf;
+  padding-top: 12px;
+}
+.task a {
+  display: flex;
+  align-items: center;
+  color: var(--teal-dark);
+  font-weight: 700;
+  text-decoration: underline;
+}
+.box:target {
+  border-color: var(--teal);
+  scroll-margin-top: 16px;
 }
 .days {
   display: grid;

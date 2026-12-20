@@ -36,6 +36,7 @@ export default async function Page({
     <>
       <Link href={"/area/" + studio}>← Pazienti</Link>
       <h1>{data.full_name}</h1>
+      <small>Scheda {data.id.slice(0, 8)}</small>
       <Workspace
         studio={studio}
         patient={data}

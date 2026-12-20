@@ -72,12 +72,54 @@ export function Instructions({ exercise: e }: { exercise: Exercise }) {
     </>
   );
 }
-export function Calendar({ version: v }: { version: Draft }) {
+function dayIndex(v: Draft, today: string) {
+  return (Date.parse(today) - Date.parse(v.starts)) / 86400000;
+}
+
+function Dose({ item: e }: { item: Item }) {
+  return (
+    <strong>
+      {e.sets} serie{e.reps ? " × " + e.reps + " rip." : ""}
+      {e.seconds ? " · " + e.seconds + " s" : ""} · Recupero {e.rest} s{" "}
+      {e.load}
+    </strong>
+  );
+}
+
+export function Today({ version: v, today }: { version: Version; today: string }) {
+  const day = dayIndex(v, today);
+  const scheduled = v.items.map((item, index) => ({ item, index }))
+    .filter(({ item }) => item.days.includes(day));
+  return (
+    <div className={s.today}>
+      <h3>{v.objective}</h3>
+      <small>{v.author} · v{v.version}</small>
+      {day < 0 ? <p>Il piano inizia il {date(v.starts)}.</p>
+        : day >= v.weeks * 7 ? <p>Calendario terminato il {date(v.starts, v.weeks * 7 - 1)}.</p>
+        : !scheduled.length ? <p>Riposo · Nessun esercizio previsto oggi.</p>
+        : <>
+          {v.restrictions && <p>Precauzioni · {v.restrictions}</p>}
+          {scheduled.map(({ item, index }) => (
+            <div className={s.task} key={index}>
+              <span>{item.name}</span>
+              <Dose item={item} />
+              <a href={`#exercise-${v.id}-${index}`} aria-label={`Istruzioni per ${item.name}`}>
+                Istruzioni ↓
+              </a>
+            </div>
+          ))}
+        </>}
+    </div>
+  );
+}
+
+export function Calendar({ version: v, today }: { version: Draft; today?: string }) {
+  const week = today ? Math.floor(dayIndex(v, today) / 7) : 0;
   return (
     <div className={s.stack}>
       <h3>Calendario</h3>
       {Array.from({ length: v.weeks }, (_, w) => (
-        <details key={w} open={w === 0}>
+        <details key={w} open={w === Math.max(0, Math.min(week, v.weeks - 1))}>
           <summary>
             Settimana {w + 1} · {date(v.starts, w * 7)}
           </summary>
@@ -98,7 +140,7 @@ export function Calendar({ version: v }: { version: Draft }) {
     </div>
   );
 }
-export function Program({ version: v }: { version: Version }) {
+export function Program({ version: v, today }: { version: Version; today?: string }) {
   return (
     <div className={s.stack}>
       <div>
@@ -122,18 +164,14 @@ export function Program({ version: v }: { version: Version }) {
       {v.phase && <p>Fase · {v.phase}</p>}
       {v.restrictions && <p>Precauzioni · {v.restrictions}</p>}
       {v.items.map((e, i) => (
-        <div className={s.box} key={i}>
+        <div className={s.box} key={i} id={today ? `exercise-${v.id}-${i}` : undefined} tabIndex={today ? -1 : undefined}>
           <h3>{e.name}</h3>
-          <strong>
-            {e.sets} serie{e.reps ? " × " + e.reps + " rip." : ""}
-            {e.seconds ? " · " + e.seconds + " s" : ""} · Recupero {e.rest} s{" "}
-            {e.load}
-          </strong>
+          <Dose item={e} />
           <Instructions exercise={e} />
           <p>{e.notes}</p>
         </div>
       ))}
-      <Calendar version={v} />
+      <Calendar version={v} today={today} />
     </div>
   );
 }

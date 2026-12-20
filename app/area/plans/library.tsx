@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useRef, useState, useTransition, type ReactNode } from "react";
+import { useEffect, useId, useRef, useState, useTransition, type ReactNode } from "react";
 import { save } from "./actions";
 import { Instructions, type Exercise } from "./program";
 import s from "./plans.module.css";
@@ -12,6 +12,7 @@ export function Modal({
   onSave,
   primary = false,
   review = false,
+  context,
   reset,
 }: {
   label: string;
@@ -21,9 +22,11 @@ export function Modal({
   onSave: (data: FormData, publish: boolean) => Promise<string>;
   primary?: boolean;
   review?: boolean;
+  context?: string;
   reset?: () => void;
 }) {
   const [approved, approve] = useState(false);
+  const contextId = useId();
   const ref = useRef<HTMLDialogElement>(null);
   const [busy, startSaving] = useTransition();
   const [publishing, setPublishing] = useState(false);
@@ -104,11 +107,13 @@ export function Modal({
               {children}
             </div>
             <div className={s.foot}>
+              {context && <strong id={contextId} className={s.recipient}>{context}</strong>}
               {error && <p role="alert">{error}</p>}
               {review && (
                 <label className={s.row}>
                   <input
                     type="checkbox"
+                    aria-describedby={context ? contextId : undefined}
                     checked={approved}
                     onChange={(e) => approve(e.target.checked)}
                   />

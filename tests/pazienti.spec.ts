@@ -64,6 +64,10 @@ test("gestione paziente e invito monouso tra due sessioni", async ({
     await expect(dialog).toBeHidden();
     await click("Nuovo paziente");
     await dialog.getByLabel("Nome e cognome").fill("Paola Test");
+    const email = dialog.getByLabel("Email del paziente");
+    await email.fill("invalida");
+    await click("Aggiungi paziente");
+    await expect(email).toBeFocused();
     await dialog.getByLabel("Email del paziente").fill(patient.email);
     await click("Aggiungi paziente");
     const row = page.getByRole("article");
@@ -75,6 +79,8 @@ test("gestione paziente e invito monouso tra due sessioni", async ({
     const search = page.getByLabel("Cerca paziente");
     await search.fill("Nessuna corrispondenza");
     await expect(row).toHaveCount(0);
+    await click("Azzera filtri");
+    await expect(row).toHaveCount(1);
     await search.fill("rossi");
     await click("Archivia");
     await click("Archivia paziente");
@@ -185,7 +191,11 @@ test("piani manuali e isolamento nello stesso studio", async ({
   const pages = [
     page,
     ...(await Promise.all(
-      [1, 2, 3].map(() => browser.newPage({ viewport: page.viewportSize() })),
+      [1, 2, 3].map(() => browser.newPage({
+        viewport: page.viewportSize(),
+        isMobile: page.viewportSize()!.width < 500,
+        hasTouch: page.viewportSize()!.width < 500,
+      })),
     )),
   ];
   const [, second, patient, other] = pages;
@@ -247,6 +257,10 @@ test("piani manuali e isolamento nello stesso studio", async ({
     await open(page);
     await click("Valutazioni");
     await click("Nuova valutazione");
+    await dialog.getByLabel("Valutazione clinica").fill("Da scartare");
+    await click("Annulla");
+    await click("Nuova valutazione");
+    await expect(dialog.getByLabel("Valutazione clinica")).toHaveValue("");
     await dialog
       .getByLabel("Valutazione clinica")
       .fill("Valutazione riservata");
@@ -274,6 +288,15 @@ test("piani manuali e isolamento nello stesso studio", async ({
     await submit();
     await click("Piano");
     await click("Nuovo piano");
+    const recipient = page.locator("h1").first();
+    const code = await page.getByText(/^Scheda [a-f0-9]{8}$/).innerText();
+    const context = (version: number) => expect(dialog.getByRole("checkbox"))
+      .toHaveAccessibleDescription(new RegExp(code + " · v" + version + "$"));
+    await context(1);
+    await expect(dialog).toContainText(await recipient.innerText());
+    const today = new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Rome" });
+    const offset = (days: number) => new Date(Date.parse(today) + days * 86400000).toISOString().slice(0, 10);
+    await dialog.getByLabel("Inizio").fill(offset(-7));
     await dialog.getByLabel("Obiettivo").fill("Prima fase");
     await dialog.getByLabel("Fase", { exact: true }).fill("A");
     await dialog.getByLabel("Settimane").selectOption("2");
@@ -283,6 +306,20 @@ test("piani manuali e isolamento nello stesso studio", async ({
     await dialog.getByLabel("Ripetizioni").fill("5");
     await dialog.locator("[aria-pressed]").first().click();
     await click("Ripeti la prima settimana su tutte");
+    const days = dialog.locator("[aria-pressed]");
+    await days.nth(7).click();
+    await days.nth(8).click();
+    const repeat = "Ripeti la prima settimana su tutte";
+    page.once("dialog", d => d.dismiss());
+    await click(repeat);
+    await expect(days.nth(8)).toHaveAttribute("aria-pressed", "true");
+    await dialog.getByRole("checkbox").check();
+    page.once("dialog", d => d.accept());
+    await click(repeat);
+    await expect(days.nth(7)).toHaveAttribute("aria-pressed", "true");
+    await expect(days.nth(8)).toHaveAttribute("aria-pressed", "false");
+    await expect(dialog.getByRole("checkbox")).not.toBeChecked();
+    expect(await dialog.evaluate(d => d.scrollWidth - d.clientWidth)).toBe(0);
     await expect(dialog.getByText(/2 sedute/)).toBeVisible();
     await submit("Salva bozza");
     await patient.reload();
@@ -316,11 +353,21 @@ test("piani manuali e isolamento nello stesso studio", async ({
     await dialog.getByLabel("Obiettivo").fill("Seconda fase");
     await submit("Salva bozza");
     await patient.reload();
-    await expect(patient.getByText("Prima fase")).toBeVisible();
+    const daily = patient.getByRole("article");
+    await expect(daily.getByText("Prima fase")).toBeVisible();
+    await expect(daily.getByText("Movimento A")).toBeInViewport();
+    await expect(daily).toContainText("3 serie × 5 rip.");
+    await expect(patient.locator("details[open] summary")).toContainText("Settimana 2");
+    expect(await patient.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBe(0);
+    const instructions = daily.getByRole("link", { name: "Istruzioni per Movimento A" });
+    if (page.viewportSize()!.width < 500) await instructions.tap();
+    else await instructions.click();
+    await expect(patient.getByText("Prima istruzione")).toBeInViewport();
     await expect(patient.getByText("Prima istruzione")).toBeVisible();
     await expect(patient.locator("body")).not.toContainText("Solo titolare");
     await expect(patient.locator("body")).not.toContainText("Seconda fase");
     await click("Modifica");
+    await context(2);
     await approval.check();
     await submit("Approva e pubblica");
     for (const [name, text] of [
@@ -331,12 +378,13 @@ test("piani manuali e isolamento nello stesso studio", async ({
       await click(name);
       await submit("Conferma");
       await patient.reload();
-      await expect(patient.getByText(text)).toBeVisible();
+      await expect(patient.getByText(text).first()).toBeVisible();
     }
     await click("Storico");
     await expect(page.getByText(/Pubblicazione v2/)).toBeVisible();
     await page.locator("summary").filter({ hasText: "Prima fase" }).click();
     await click("Duplica");
+    await context(1);
     await expect(dialog.getByLabel("Obiettivo")).toHaveValue("Prima fase");
     await submit("Salva bozza");
     await click("Piano");

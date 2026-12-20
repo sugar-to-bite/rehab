@@ -39,6 +39,13 @@ Ogni contenuto modificabile deve rendere visibile il proprio stato:
 5. `Salva bozza` porta alle viste read-only senza rendere il piano visibile al paziente.
 6. `Approva e pubblica` è l'azione primaria e richiede un check esplicito di avvenuta verifica clinica; resta disabilitata finché il check non è selezionato.
 7. La pubblicazione genera una versione e una voce nel log delle modifiche.
+8. Accanto alla verifica clinica mantenere visibili nome, codice breve della scheda e versione di destinazione, anche durante una duplicazione. Evitare di ripetere l’indirizzo email.
+9. Prima di copiare la prima settimana sulle altre, chiedere conferma solo se verranno eliminati giorni selezionati. Indicare le settimane interessate e consentire di annullare senza modifiche.
+
+## Giornata del paziente
+
+- Aprire lo studio con la data odierna e i soli esercizi previsti oggi, raggruppati per piano pubblicato, con dose, precauzioni e collegamento alle istruzioni.
+- Distinguere riposo, calendario futuro o terminato e sospensione. Aprire il calendario sulla settimana corrente. Usare il fuso Europe/Rome come nell’editor.
 
 ## Gerarchia delle azioni
 
@@ -85,6 +92,7 @@ Ogni contenuto modificabile deve rendere visibile il proprio stato:
 - Label associate a ogni input; icone decorative escluse dalle tecnologie assistive.
 - Focus visibile e navigazione completa da tastiera.
 - Contrasto sufficiente e significato mai affidato al solo colore.
+- Per il testo piccolo dei badge verificare un rapporto di contrasto di almeno 4,5:1 sullo sfondo effettivo.
 - Su mobile, griglie e barre di azione diventano verticali senza perdere gerarchia o contesto.
 
 ## Tracciabilità

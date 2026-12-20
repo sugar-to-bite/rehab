@@ -14,6 +14,8 @@ import s from "./plans.module.css";
 export function Editor({
   studio,
   card,
+  recipient,
+  targetVersion,
   linked,
   list,
   expected,
@@ -22,6 +24,8 @@ export function Editor({
 }: {
   studio: string;
   card: string;
+  recipient: string;
+  targetVersion: number;
   linked: boolean;
   list: Exercise[];
   expected: string | null;
@@ -56,6 +60,7 @@ export function Editor({
       title={duplicate ? "Duplica piano" : label}
       reset={() => set(initial())}
       review={linked}
+      context={`${recipient} · Scheda ${card.slice(0, 8)} · v${targetVersion}`}
       accept="Salva bozza"
       onSave={(_, publish) => {
         if (v.items.some((e) => !e.reps && !e.seconds))
@@ -215,13 +220,24 @@ export function Editor({
             <button
               type="button"
               className="button"
-              onClick={() =>
+              onClick={(event) => {
+                const first = item.days.filter((d) => d < 7);
+                const affected = [...new Set(item.days
+                  .filter((d) => d >= 7 && !first.includes(d % 7))
+                  .map((d) => Math.floor(d / 7) + 1))].sort((a, b) => a - b);
+                if (affected.length && !window.confirm(
+                  `${item.name} · Settimane interessate: ${affected.join(", ")}. ` +
+                  "Alcuni giorni selezionati verranno rimossi. Sostituire la programmazione con quella della prima settimana?"
+                )) {
+                  event.stopPropagation();
+                  return;
+                }
                 update(i, {
                   days: Array.from({ length: v.weeks }, (_, w) =>
-                    item.days.filter((d) => d < 7).map((d) => w * 7 + d),
+                    first.map((d) => w * 7 + d),
                   ).flat(),
-                })
-              }
+                });
+              }}
             >
               Ripeti la prima settimana su tutte
             </button>

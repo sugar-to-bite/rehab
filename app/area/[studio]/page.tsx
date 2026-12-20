@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { requireUser } from "@/lib/auth/server";
 import { logout } from "../actions";
 import { Directory, type Card } from "./directory";
-import { Program, type Version } from "../plans/program";
+import { date, Program, Today, type Version } from "../plans/program";
 
 export default async function Studio({
   params,
@@ -47,6 +47,7 @@ export default async function Studio({
         data: { id: string; current: Version | null }[];
       }),
   ]);
+  const today = new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Rome" });
   return (
     <>
       <p className="eyebrow">
@@ -62,15 +63,18 @@ export default async function Studio({
         (plans.error ? (
           <p role="alert">Piani non disponibili</p>
         ) : plans.data.length ? (
-          plans.data.map((p) => (
-            <article key={p.id}>
-              {p.current ? (
-                <Program version={p.current} />
-              ) : (
-                <p>Piano sospeso</p>
-              )}
-            </article>
-          ))
+          <>
+            <h2>Oggi · {date(today)}</h2>
+            {plans.data.map((p) => (
+              <article key={p.id}>
+                {p.current ? <Today version={p.current} today={today} /> : <p>Piano sospeso</p>}
+              </article>
+            ))}
+            {plans.data.some((p) => p.current) && <h2>Programma completo</h2>}
+            {plans.data.map((p) => p.current && (
+              <Program key={p.id} version={p.current} today={today} />
+            ))}
+          </>
         ) : (
           <p>Nessun piano pubblicato</p>
         ))}

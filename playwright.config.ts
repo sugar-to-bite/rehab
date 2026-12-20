@@ -14,13 +14,15 @@ export default defineConfig({
     headless: true,
     locale: "it-IT",
     timezoneId: "Europe/Rome",
-    screenshot: "only-on-failure",
+    screenshot: "off",
     trace: "off",
     video: "off"
   },
   projects: [
     { name: "desktop", use: { viewport: { width: 1366, height: 768 } } },
-    { name: "mobile", use: { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true } }
+    { name: "mobile", use: { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true } },
+    { name: "small", use: { viewport: { width: 360, height: 800 }, isMobile: true, hasTouch: true } },
+    { name: "wide", use: { viewport: { width: 1920, height: 1080 } } }
   ],
   webServer: {
     env: { CI: "true", FORCE_COLOR: "0" },
