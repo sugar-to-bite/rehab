@@ -1,0 +1,102 @@
+# Linee guida UI/UX di RE.HAB
+
+Questo documento è il riferimento condiviso per ogni sviluppo UI/UX dell'app. Prima di introdurre o modificare schermate, componenti, testi o flussi, verificare la coerenza con queste regole e aggiornare il documento quando emerge una nuova decisione riutilizzabile.
+
+## Principi
+
+- Rendere sempre evidente se l'utente sta consultando, modificando o pubblicando dati.
+- Privilegiare chiarezza clinica, tracciabilità e prevenzione degli errori rispetto alla velocità percepita.
+- Mostrare una sola azione primaria per contesto; le azioni secondarie non devono competere visivamente.
+- Usare termini concreti che descrivano l'effetto: `Salva bozza`, `Approva e pubblica`, `Annulla`.
+- Non usare `Salva` quando l'azione rende dati visibili al paziente.
+- Il paziente vede solo contenuti esplicitamente approvati e pubblicati dal professionista.
+
+## Stati dei contenuti clinici
+
+Ogni contenuto modificabile deve rendere visibile il proprio stato:
+
+- **Nessun contenuto**: empty state con spiegazione breve e CTA di creazione.
+- **Bozza**: badge ambra; non visibile al paziente.
+- **Pubblicato/attivo**: badge verde con numero di versione, quando applicabile.
+- **Revisione in corso**: badge blu; la versione pubblicata precedente resta disponibile al paziente.
+- **Errore o attenzione clinica**: corallo/rosso, accompagnato da testo e non comunicato solo tramite colore.
+
+## Consultazione e modifica
+
+- Le schermate di dettaglio sono read-only per impostazione predefinita.
+- Il comando `Modifica` è posizionato in alto a destra del pannello interessato.
+- La modalità modifica sostituisce `Modifica` con `Annulla` e `Salva bozza`.
+- `Annulla` ripristina l'ultima versione salvata senza effetti esterni.
+- Campi read-only sono mostrati come testo strutturato, non come input disabilitati.
+- Una modifica a un contenuto già pubblicato crea una bozza/revisione; non modifica silenziosamente ciò che vede il paziente.
+
+## Creazione e pubblicazione dei piani
+
+1. In assenza di piano, mostrare `Crea piano` nelle sezioni pertinenti.
+2. La creazione apre un popup modale dedicato con informazioni del piano ed esercizi della prima settimana, mantenendo visibile il contesto sottostante.
+3. I valori suggeriti o dimostrativi possono essere precompilati, ma devono restare modificabili e dichiarati.
+4. Nel popup di creazione sono sempre disponibili sia `Salva bozza` sia `Approva e pubblica`, così il professionista può scegliere se interrompere il flusso o completarlo direttamente.
+5. `Salva bozza` porta alle viste read-only senza rendere il piano visibile al paziente.
+6. `Approva e pubblica` è l'azione primaria e richiede un check esplicito di avvenuta verifica clinica; resta disabilitata finché il check non è selezionato.
+7. La pubblicazione genera una versione e una voce nel log delle modifiche.
+
+## Gerarchia delle azioni
+
+- Al passaggio del mouse evidenziare il bordo. Alla pressione mostrare un effetto incavo. Per una selezione persistente usare una spunta e lo stato accessibile corrispondente.
+- Per aprire una pagina usare un link. Mantenere l’etichetta stabile durante la navigazione, senza indicatore di caricamento nel link. Lo stesso vale per il cambio di sezione e l’apertura di un dialogo.
+- Per operazioni come salvataggio, pubblicazione, inviti e autenticazione mostrare sul pulsante lo stato di avanzamento finché si attende il risultato. Bloccare gli invii duplicati e distinguere l’attesa dai comandi disabilitati. Rispettare la preferenza di movimento ridotto.
+
+- **Primaria**: sfondo teal; una sola per area decisionale.
+- **Secondaria**: fondo bianco e bordo neutro, per esempio `Modifica`.
+- **Terziaria**: stile ghost, per esempio `Annulla`.
+- Le azioni di salvataggio negli editor lunghi restano visibili in una barra inferiore sticky.
+- Quando `Salva bozza` e `Approva e pubblica` convivono, la pubblicazione è primaria e il salvataggio della bozza è secondario.
+- Le azioni distruttive richiedono stile e conferma dedicati; non riutilizzare il colore primario.
+
+## Popup e azioni contestuali
+
+- Le azioni contestuali che avviano un flusso composto o multi-sezione, come `Crea piano`, aprono un popup modale senza sostituire la pagina di provenienza.
+- Le modifiche brevi e circoscritte possono restare inline quando il contesto è già completamente visibile.
+- Navigazione, cambio tab e consultazione non aprono popup.
+- Il popup contiene titolo esplicito, contesto, azione primaria, `Annulla` e comando di chiusura.
+- `Esc`, `Annulla` e chiusura tramite icona hanno lo stesso effetto e non salvano modifiche.
+- Durante l'apertura il focus entra nel popup, resta confinato al suo interno e torna all'azione di origine alla chiusura.
+- Lo sfondo viene oscurato e non è interagibile; il contenuto del popup può scorrere indipendentemente.
+- Evitare popup per semplici messaggi di successo: usare feedback inline o toast non bloccanti.
+
+## Struttura visiva
+
+- Header del pannello: titolo a sinistra; stato e azioni a destra.
+- Contenuti raggruppati in card con bordo leggero, raggio coerente e spaziatura regolare.
+- Etichette brevi sopra i valori; contenuto leggibile sotto.
+- Empty state con icona, titolo, descrizione e una CTA.
+- Usare gli stessi componenti per badge, pulsanti, campi, note informative ed empty state in tutta l'app.
+
+## Linguaggio
+
+- Testi brevi, diretti e non ambigui.
+- Distinguere sempre tra `bozza`, `approvato` e `pubblicato`.
+- Dichiarare chiaramente dati fittizi, suggerimenti automatici e contenuti non ancora verificati.
+- Evitare linguaggio che faccia sembrare automatica una decisione clinica.
+
+## Accessibilità e responsive
+
+- Target interattivi di almeno 44 px.
+- Label associate a ogni input; icone decorative escluse dalle tecnologie assistive.
+- Focus visibile e navigazione completa da tastiera.
+- Contrasto sufficiente e significato mai affidato al solo colore.
+- Su mobile, griglie e barre di azione diventano verticali senza perdere gerarchia o contesto.
+
+## Tracciabilità
+
+- Registrare creazione, salvataggio, approvazione, pubblicazione e revisione.
+- Mostrare autore, data e versione per i contenuti clinici pubblicati.
+- Non sovrascrivere una versione pubblicata mentre esiste una revisione in bozza.
+
+## Riferimenti di prodotto
+
+- [GOV.UK Design System · Pulsanti e link](https://design-system.service.gov.uk/components/button/)
+- [IBM Carbon · Indicatori di attesa nelle azioni](https://carbondesignsystem.com/components/inline-loading/usage/)
+- [W3C · Messaggi di stato accessibili](https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html)
+
+Il modello generale prende spunto dai flussi professionista-paziente di Physitrack/PhysiApp e MedBridge: il professionista prepara e assegna il programma; il paziente consulta ed esegue esclusivamente il programma pubblicato.

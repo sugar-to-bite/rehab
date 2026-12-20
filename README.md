@@ -21,6 +21,8 @@ Apri `http://localhost:3000`.
 
 ## Verifiche
 
+Consulta la [documentazione UX](docs/ux/README.md) per le regole di interfaccia, il prompt di audit, i test di usabilità e i risultati.
+
 ```bash
 npm run lint
 npm run typecheck
