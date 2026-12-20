@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, useTransition, type ReactNode } from "react";
 import { save } from "./actions";
 import { Instructions, type Exercise } from "./program";
 import s from "./plans.module.css";
@@ -25,11 +25,12 @@ export function Modal({
 }) {
   const [approved, approve] = useState(false);
   const ref = useRef<HTMLDialogElement>(null);
+  const [busy, startSaving] = useTransition();
   const [open, setOpen] = useState(false),
-    [busy, setBusy] = useState(false),
     [error, setError] = useState("");
   useEffect(() => {
     if (open) ref.current?.showModal();
+    else ref.current?.close();
   }, [open]);
   return (
     <>
@@ -55,7 +56,7 @@ export function Modal({
       >
         {open && (
           <form
-            onSubmit={async (e) => {
+            onSubmit={(e) => {
               e.preventDefault();
               if (busy) return;
               const publish =
@@ -63,21 +64,19 @@ export function Modal({
                   "value",
                 ) === "publish";
               if (publish && (!review || !approved)) return;
-              setBusy(true);
-              try {
-                const msg = await onSave(
-                  new FormData(e.currentTarget),
-                  publish,
-                );
-                setError(msg);
-                if (!msg) ref.current?.close();
-              } catch {
-                setError(
-                  "Connessione interrotta. Verifica prima di riprovare.",
-                );
-              } finally {
-                setBusy(false);
-              }
+              const data = new FormData(e.currentTarget);
+              // Chiudi insieme al render che riceve la nuova revisione dal server.
+              startSaving(async () => {
+                try {
+                  const msg = await onSave(data, publish);
+                  startSaving(() => {
+                    setError(msg);
+                    if (!msg) setOpen(false);
+                  });
+                } catch {
+                  setError("Connessione interrotta. Verifica prima di riprovare.");
+                }
+              });
             }}
           >
             <div className={s.row}>
