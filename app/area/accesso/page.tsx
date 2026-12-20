@@ -1,3 +1,4 @@
+import { Submit } from "@/app/area/feedback";
 import { authConfig } from "@/lib/auth/config";
 import { login } from "../actions";
 
@@ -18,7 +19,7 @@ export default async function Accesso({ searchParams }: {
       <div className="field"><label htmlFor="password">Password</label>
         <input id="password" name="password" type="password" autoComplete="current-password" required /></div>
       {errore && <p role="alert">Accesso non riuscito. Controlla i dati e riprova.</p>}
-      <button className="button primary">Accedi</button>
+      <Submit waiting="Accesso…">Accedi</Submit>
     </form>
   </>;
 }

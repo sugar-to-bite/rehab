@@ -1,6 +1,6 @@
 import { requireUser } from "@/lib/auth/server";
 import { notFound } from "next/navigation";
-import Link from "next/link";
+import Link from "@/app/area/feedback";
 import { Workspace } from "../../../plans/workspace";
 export default async function Page({
   params,

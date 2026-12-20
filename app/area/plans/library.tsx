@@ -26,6 +26,7 @@ export function Modal({
   const [approved, approve] = useState(false);
   const ref = useRef<HTMLDialogElement>(null);
   const [busy, startSaving] = useTransition();
+  const [publishing, setPublishing] = useState(false);
   const [open, setOpen] = useState(false),
     [error, setError] = useState("");
   useEffect(() => {
@@ -64,6 +65,7 @@ export function Modal({
                   "value",
                 ) === "publish";
               if (publish && (!review || !approved)) return;
+              setPublishing(publish);
               const data = new FormData(e.currentTarget);
               // Chiudi insieme al render che riceve la nuova revisione dal server.
               startSaving(async () => {
@@ -123,19 +125,23 @@ export function Modal({
               </button>
               <button
                 disabled={busy}
+                aria-busy={busy && !publishing}
                 className={
                   accept === "Salva bozza" ? "button" : "button primary"
                 }
               >
-                {accept}
+                {busy && !publishing ? <span className="working" role="status">
+                  {accept === "Conferma" ? "Aggiornamento…" : "Salvataggio…"}
+                </span> : accept}
               </button>
               {accept === "Salva bozza" && (
                 <button
                   value="publish"
+                  aria-busy={busy && publishing}
                   disabled={busy || !approved}
                   className="button primary"
                 >
-                  Approva e pubblica
+                  {busy && publishing ? <span className="working" role="status">Pubblicazione…</span> : "Approva e pubblica"}
                 </button>
               )}
             </div>

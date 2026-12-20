@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/app/area/feedback";
 import { notFound } from "next/navigation";
 import { requireUser } from "@/lib/auth/server";
 import { Library } from "../../plans/library";

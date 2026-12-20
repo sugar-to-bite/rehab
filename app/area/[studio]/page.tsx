@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link, { Submit } from "@/app/area/feedback";
 import { notFound } from "next/navigation";
 import { requireUser } from "@/lib/auth/server";
 import { logout } from "../actions";
@@ -25,26 +25,28 @@ export default async function Studio({
   if (error) throw new Error("Studio non disponibile");
   if (!membership) notFound();
   const therapist = membership.role === "therapist";
-  const cards = therapist
-    ? await db
+  const [cards, result, plans] = await Promise.all([
+    therapist
+    ? db
         .from("patient_cards")
         .select("id,full_name,email,archived,patient_id,expires_at")
         .eq("practice_id", studio)
         .eq("therapist_id", user.id)
         .order("full_name")
         .returns<Card[]>()
-    : null;
-  const result = await db
+    : null,
+    db
     .from("care_assignments")
     .select("practice_id", { count: "exact", head: true })
     .eq("practice_id", studio)
-    .eq(therapist ? "therapist_id" : "patient_id", user.id);
-  const plans = therapist
+    .eq(therapist ? "therapist_id" : "patient_id", user.id),
+    therapist
     ? null
-    : ((await db.rpc("read_plans", { studio, card: null })) as {
+    : db.rpc("read_plans", { studio, card: null }).then(response => response as {
         error: unknown;
         data: { id: string; current: Version | null }[];
-      });
+      }),
+  ]);
   return (
     <>
       <p className="eyebrow">
@@ -94,7 +96,7 @@ export default async function Studio({
         Tutti gli studi
       </Link>
       <form action={logout}>
-        <button className="button ghost">Esci</button>
+        <Submit className="button ghost" waiting="Uscita…">Esci</Submit>
       </form>
     </>
   );

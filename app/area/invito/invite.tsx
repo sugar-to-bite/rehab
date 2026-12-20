@@ -1,5 +1,6 @@
 "use client";
 
+import { Submit } from "@/app/area/feedback";
 import { useState } from "react";
 import { joinPractice } from "../patients";
 import { logout } from "../actions";
@@ -27,9 +28,9 @@ export function Invite({ email }: { email?: string }) {
       </>}
       <input type="hidden" name="mode" value={signup ? "register" : "login"} />
       {notice && <p role="status">{notice}</p>}
-      <button className="button primary" disabled={busy}>{email ? "Accetta invito" : signup ? "Crea account" : "Accedi e accetta"}</button>
+      <button className="button primary" disabled={busy} aria-busy={busy}>{busy ? <span className="working" role="status">Attendi…</span> : email ? "Accetta invito" : signup ? "Crea account" : "Accedi e accetta"}</button>
     </form>
-    {email ? <form action={logout}><button className="button ghost">Esci e riapri il link con un altro account</button></form>
+    {email ? <form action={logout}><Submit className="button ghost" waiting="Uscita…">Esci e riapri il link con un altro account</Submit></form>
       : <button className="button ghost" disabled={busy} onClick={() => {setSignup(!signup); setNotice("");}}>
         {signup ? "Ho già un account" : "Non ho un account"}</button>}
   </>;

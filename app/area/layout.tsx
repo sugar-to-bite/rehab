@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/app/area/feedback";
 import type { ReactNode } from "react";
 import styles from "./area.module.css";
 

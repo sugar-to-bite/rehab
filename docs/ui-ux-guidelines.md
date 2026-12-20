@@ -42,6 +42,9 @@ Ogni contenuto modificabile deve rendere visibile il proprio stato:
 
 ## Gerarchia delle azioni
 
+- Al passaggio del mouse evidenziare il bordo. Alla pressione mostrare un effetto incavo. Per una selezione persistente usare una spunta e lo stato accessibile corrispondente.
+- Durante una richiesta indicare subito l’azione in corso sul comando attivato. Bloccare gli invii duplicati e distinguere l’attesa dai comandi disabilitati. Rispettare la preferenza di movimento ridotto.
+
 - **Primaria**: sfondo teal; una sola per area decisionale.
 - **Secondaria**: fondo bianco e bordo neutro, per esempio `Modifica`.
 - **Terziaria**: stile ghost, per esempio `Annulla`.

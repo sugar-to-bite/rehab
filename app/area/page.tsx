@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link, { Submit } from "@/app/area/feedback";
 import { requireUser } from "@/lib/auth/server";
 import { logout } from "./actions";
 
@@ -16,6 +16,6 @@ export default async function Area() {
         <Link key={row.practice_id} className="button" href={`/area/${row.practice_id}`}>
           {row.practices.name} · {row.role === "therapist" ? "Fisioterapista" : "Paziente"}
         </Link>) : <p>Nessuno studio associato. Chiedi allo studio di attivare il tuo accesso.</p>}
-    <form action={logout}><button className="button ghost">Esci</button></form>
+    <form action={logout}><Submit className="button ghost" waiting="Uscita…">Esci</Submit></form>
   </>;
 }

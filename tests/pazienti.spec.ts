@@ -251,7 +251,21 @@ test("piani manuali e isolamento nello stesso studio", async ({
       .getByLabel("Valutazione clinica")
       .fill("Valutazione riservata");
     await dialog.getByLabel("Note private").fill("Solo titolare");
-    await submit();
+    // Trattieni la risposta per controllare anche il caso di rete lenta.
+    let release!: () => void;
+    const gate = new Promise<void>((resolve) => { release = resolve; });
+    await page.route(page.url(), async route => {
+      if (route.request().method() === "POST") await gate;
+      await route.continue();
+    }, { times: 1 });
+    try {
+      await dialog.getByRole("button", { name: "Salva", exact: true }).click();
+      const saving = dialog.locator('button[aria-busy="true"]');
+      await expect(saving.getByRole("status")).toHaveText("Salvataggio…");
+      await expect(saving).toBeDisabled();
+      await expect(saving).toHaveAttribute("aria-busy", "true");
+    } finally { release(); }
+    await expect(dialog).toBeHidden();
     await expect(page.getByText("Solo titolare")).toBeVisible();
     await click("Esercizi");
     await click("Nuovo esercizio");

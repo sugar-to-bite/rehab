@@ -2,7 +2,7 @@
 
 import { useRef, useState, useTransition } from "react";
 import { QRCodeSVG } from "qrcode.react";
-import Link from "next/link";
+import Link from "@/app/area/feedback";
 import { Archive, Link2, UserPlus, Users, X } from "lucide-react";
 import { managePatient } from "../patients";
 import styles from "./directory.module.css";
@@ -137,8 +137,9 @@ export function Directory({ cards, studio, now }: { cards: Card[]; studio: strin
         {error && <p role="alert">{error}</p>}
         <div className={styles.actions}>
           <button type="button" className="button ghost" disabled={busy} onClick={()=>dialog.current?.close()}>Annulla</button>
-          <button disabled={busy} className={mode==="archive"||mode==="revoke" ? "button "+styles.danger : "button primary"}>
-            {mode==="create" ? "Aggiungi paziente" : mode==="edit" ? "Salva modifiche" : mode==="invite" ? "Genera link e QR" : titles[mode]}
+          <button disabled={busy} aria-busy={busy} className={mode==="archive"||mode==="revoke" ? "button "+styles.danger : "button primary"}>
+            {busy ? <span role="status" className="working">{mode==="invite" ? "Generazione…" : "Salvataggio…"}</span> :
+              mode==="create" ? "Aggiungi paziente" : mode==="edit" ? "Salva modifiche" : mode==="invite" ? "Genera link e QR" : titles[mode]}
           </button>
         </div>
       </form>}
