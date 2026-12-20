@@ -7,7 +7,7 @@ export default async function Accesso({ searchParams }: {
   const { errore } = await searchParams;
   if (!authConfig()) return <>
     <h1>Area riservata non configurata</h1>
-    <p>Il servizio di accesso non è attivo in questo ambiente. La demo è disponibile senza account.</p>
+    <p>Il servizio di accesso non è attivo in questo ambiente.</p>
   </>;
   return <>
     <h1>Accedi a RE.HAB</h1>

@@ -7,9 +7,8 @@ export const dynamic = "force-dynamic";
 
 export default function AreaLayout({ children }: { children: ReactNode }) {
   return <main className={styles.area}>
-    <header className="topbar"><Link className="brand" href="/">RE.HAB</Link>
+    <header className="topbar"><Link className="brand" href="/area">RE.HAB</Link>
       <span className="pill">Area riservata</span></header>
     <section className="panel">{children}</section>
-    <Link className="button ghost" href="/demo/menisco">Apri la demo con dati fittizi</Link>
   </main>;
 }

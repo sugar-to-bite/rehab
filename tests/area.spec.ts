@@ -2,13 +2,19 @@ import { expect, test } from "@playwright/test";
 import { existsSync, readFileSync } from "node:fs";
 
 test("le pagine riservate non sono accessibili senza sessione", async ({ page }) => {
-  for (const path of ["/area", "/area/00000000-0000-4000-8000-000000000001"]) {
+  for (const path of ["/", "/area", "/area/00000000-0000-4000-8000-000000000001"]) {
     await page.goto(path);
     await expect(page).toHaveURL(/\/area\/accesso$/);
     await expect(page.getByRole("heading", { name: "I tuoi studi" })).toHaveCount(0);
   }
-  await page.getByRole("link", { name: /Apri la demo/ }).click();
-  await expect(page.getByRole("button", { name: "Fisioterapista" })).toBeVisible();
+  await expect(page.locator('a[href*="/demo"]')).toHaveCount(0);
+  await expect(page.locator("body")).not.toContainText(/demo/i);
+});
+
+test("il vecchio indirizzo della demo non è disponibile", async ({ request }) => {
+  for (const path of ["/demo", "/demo/menisco", "/demo/menisco/?old=1"]) {
+    expect((await request.get(path)).status()).toBe(404);
+  }
 });
 
 if (existsSync(".local-accounts.json")) {
@@ -21,6 +27,8 @@ if (existsSync(".local-accounts.json")) {
       await page.getByLabel("Password").fill(accounts[role].password);
       await page.getByRole("button",{name:"Accedi"}).click();
       await expect(page.getByRole("heading",{name:"I tuoi studi"})).toBeVisible();
+      await expect(page.locator('a[href*="/demo"]')).toHaveCount(0);
+      expect((await page.request.get("/demo/menisco")).status()).toBe(404);
       await expect(page.getByText(/Studio Bosco/)).toHaveCount(therapist ? 1 : 0);
       await page.getByText(/Studio Aurora/).click();
       await expect(page.getByRole("heading", { name: "Studio Aurora" })).toBeVisible();

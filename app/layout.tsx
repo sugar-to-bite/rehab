@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "RE.HAB · Demo MVP menisco",
-  description: "Demo condivisa del percorso fisioterapico post-operatorio del menisco"
+  title: "RE.HAB",
+  description: "Area riservata per fisioterapisti e pazienti"
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

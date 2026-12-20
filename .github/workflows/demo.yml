@@ -1,4 +1,4 @@
-name: Demo menisco
+name: RE.HAB Playwright
 on: [push, pull_request, workflow_dispatch]
 
 permissions:
@@ -29,7 +29,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
-          name: errori-demo
+          name: errori-playwright
           path: test-results/
           retention-days: 5
           if-no-files-found: ignore
