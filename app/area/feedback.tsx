@@ -1,17 +1,12 @@
 "use client";
 
-import Link, { useLinkStatus } from "next/link";
+import Link from "next/link";
 import { useFormStatus } from "react-dom";
 import type { ComponentProps } from "react";
 
-function NavigationStatus() {
-  const { pending } = useLinkStatus();
-  return pending ? <span role="status" className="working">Apertura…</span> : null;
-}
-
 export default function AreaLink({ children, ...props }: ComponentProps<typeof Link>) {
   return <Link {...props} className={("area-link " + (props.className ?? "")).trim()}>
-    <span>{children}</span><NavigationStatus />
+    {children}
   </Link>;
 }
 

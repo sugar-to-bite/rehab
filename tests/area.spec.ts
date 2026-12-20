@@ -30,8 +30,19 @@ if (existsSync(".local-accounts.json")) {
       await expect(page.locator('a[href*="/demo"]')).toHaveCount(0);
       expect((await page.request.get("/demo/menisco")).status()).toBe(404);
       await expect(page.getByText(/Studio Bosco/)).toHaveCount(therapist ? 1 : 0);
-      await page.getByText(/Studio Aurora/).click();
+      const studio = page.getByRole("link", { name: /Studio Aurora/ });
+      await studio.evaluate(link => {
+        const label = link.textContent;
+        const observer = new MutationObserver(() => {
+          if (link.textContent !== label || link.querySelector('[role="status"], .working')) {
+            document.documentElement.dataset.linkChanged = "true";
+          }
+        });
+        observer.observe(link, { childList: true, subtree: true, characterData: true });
+      });
+      await studio.click();
       await expect(page.getByRole("heading", { name: "Studio Aurora" })).toBeVisible();
+      await expect(page.locator("html")).not.toHaveAttribute("data-link-changed", "true");
       await page.reload();
       await expect(page.getByText(therapist ? "Pazienti assegnati · 1" : "Fisioterapisti associati · 1")).toBeVisible();
       await page.goto("/area/" + accounts.second);

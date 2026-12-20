@@ -43,7 +43,8 @@ Ogni contenuto modificabile deve rendere visibile il proprio stato:
 ## Gerarchia delle azioni
 
 - Al passaggio del mouse evidenziare il bordo. Alla pressione mostrare un effetto incavo. Per una selezione persistente usare una spunta e lo stato accessibile corrispondente.
-- Durante una richiesta indicare subito l’azione in corso sul comando attivato. Bloccare gli invii duplicati e distinguere l’attesa dai comandi disabilitati. Rispettare la preferenza di movimento ridotto.
+- Per aprire una pagina usare un link. Mantenere l’etichetta stabile durante la navigazione, senza indicatore di caricamento nel link. Lo stesso vale per il cambio di sezione e l’apertura di un dialogo.
+- Per operazioni come salvataggio, pubblicazione, inviti e autenticazione mostrare sul pulsante lo stato di avanzamento finché si attende il risultato. Bloccare gli invii duplicati e distinguere l’attesa dai comandi disabilitati. Rispettare la preferenza di movimento ridotto.
 
 - **Primaria**: sfondo teal; una sola per area decisionale.
 - **Secondaria**: fondo bianco e bordo neutro, per esempio `Modifica`.
@@ -93,6 +94,10 @@ Ogni contenuto modificabile deve rendere visibile il proprio stato:
 - Non sovrascrivere una versione pubblicata mentre esiste una revisione in bozza.
 
 ## Riferimenti di prodotto
+
+- [GOV.UK Design System · Pulsanti e link](https://design-system.service.gov.uk/components/button/)
+- [IBM Carbon · Indicatori di attesa nelle azioni](https://carbondesignsystem.com/components/inline-loading/usage/)
+- [W3C · Messaggi di stato accessibili](https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html)
 
 Il modello generale prende spunto dai flussi professionista-paziente di Physitrack/PhysiApp e MedBridge: il professionista prepara e assegna il programma; il paziente consulta ed esegue esclusivamente il programma pubblicato.
 
