@@ -1,5 +1,11 @@
 # Sprint 2 · Pazienti e inviti
 
+**Completato · S2** · [Roadmap](../roadmap.md) · [Backlog](../backlog.md) · [Sprint successivo](sprint-3.md)
+
+## Criteri di accettazione
+
+Verificare ricerca, modifica e archiviazione di una scheda. Un invito valido collega il paziente corretto una sola volta. Un link revocato, scaduto o presentato da un account diverso non concede accesso.
+
 ## Prova locale
 
 Avvia Docker e segui le [istruzioni dello Sprint 1](sprint-1.md). Se hai già lo stack dello Sprint 1, arrestalo con `npm run supabase:stop` e riavvialo con `npm run supabase:start` per caricare la configurazione email. Esegui `npx supabase migration up --local` e `npm run supabase:accounts`. Non occorre resettare il database.

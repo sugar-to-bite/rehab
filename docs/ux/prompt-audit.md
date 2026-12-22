@@ -7,7 +7,7 @@ Esegui ora l’audit dell’applicazione RE.HAB per fisioterapista e paziente, s
 ## Contesto e preparazione
 
 - Repository `sugar-to-bite/rehab`. Applicazione online [RE.HAB](https://rehab-pi-one.vercel.app). Stack Next.js, React, TypeScript, Supabase e Vercel.
-- Leggi `AGENTS.md`, le [linee guida UX](ui-ux-guidelines.md), i documenti degli sprint [1](../sprint-1.md), [2](../sprint-2.md) e [3](../sprint-3.md), gli [appunti sulla demo ritirata](../demo-mvp-menisco.md), gli [scenari di test](test/README.md) e gli eventuali [rapporti precedenti](risultati/README.md).
+- Leggi `AGENTS.md`, le [linee guida UX](ui-ux-guidelines.md), i documenti degli sprint [1](../sprints/sprint-1.md), [2](../sprints/sprint-2.md), [3](../sprints/sprint-3.md) e [4](../sprints/sprint-4.md), gli [appunti sulla demo ritirata](../demo-mvp-menisco.md), gli [scenari di test](test/README.md) e gli eventuali [rapporti precedenti](risultati/README.md).
 - Verifica la versione effettivamente disponibile. Al momento della richiesta gli Sprint 1–3 sono pubblicati. Sedute e feedback sono previsti nello Sprint 4. Le logiche dei protocolli clinici arriveranno successivamente. Distingui le funzioni pianificate dai difetti delle funzioni disponibili.
 - Per l’accesso online usa gli account tecnici nel file locale privato `REHAB-Lab.txt`. Cercalo sotto la cartella utente `.codex/visualizations/`, anche nelle sottocartelle. Non riportare credenziali, indirizzi personali, link di invito, QR o token in chat, log, immagini o repository.
 - Esamina online i percorsi in sola lettura. Per le prove che richiedono scritture usa l’ambiente locale isolato con dati fittizi temporanei. Rimuovi solo i dati creati per la prova. Se un percorso è bloccato, documentalo e continua con gli altri.

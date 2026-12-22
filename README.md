@@ -1,14 +1,18 @@
 # RE.HAB
 
+[Roadmap](docs/roadmap.md) · [Backlog](docs/backlog.md) · [Schede degli sprint](docs/sprints/) · [Documentazione UX](docs/ux/README.md)
+
 Repository condiviso ufficiale per lo sviluppo dell'MVP RE.HAB.
 
 La home apre l'area riservata. Per i test usa soltanto dati fittizi.
 
-L’[area riservata dello Sprint 1](docs/sprint-1.md) supporta autenticazione, più studi e assegnazioni tra professionisti e pazienti. Per provarla con account fittizi segui la guida locale.
+L’[area riservata dello Sprint 1](docs/sprints/sprint-1.md) supporta autenticazione, più studi e assegnazioni tra professionisti e pazienti. Per provarla con account fittizi segui la guida locale.
 
-Lo [Sprint 2](docs/sprint-2.md) aggiunge la dashboard del fisioterapista, la gestione dei pazienti e gli inviti tramite link e QR. La guida descrive anche come confermare la registrazione nella posta di prova locale.
+Lo [Sprint 2](docs/sprints/sprint-2.md) aggiunge la dashboard del fisioterapista, la gestione dei pazienti e gli inviti tramite link e QR. La guida descrive anche come confermare la registrazione nella posta di prova locale.
 
-Lo [Sprint 3](docs/sprint-3.md) introduce scheda clinica, libreria personale e piani manuali con calendario, pubblicazione e storico nell’area riservata.
+Lo [Sprint 3](docs/sprints/sprint-3.md) introduce scheda clinica, libreria personale e piani manuali con calendario, pubblicazione e storico nell’area riservata.
+
+Lo [Sprint 4](docs/sprints/sprint-4.md) è pianificato e riguarda esecuzione delle sedute, feedback e monitoraggio.
 
 ## Avvio locale
 

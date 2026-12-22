@@ -1,5 +1,11 @@
 # Sprint 1 · Account, studi e permessi
 
+**Completato · S1** · [Roadmap](../roadmap.md) · [Backlog](../backlog.md) · [Sprint successivo](sprint-2.md)
+
+## Criteri di accettazione
+
+Verificare che un utente anonimo venga reindirizzato al login e che ciascun ruolo veda solo gli studi autorizzati. Un accesso diretto a uno studio estraneo deve essere negato anche conoscendone l’ID.
+
 ## Ricognizione della repository privata re-hab
 
 Il vecchio progetto usa lo schema re_hab. In lib/supabase/database.types.ts il ruolo è globale sul profilo e il paziente ha un solo therapist_id. Il client in lib/supabase/server.ts usa la vecchia API sincrona dei cookie. Le migrazioni pregresse contengono anche inviti, log delle sedute, regole cliniche e permessi di servizio.
@@ -14,7 +20,7 @@ Non collegare lo Sprint a questo progetto nella configurazione attuale. Preferir
 
 ## Confini del sistema
 
-- **Demo** · `/demo/menisco` continua a usare soltanto dati fittizi e localStorage. Non richiede account e non trasferisce dati all’area riservata.
+- Il prototipo pubblico è stato ritirato. Vedi gli [appunti storici](../demo-mvp-menisco.md).
 - **Area riservata** · `/area` usa Supabase Auth con email e password, cookie HTTP-only e verifica dell’utente sul server. Il proxy di rinnovo è limitato a questo percorso. Senza configurazione l’accesso è disabilitato.
 - **Identità** · Un account Supabase può appartenere a più studi. Una sola funzione per account nello stesso studio, anche diversa da quella ricoperta altrove. Gli account sono attivati da un operatore. Nessun ruolo viene scelto dal browser.
 - **Studi** · practices contiene i nomi degli studi. practice_memberships associa persona, studio e ruolo. care_assignments consente più professionisti per paziente e più pazienti per professionista. Due chiavi esterne composte verificano studio e ruolo dei partecipanti.
@@ -48,12 +54,7 @@ Aprire [Area riservata](http://localhost:3000/area). Il comando accounts è limi
 ## Verifiche
 
 - `npm run test:access` applica la migrazione in PostgreSQL embedded con identità simulate. Verifica ruoli, assegnazioni, vincoli tra studi, revoca e scritture negate. Gira anche in GitHub Actions.
-- `npm test` controlla la demo e il rifiuto delle richieste anonime. Con i due account locali verifica anche login, sessione dopo il ricaricamento, cambio studio, divieto di accesso diretto e logout su desktop e mobile.
+- `npm test` controlla la rimozione della demo e il rifiuto delle richieste anonime. Con i due account locali verifica anche login, sessione dopo il ricaricamento, cambio studio, divieto di accesso diretto e logout su desktop e mobile.
 - `npm run lint` e `npm run typecheck` controllano codice e tipi.
 
-## Roadmap e decisioni aperte
-
-1. Confermare ambiente remoto, strategia di attivazione degli account e gestione degli amministratori. Prima di un pilot servono verifica dei permessi sul database di destinazione, valutazione privacy e gestione del ciclo di vita dei dati. Usare solo dati fittizi.
-2. Aggiungere elenco pazienti e percorsi per studio, inviti, recupero password e gestione delle assegnazioni. Decidere chi può revocarle e come conservare lo storico.
-3. Collegare piani manuali, pubblicazione, calendario e feedback persistenti. Validare accessi e versioni con due sessioni indipendenti.
-4. Valutare i protocolli dopo il riscontro del collaboratore. Ogni proposta resta una bozza fino all’approvazione del fisioterapista.
+Per le decisioni ancora aperte consulta il [backlog](../backlog.md).

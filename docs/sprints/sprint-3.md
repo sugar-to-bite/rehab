@@ -1,6 +1,12 @@
 # Sprint 3 · Piani manuali
 
-Usare dati fittizi. La demo continua a usare lo spazio locale del browser. L’area riservata usa Supabase e non importa dati o logiche cliniche dalla demo.
+**Completato · S3** · [Roadmap](../roadmap.md) · [Backlog](../backlog.md) · [Sprint successivo](sprint-4.md)
+
+## Criteri di accettazione
+
+Verificare che bozze e note private rimangano riservate. Pubblicare una revisione, sospendere e riprendere il piano, poi controllare lo storico e l’isolamento tra colleghi. La vista Oggi e le protezioni aggiuntive sono descritte nella [verifica UX P1](../ux/risultati/2026-12-21-2/audit.md).
+
+Usare dati fittizi. La demo pubblica è stata ritirata. L’area riservata usa Supabase e non importa dati o logiche cliniche dalla demo.
 
 ## Prova locale
 
@@ -22,3 +28,7 @@ Un solo piano aperto o sospeso per scheda. Due fisioterapisti con lo stesso pazi
 - `npm run test:access` verifica i permessi SQL anche con un paziente condiviso, le revisioni concorrenti e le autorizzazioni di pubblicazione.
 - `npm test` include il percorso Playwright desktop e mobile con due fisioterapisti e due pazienti temporanei. Richiede Supabase locale e la configurazione degli account di test. Non usare dati reali.
 - La registrazione delle sedute, il feedback e le regole automatiche dei protocolli restano fuori da questo sprint.
+
+## Verifica UX P2 e P3 · 22 dicembre 2026
+
+[UX-R5–R9](../backlog.md) implementati e pubblicati su Vercel in `766d395a`. [Prove locali e limiti](../ux/risultati/2026-12-22/audit.md).
