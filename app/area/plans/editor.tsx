@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useId, useState } from "react";
 import { Modal } from "./library";
 import { save } from "./actions";
 import {
@@ -46,6 +46,15 @@ export function Editor({
     };
   }
   const [v, set] = useState(initial);
+  const [baseline, setBaseline] = useState(v);
+  const [check, setCheck] = useState<"draft" | "publish" | null>(null);
+  const id = useId();
+  const missingPhase = check === "publish" && !v.phase.trim();
+  const empty = check === "publish" && !v.items.length;
+  const missingDose = (item: Item) => !item.reps && !item.seconds;
+  function invalid(condition: boolean, key: string) {
+    return condition ? { "aria-invalid": true, "aria-describedby": id + key } : {};
+  }
   const label = duplicate ? "Duplica" : source ? "Modifica" : "Nuovo piano";
   function update(i: number, change: Partial<Item>) {
     set({
@@ -58,22 +67,22 @@ export function Editor({
       label={label}
       primary={!duplicate}
       title={duplicate ? "Duplica piano" : label}
-      reset={() => set(initial())}
+      reset={() => {
+        const draft = initial();
+        set(draft);
+        setBaseline(draft);
+        setCheck(null);
+      }}
+      isDirty={() => JSON.stringify(v) !== JSON.stringify(baseline)}
       review={linked}
       context={`${recipient} · Scheda ${card.slice(0, 8)} · v${targetVersion}`}
       accept="Salva bozza"
+      validate={(publish) => {
+        setCheck(publish ? "publish" : "draft");
+        return !v.items.some(missingDose) && (!publish ||
+          (!!v.phase.trim() && v.items.length > 0 && v.items.every(item => item.days.length > 0)));
+      }}
       onSave={(_, publish) => {
-        if (v.items.some((e) => !e.reps && !e.seconds))
-          return Promise.resolve("Indica ripetizioni o durata.");
-        if (
-          publish &&
-          (!v.phase.trim() ||
-            !v.items.length ||
-            v.items.some((e) => !e.days.length))
-        )
-          return Promise.resolve(
-            "Indica la fase e programma almeno una seduta per ogni esercizio.",
-          );
         return save(studio, {
           kind: "plan",
           card,
@@ -101,6 +110,7 @@ export function Editor({
           <input
             maxLength={120}
             value={v.phase}
+            {...invalid(missingPhase, "phase")}
             onChange={(e) => set({ ...v, phase: e.target.value })}
           />
         </label>
@@ -137,6 +147,7 @@ export function Editor({
           </select>
         </label>
       </div>
+      {missingPhase && <p role="alert" id={id + "phase"}>Indica la fase per pubblicare.</p>}
       <label>
         Precauzioni e limitazioni
         <textarea
@@ -160,12 +171,18 @@ export function Editor({
             </button>
           </div>
           <Instructions exercise={item} />
+          {check && missingDose(item) && (
+            <p role="alert" id={id + "dose" + i}>
+              Esercizio {i + 1} · {item.name} — Indica le ripetizioni o la durata in secondi.
+            </p>
+          )}
           <div className={s.grid}>
             {(["sets", "reps", "seconds", "rest"] as const).map((key, j) => (
               <label key={key}>
                 {["Serie", "Ripetizioni", "Durata (s)", "Recupero (s)"][j]}
                 <input
                   type="number"
+                  {...invalid(!!check && missingDose(item) && (key === "reps" || key === "seconds"), "dose" + i)}
                   required={key === "sets"}
                   min={key === "sets" ? 1 : 0}
                   max={[999, 9999, 86400, 86400][j]}
@@ -191,8 +208,17 @@ export function Editor({
             />
           </label>
           <strong>Giorni di esecuzione · {item.days.length} sedute</strong>
+          {check === "publish" && !item.days.length && (
+            <p role="alert" id={id + "days" + i}>
+              Esercizio {i + 1} · {item.name} — Seleziona almeno un giorno per pubblicare.
+            </p>
+          )}
           {Array.from({ length: v.weeks }, (_, w) => (
-            <div className={s.days} key={w}>
+            <div className={s.week} key={w} role="group" aria-labelledby={id + "week" + i + "-" + w}>
+              <strong id={id + "week" + i + "-" + w}>
+                Settimana {w + 1}{v.starts && ` · ${date(v.starts, w * 7)} – ${date(v.starts, w * 7 + 6)}`}
+              </strong>
+              <div className={s.days}>
               {Array.from({ length: 7 }, (_, j) => {
                 const d = w * 7 + j,
                   selected = item.days.includes(d);
@@ -202,6 +228,7 @@ export function Editor({
                     type="button"
                     className="button"
                     aria-pressed={selected}
+                    {...invalid(check === "publish" && !item.days.length && d === 0, "days" + i)}
                     onClick={() =>
                       update(i, {
                         days: selected
@@ -210,10 +237,11 @@ export function Editor({
                       })
                     }
                   >
-                    {date(v.starts, d).slice(0, -5)}
+                    {v.starts ? date(v.starts, d).slice(0, -5) : date("", d)}
                   </button>
                 );
               })}
+              </div>
             </div>
           ))}
           {v.weeks > 1 && (
@@ -244,12 +272,18 @@ export function Editor({
           )}
         </div>
       ))}
+      {empty && (
+        <p role="alert" id={id + "empty"} tabIndex={-1} aria-invalid={!list.length || undefined}>
+          Aggiungi un esercizio per pubblicare il piano.
+        </p>
+      )}
       {list.length ? (
         <label>
           Aggiungi esercizio
           <select
             value=""
             disabled={v.items.length >= 40}
+            {...invalid(empty, "empty")}
             onChange={(e) => {
               const exercise = list.find((a) => a.id === e.target.value);
               if (exercise)

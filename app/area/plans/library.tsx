@@ -13,6 +13,9 @@ export function Modal({
   primary = false,
   review = false,
   context,
+  destructive = false,
+  isDirty,
+  validate,
   reset,
 }: {
   label: string;
@@ -23,11 +26,23 @@ export function Modal({
   primary?: boolean;
   review?: boolean;
   context?: string;
+  destructive?: boolean;
+  isDirty?: () => boolean;
+  validate?: (publish: boolean) => boolean;
   reset?: () => void;
 }) {
   const [approved, approve] = useState(false);
   const contextId = useId();
   const ref = useRef<HTMLDialogElement>(null);
+  const discard = useRef<HTMLDialogElement>(null);
+  function requestClose() {
+    if (busy) return;
+    const changed = isDirty ? isDirty() : Array.from(
+      ref.current?.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>("input[name], textarea[name]") ?? []
+    ).some(field => field.value !== field.defaultValue);
+    if (changed) discard.current?.showModal();
+    else ref.current?.close();
+  }
   const [busy, startSaving] = useTransition();
   const [publishing, setPublishing] = useState(false);
   const [open, setOpen] = useState(false),
@@ -39,7 +54,7 @@ export function Modal({
   return (
     <>
       <button
-        className={primary ? "button primary" : "button"}
+        className={destructive ? `button ${s.warning}` : primary ? "button primary" : "button"}
         onClick={() => {
           reset?.();
           approve(false);
@@ -54,7 +69,8 @@ export function Modal({
         aria-label={title}
         ref={ref}
         onCancel={(e) => {
-          if (busy) e.preventDefault();
+          e.preventDefault();
+          requestClose();
         }}
         onClose={() => setOpen(false)}
       >
@@ -68,6 +84,16 @@ export function Modal({
                   "value",
                 ) === "publish";
               if (publish && (!review || !approved)) return;
+              if (validate && !validate(publish)) {
+                setError("");
+                const form = e.currentTarget;
+                requestAnimationFrame(() => {
+                  const field = form.querySelector<HTMLElement>('[aria-invalid="true"]');
+                  field?.focus({ preventScroll: true });
+                  field?.scrollIntoView({ block: "center" });
+                });
+                return;
+              }
               setPublishing(publish);
               const data = new FormData(e.currentTarget);
               // Chiudi insieme al render che riceve la nuova revisione dal server.
@@ -91,7 +117,7 @@ export function Modal({
                 type="button"
                 aria-label="Chiudi"
                 disabled={busy}
-                onClick={() => ref.current?.close()}
+                onClick={requestClose}
               >
                 ×
               </button>
@@ -124,7 +150,7 @@ export function Modal({
                 className="button ghost"
                 type="button"
                 disabled={busy}
-                onClick={() => ref.current?.close()}
+                onClick={requestClose}
               >
                 Annulla
               </button>
@@ -132,11 +158,11 @@ export function Modal({
                 disabled={busy}
                 aria-busy={busy && !publishing}
                 className={
-                  accept === "Salva bozza" ? "button" : "button primary"
+                  destructive ? `button ${s.danger}` : accept === "Salva bozza" ? "button" : "button primary"
                 }
               >
                 {busy && !publishing ? <span className="working" role="status">
-                  {accept === "Conferma" ? "Aggiornamento…" : "Salvataggio…"}
+                  {destructive ? "Chiusura…" : accept === "Conferma" ? "Aggiornamento…" : "Salvataggio…"}
                 </span> : accept}
               </button>
               {accept === "Salva bozza" && (
@@ -152,6 +178,19 @@ export function Modal({
             </div>
           </form>
         )}
+      </dialog>
+      <dialog ref={discard} className={`${s.dialog} ${s.discard}`} aria-labelledby={contextId + "-discard"}>
+        <h2 id={contextId + "-discard"}>Scartare le modifiche?</h2>
+        <p>Le modifiche non salvate andranno perse.</p>
+        <div className={s.row}>
+          <button type="button" className="button" onClick={() => discard.current?.close()}>
+            Continua a modificare
+          </button>
+          <button type="button" className={`button ${s.danger}`} onClick={() => {
+            discard.current?.close();
+            ref.current?.close();
+          }}>Scarta modifiche</button>
+        </div>
       </dialog>
     </>
   );

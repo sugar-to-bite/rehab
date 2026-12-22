@@ -49,6 +49,28 @@
 .dialog::backdrop {
   background: #102e3e88;
 }
+.dialog.discard {
+  width: min(440px, 92vw);
+  padding: 22px;
+}
+.discard p { margin-block: 14px; }
+.row .warning, .dialog .danger {
+  color: #983d30;
+  border-color: #983d30;
+}
+.dialog .danger {
+  background: #983d30;
+  color: white;
+}
+.dialog [aria-invalid="true"] {
+  border-color: #983d30;
+}
+.week {
+  display: grid;
+  gap: 6px;
+  font-size: .9rem;
+  color: var(--teal-dark);
+}
 .dialog form {
   padding-top: 16px;
 }

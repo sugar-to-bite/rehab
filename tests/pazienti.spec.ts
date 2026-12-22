@@ -259,6 +259,11 @@ test("piani manuali e isolamento nello stesso studio", async ({
     await click("Nuova valutazione");
     await dialog.getByLabel("Valutazione clinica").fill("Da scartare");
     await click("Annulla");
+    await click("Continua a modificare");
+    await expect(dialog.getByLabel("Valutazione clinica")).toHaveValue("Da scartare");
+    await page.keyboard.press("Escape");
+    await click("Scarta modifiche");
+    await expect(page.getByRole("button", { name: "Nuova valutazione" })).toBeFocused();
     await click("Nuova valutazione");
     await expect(dialog.getByLabel("Valutazione clinica")).toHaveValue("");
     await dialog
@@ -300,6 +305,26 @@ test("piani manuali e isolamento nello stesso studio", async ({
     await dialog.getByLabel("Obiettivo").fill("Prima fase");
     await dialog.getByLabel("Fase", { exact: true }).fill("A");
     await dialog.getByLabel("Settimane").selectOption("2");
+    await dialog.getByLabel("Inizio").fill("2026-12-29");
+    const addExercise = dialog.getByLabel("Aggiungi esercizio");
+    for (let i = 0; i < 3; i++) await addExercise.selectOption({ label: "Movimento A" });
+    await expect(dialog.getByRole("group", { name: /Settimana 1.*2026.*2027/ })).toHaveCount(3);
+    await expect(dialog.getByRole("group", { name: /Settimana 2.*2027/ })).toHaveCount(3);
+    const reps = dialog.getByLabel("Ripetizioni", { exact: true });
+    await reps.first().fill("4");
+    await reps.last().fill("6");
+    await click("Salva bozza");
+    await expect(reps.nth(1)).toBeFocused();
+    await expect(reps.nth(1)).toHaveAccessibleDescription(/Esercizio 2.*Movimento A/);
+    await reps.nth(1).fill("5");
+    await expect(dialog.getByRole("alert")).toHaveCount(0);
+    await expect(reps.first()).toHaveValue("4");
+    await expect(reps.last()).toHaveValue("6");
+    await dialog.getByRole("button", { name: "Chiudi", exact: true }).click();
+    await click("Continua a modificare");
+    await expect(reps.nth(1)).toHaveValue("5");
+    for (let i = 0; i < 3; i++) await dialog.getByRole("button", { name: "Rimuovi" }).last().click();
+    await dialog.getByLabel("Inizio").fill(offset(-7));
     await dialog
       .getByLabel("Aggiungi esercizio")
       .selectOption({ label: "Movimento A" });
@@ -324,6 +349,7 @@ test("piani manuali e isolamento nello stesso studio", async ({
     await submit("Salva bozza");
     await patient.reload();
     await expect(patient.getByText("Nessun piano pubblicato")).toBeVisible();
+    await expect(patient.getByText(/Se lo aspettavi/)).toBeVisible();
     await click("Modifica");
     const publish = dialog.getByRole("button", { name: "Approva e pubblica" });
     await expect(publish).toBeDisabled();
@@ -376,9 +402,18 @@ test("piani manuali e isolamento nello stesso studio", async ({
       ["Chiudi piano", "Nessun piano pubblicato"],
     ]) {
       await click(name);
-      await submit("Conferma");
+      if (name === "Chiudi piano") {
+        await page.keyboard.press("Escape");
+        await expect(dialog).toBeHidden();
+        await click(name);
+        await click("Annulla");
+        await expect(dialog).toBeHidden();
+        await click(name);
+        await submit("Chiudi definitivamente");
+      } else await submit("Conferma");
       await patient.reload();
       await expect(patient.getByText(text).first()).toBeVisible();
+      if (name === "Sospendi") await expect(patient.getByText(/quando riprendere/)).toBeVisible();
     }
     await click("Storico");
     await expect(page.getByText(/Pubblicazione v2/)).toBeVisible();

@@ -61,13 +61,18 @@ export default async function Studio({
       )}
       {plans &&
         (plans.error ? (
-          <p role="alert">Piani non disponibili</p>
+          <p role="alert">Impossibile caricare i piani. Ricarica la pagina. Se il problema continua, contatta lo studio.</p>
         ) : plans.data.length ? (
           <>
             <h2>Oggi · {date(today)}</h2>
             {plans.data.map((p) => (
               <article key={p.id}>
-                {p.current ? <Today version={p.current} today={today} /> : <p>Piano sospeso</p>}
+                {p.current ? <Today version={p.current} today={today} /> : (
+                  <>
+                    <h3>Piano sospeso</h3>
+                    <p>Il programma è temporaneamente nascosto. Chiedi al fisioterapista quando riprendere.</p>
+                  </>
+                )}
               </article>
             ))}
             {plans.data.some((p) => p.current) && <h2>Programma completo</h2>}
@@ -76,7 +81,10 @@ export default async function Studio({
             ))}
           </>
         ) : (
-          <p>Nessun piano pubblicato</p>
+          <div>
+            <h2>Nessun piano pubblicato</h2>
+            <p>Qui troverai gli esercizi quando il fisioterapista pubblicherà il piano. Se lo aspettavi già, contatta lo studio.</p>
+          </div>
         ))}
       {result.error ? (
         <p role="alert">Assegnazioni non disponibili.</p>

@@ -26,7 +26,7 @@ Ogni contenuto modificabile deve rendere visibile il proprio stato:
 - Le schermate di dettaglio sono read-only per impostazione predefinita.
 - Il comando `Modifica` è posizionato in alto a destra del pannello interessato.
 - La modalità modifica sostituisce `Modifica` con `Annulla` e `Salva bozza`.
-- `Annulla` ripristina l'ultima versione salvata senza effetti esterni.
+- `Annulla` ripristina l'ultima versione salvata senza effetti esterni. Nei moduli clinici modificati chiedere prima se continuare o scartare. Non chiedere conferma a modulo invariato.
 - Campi read-only sono mostrati come testo strutturato, non come input disabilitati.
 - Una modifica a un contenuto già pubblicato crea una bozza/revisione; non modifica silenziosamente ciò che vede il paziente.
 
@@ -41,11 +41,14 @@ Ogni contenuto modificabile deve rendere visibile il proprio stato:
 7. La pubblicazione genera una versione e una voce nel log delle modifiche.
 8. Accanto alla verifica clinica mantenere visibili nome, codice breve della scheda e versione di destinazione, anche durante una duplicazione. Evitare di ripetere l’indirizzo email.
 9. Prima di copiare la prima settimana sulle altre, chiedere conferma solo se verranno eliminati giorni selezionati. Indicare le settimane interessate e consentire di annullare senza modifiche.
+10. Intestare ciascuna settimana con numero e intervallo completo di anno, anche su mobile.
+11. Associare gli errori ai campi, identificare l’esercizio per posizione e nome e portare il focus al primo errore senza perdere i valori inseriti.
 
 ## Giornata del paziente
 
 - Aprire lo studio con la data odierna e i soli esercizi previsti oggi, raggruppati per piano pubblicato, con dose, precauzioni e collegamento alle istruzioni.
 - Distinguere riposo, calendario futuro o terminato e sospensione. Aprire il calendario sulla settimana corrente. Usare il fuso Europe/Rome come nell’editor.
+- In assenza di piano, durante una sospensione o in caso di errore, spiegare il prossimo passo senza promettere notifiche.
 
 ## Gerarchia delle azioni
 
@@ -58,7 +61,7 @@ Ogni contenuto modificabile deve rendere visibile il proprio stato:
 - **Terziaria**: stile ghost, per esempio `Annulla`.
 - Le azioni di salvataggio negli editor lunghi restano visibili in una barra inferiore sticky.
 - Quando `Salva bozza` e `Approva e pubblica` convivono, la pubblicazione è primaria e il salvataggio della bozza è secondario.
-- Le azioni distruttive richiedono stile e conferma dedicati; non riutilizzare il colore primario.
+- Le azioni distruttive richiedono stile e conferma dedicati. Usare un’etichetta esplicita come `Chiudi definitivamente` e un colore distinto dal primario.
 
 ## Popup e azioni contestuali
 

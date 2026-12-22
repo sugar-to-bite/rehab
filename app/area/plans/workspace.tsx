@@ -59,7 +59,8 @@ export function Workspace({
       <Modal
         label={label}
         title={label}
-        accept="Conferma"
+        destructive={operation === "close"}
+        accept={operation === "close" ? "Chiudi definitivamente" : "Conferma"}
         onSave={() =>
           save(studio, {
             kind: "plan",
