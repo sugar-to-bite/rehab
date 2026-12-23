@@ -1,6 +1,6 @@
 "use server";
 import { serverClient } from "@/lib/auth/server";
-import { mailSettings } from "@/lib/auth/mail";
+import { mailSettings, patientConfirmationAllowed } from "@/lib/auth/mail";
 import { redirect } from "next/navigation";
 
 function address(form: FormData) {
@@ -9,7 +9,7 @@ function address(form: FormData) {
 
 export async function requestCode(confirm: boolean, form: FormData) {
   const email = address(form);
-  if (mailSettings(email)) {
+  if (confirm ? patientConfirmationAllowed(email) : mailSettings(email)) {
     const db = await serverClient(true, true);
     if (confirm) await db.auth.resend({ type: "signup", email });
     else await db.auth.resetPasswordForEmail(email);
@@ -22,7 +22,8 @@ const invalid = "Codice non valido, scaduto o già usato. Verifica email e codic
 async function verify(form: FormData, type: "signup" | "recovery") {
   const email = address(form);
   const token = String(form.get("token") ?? "").trim();
-  if (!mailSettings(email) || !/^\d{8}$/.test(token)) return null;
+  const allowed = type === "signup" ? patientConfirmationAllowed(email) : mailSettings(email);
+  if (!allowed || !/^\d{8}$/.test(token)) return null;
   const db = await serverClient(true, true);
   const { data, error } = await db.auth.verifyOtp({ email, token, type });
   return error || !data.session ? null : db;

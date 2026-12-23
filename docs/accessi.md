@@ -30,9 +30,9 @@ Per uno studio esistente, passare come terzo parametro il relativo UUID. L'opera
 
 Mailpit intercetta le email locali. Aprire la casella solo sul PC. Su telefono aprire l’app via indirizzo di rete e digitare il codice. I link generati con localhost restano utilizzabili solo sul PC. Non usare dati clinici reali.
 
-## Configurazione di prova esterna a costo zero
+## Configurazione precedente con Resend (storico)
 
-[Esiti online dello Sprint 7](sprints/sprint-7.md#verifiche-online-del-22-dicembre-2026). Auth online usa Resend per la sola casella proprietaria. Il sito pubblico precedente non gestisce i nuovi codici. Non avviare registrazioni dal sito finché non sarà allineato. Mailpit resta separato.
+[Esiti online dello Sprint 7](sprints/sprint-7.md#verifiche-online-del-22-dicembre-2026). Resend era limitato alla casella proprietaria. Per Auth è ora attiva la configurazione Gmail temporanea descritta sotto. Mailpit resta separato.
 
 1. Destinare un ambiente isolato alle prove, con accesso ristretto. Verificare che hosting e uso previsto siano compatibili con il piano gratuito. Nessun aggiornamento automatico a pagamento.
 2. In Resend Free usare Google e una chiave limitata al solo invio. Conservare la chiave nei segreti server. Con il mittente onboarding@resend.dev usare esclusivamente la casella del proprietario. Disattivare il tracciamento dei link.
@@ -43,3 +43,9 @@ Mailpit intercetta le email locali. Aprire la casella solo sul PC. Su telefono a
 Nella [Preview protetta](sprints/sprint-7.md) lo stesso account di prova ha verificato recupero e invito professionale. Per accedere serve prima autenticarsi su Vercel. La password casuale di prova non è conservata. Usare Password dimenticata per sceglierne una nuova. Lo studio temporaneo è stato rimosso.
 
 Sospendere o revocare impedisce le richieste successive. Non cancella contenuti già caricati sul dispositivo. Chiudere le schermate aperte e uscire dall'account sui dispositivi condivisi. Tempi di conservazione, trattamento dei dati reali e procedure di cancellazione restano in PIL-01.
+
+## MAIL-01 · Gmail temporaneo per le conferme dei pazienti
+
+Solo per prove con dati fittizi, senza acquisto di dominio. In Supabase Auth configurare SMTP con smtp.gmail.com, porta 465 TLS, indirizzo Gmail come utente e mittente, password per app dedicata solo in Supabase. Il cambio riguarda tutti i flussi Auth del progetto. Mantenere conferma obbligatoria e limiti di invio. Gli inviti professionali diretti restano su Resend.
+
+Dopo la configurazione impostare REHAB_PATIENT_CONFIRMATIONS=gmail nel deployment aggiornato. Verificare invito nominativo, invio a una seconda casella di prova, reinvio e codice monouso. Il reinvio di conferma è comune agli account in attesa. Per tornare alla modalità di prova rimuovere la variabile, ridistribuire, ripristinare SMTP e revocare la password per app. Prima del pilot passare a un dominio verificato.
