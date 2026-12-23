@@ -29,3 +29,9 @@ Per R5–R9 consultare le [evidenze e i criteri di accettazione](ux/risultati/20
 | S3 | Valutazioni private, libreria, piano, calendario, versioni e storico | [Sprint 3](sprints/sprint-3.md) |
 | UX-R1–R4 | Verifica paziente, copia settimana, Oggi e contrasto | [Rapporto P1](ux/risultati/2026-12-21-2/audit.md) |
 | UX-R5–R9 | Dosi incomplete, chiusura definitiva, modifiche da conservare, stati vuoti e settimane | [Rapporto P2 e P3](ux/risultati/2026-12-22/audit.md) |
+
+## [Prossima demo](visione-demo.md) · Da pianificare
+
+- DEMO-01 · Segreteria, utenti, assegnazioni e accesso del paziente.
+- DEMO-02 · Valutazione, bozza automatica, approvazione e invio. Dipende da KB-01 e PRO-01.
+- DEMO-03 · Dashboard admin e prova dei ruoli cumulabili per studio.

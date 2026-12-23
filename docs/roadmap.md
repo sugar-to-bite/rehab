@@ -23,3 +23,7 @@ L’obiettivo è consentire al fisioterapista di assegnare un programma verifica
 ## Come leggere lo stato
 
 **Completato** indica funzionalità implementate e verificate nel perimetro descritto. **Pianificato** identifica il prossimo lavoro previsto. **Proposto** identifica ipotesi da valutare. Le schede distinguono le prove già eseguite dai criteri ancora da verificare. I risultati UX restano nell’[archivio](ux/risultati/README.md).
+
+## Prossima demo in clinica
+
+[Percorso a quattro ruoli](visione-demo.md) · Obiettivo proposto. DEMO-01–03 collegano assegnazione, generazione assistita (KB-01 e PRO-01), invio e dashboard. Pianificazione da definire.
