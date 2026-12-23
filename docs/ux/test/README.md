@@ -15,3 +15,9 @@ Usa gli identificativi per collegare ciascuna prova ai risultati. Per nuovi scen
 | UX-09 | Entrambi | Navigare con tastiera, aprire e chiudere dialoghi, ripetere con tocco | Focus visibile e ordinato, ritorno al comando iniziale, pulsanti raggiungibili. |
 
 Consulta anche gli [scenari del prototipo ritirato](../../demo-mvp-menisco.md) per pianificare le prove future su sedute e feedback.
+
+[UX-10S · Sedute e feedback](sedute.md)
+
+[UX-12 · Modelli personali](modelli.md)
+
+[UX-14 · Account e accessi](accessi.md)

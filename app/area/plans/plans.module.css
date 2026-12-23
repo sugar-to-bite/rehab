@@ -74,6 +74,13 @@
 .dialog form {
   padding-top: 16px;
 }
+label.filters,
+.filters label {
+  display: grid;
+  min-width: 0;
+  gap: 6px;
+}
+.filters :is(select, input),
 .dialog :is(select, input, textarea) {
   min-width: 0;
   width: 100%;

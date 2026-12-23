@@ -44,11 +44,25 @@ Ogni contenuto modificabile deve rendere visibile il proprio stato:
 10. Intestare ciascuna settimana con numero e intervallo completo di anno, anche su mobile.
 11. Associare gli errori ai campi, identificare l’esercizio per posizione e nome e portare il focus al primo errore senza perdere i valori inseriti.
 
+## Riutilizzo dei piani
+
+- Mostrare il modello e la sua versione al professionista. Prima di applicarlo, mostrare anteprima, data di inizio ed eventuali differenze dalla libreria.
+- Trasferire solo esercizi della libreria, dosi numeriche e giorni relativi. Richiedere un nome nuovo e tenere separati i testi della scheda.
+- Creare sempre una bozza, chiedere conferma per una revisione ed evitare la sovrascrittura di una bozza esistente. Modificare o archiviare un modello lascia invariati i piani derivati.
+
 ## Giornata del paziente
 
 - Aprire lo studio con la data odierna e i soli esercizi previsti oggi, raggruppati per piano pubblicato, con dose, precauzioni e collegamento alle istruzioni.
 - Distinguere riposo, calendario futuro o terminato e sospensione. Aprire il calendario sulla settimana corrente. Usare il fuso Europe/Rome come nell’editor.
 - In assenza di piano, durante una sospensione o in caso di errore, spiegare il prossimo passo senza promettere notifiche.
+
+## Account e accessi
+
+- Tenere separati permessi amministrativi e funzioni cliniche. Mostrare lo studio interessato e distinguere revoca di un invito, sospensione del membro e fine dell’assegnazione.
+- Prima della conferma indicare destinatario, accessi che si perdono, conseguenze sui piani e possibilità di ripristino. La riattivazione non riavvia i piani sospesi.
+- Per il recupero password usare lo stesso messaggio di richiesta per indirizzi presenti e assenti. Non mostrare link personali o token nel registro.
+
+- Per i codici monouso indicare durata, attesa per il reinvio e come procedere da un altro dispositivo. Distinguere invio e ricezione.
 
 ## Gerarchia delle azioni
 

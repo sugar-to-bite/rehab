@@ -12,7 +12,15 @@ Lo [Sprint 2](docs/sprints/sprint-2.md) aggiunge la dashboard del fisioterapista
 
 Lo [Sprint 3](docs/sprints/sprint-3.md) introduce scheda clinica, libreria personale e piani manuali con calendario, pubblicazione e storico nell’area riservata.
 
-Lo [Sprint 4](docs/sprints/sprint-4.md) è pianificato e riguarda esecuzione delle sedute, feedback e monitoraggio.
+Lo [Sprint 4](docs/sprints/sprint-4.md) è chiuso tecnicamente. Sedute, feedback e monitoraggio sono verificati in locale. Le prove manuali restano nel [backlog](docs/backlog.md).
+
+Lo [Sprint 5](docs/sprints/sprint-5.md) è chiuso tecnicamente, con le verifiche manuali nel backlog. Introduce modelli personali per studio. Apri **Modelli personali** oppure scegli **Modelli** nella scheda paziente. Da **Piano** puoi salvare un piano pubblicato come modello o creare una bozza da un modello. La pubblicazione richiede la verifica del fisioterapista.
+
+Lo [Sprint 6](docs/sprints/sprint-6.md) è chiuso tecnicamente, con UX-14 e MAIL-01 nel backlog. Introduce recupero password, amministrazione dello studio e gestione degli accessi. Consulta la [guida operativa locale](docs/accessi.md).
+
+Lo [Sprint 7](docs/sprints/sprint-7.md) introduce i codici email e predispone Resend. Chiusura tecnica con verifiche manuali nel [backlog](docs/backlog.md). Vedi la [configurazione di prova](docs/accessi.md).
+
+Lo [Sprint 8](docs/sprints/sprint-8.md) propone una prova completa con dati fittizi prima del pilot.
 
 ## Avvio locale
 
@@ -30,6 +38,7 @@ Consulta la [documentazione UX](docs/ux/README.md) per le regole di interfaccia,
 ```bash
 npm run lint
 npm run typecheck
+npm run test:mail
 npm run build
 ```
 
@@ -43,7 +52,7 @@ npm test
 ```
 
 Il comando compila la versione di produzione e avvia un server temporaneo su
-`127.0.0.1:3217`. Lascia libera questa porta. I test usano dati fittizi in contesti
+`localhost:3000`. Lascia libera questa porta. I test usano dati fittizi in contesti
 isolati su Chromium desktop e mobile emulato, senza aprire finestre o contattare Vercel.
 Per limitare una prova al desktop usa `npm test -- --project=desktop`.
 

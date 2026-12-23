@@ -1,6 +1,6 @@
 import { defineConfig } from "@playwright/test";
 
-const baseURL = "http://127.0.0.1:3217";
+const baseURL = "http://localhost:3000";
 
 export default defineConfig({
   testDir: "./tests",
@@ -25,8 +25,8 @@ export default defineConfig({
     { name: "wide", use: { viewport: { width: 1920, height: 1080 } } }
   ],
   webServer: {
-    env: { CI: "true", FORCE_COLOR: "0" },
-    command: "npm run build && npm run start -- --hostname 127.0.0.1 --port 3217",
+    env: { REHAB_APP_URL: baseURL, CI: "true", FORCE_COLOR: "0" },
+    command: "npm run build && npm run start -- --hostname 127.0.0.1 --port 3000",
     url: baseURL,
     timeout: 180_000,
     reuseExistingServer: false

@@ -162,7 +162,7 @@ export function Modal({
                 }
               >
                 {busy && !publishing ? <span className="working" role="status">
-                  {destructive ? "Chiusura…" : accept === "Conferma" ? "Aggiornamento…" : "Salvataggio…"}
+                  {destructive && accept==="Chiudi definitivamente" ? "Chiusura…" : destructive || accept === "Conferma" ? "Aggiornamento…" : "Salvataggio…"}
                 </span> : accept}
               </button>
               {accept === "Salva bozza" && (

@@ -76,7 +76,7 @@ function dayIndex(v: Draft, today: string) {
   return (Date.parse(today) - Date.parse(v.starts)) / 86400000;
 }
 
-function Dose({ item: e }: { item: Item }) {
+export function Dose({ item: e }: { item: Item }) {
   return (
     <strong>
       {e.sets} serie{e.reps ? " × " + e.reps + " rip." : ""}

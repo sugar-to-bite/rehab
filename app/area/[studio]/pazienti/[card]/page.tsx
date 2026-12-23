@@ -17,7 +17,7 @@ export default async function Page({
     .eq("therapist_id", user.id)
     .maybeSingle();
   if (!data) notFound();
-  const [list, assessments, plans] = await Promise.all([
+  const [list, assessments, records, plans, catalog] = await Promise.all([
     db
       .from("exercises")
       .select("*")
@@ -30,7 +30,9 @@ export default async function Page({
       .eq("card_id", card)
       .order("recorded_at", { ascending: false })
       .throwOnError(),
+    db.rpc("sessions",{studio,card}),
     db.rpc("read_plans", { studio, card }).throwOnError(),
+    db.rpc("personal_templates",{studio,operation:"list",body:{card}}),
   ]);
   return (
     <>
@@ -43,6 +45,8 @@ export default async function Page({
         list={list.data}
         assessments={assessments.data}
         plans={plans.data}
+        catalog={catalog.error ? null : catalog.data}
+        records={records.error ? null : records.data}
       />
     </>
   );

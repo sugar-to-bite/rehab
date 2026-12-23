@@ -4,6 +4,14 @@ Per ogni audit crea una cartella `AAAA-MM-GG/` con `audit.md` ed eventuali immag
 
 ## Rapporti
 
+- [22 dicembre 2026 · Sprint 7 · Codici e posta di prova](../../sprints/sprint-7.md#verifiche-locali)
+
+- [22 dicembre 2026 · Sprint 6 · Accessi e recupero password](../../sprints/sprint-6.md#verifiche-locali)
+
+- [22 dicembre 2026 · Sprint 5 · Verifiche locali dei modelli personali](../../sprints/sprint-5.md#verifiche-locali)
+
+- [22 dicembre 2026 · Sprint 4 · Verifiche mirate sulle sedute in locale](../../sprints/sprint-4.md#verifiche-integrative--22-dicembre-2026)
+
 - [22 dicembre 2026 · Verifica P2 e P3 · Sprint 3 con R5–R9](2026-12-22/audit.md)
 - [21 dicembre 2026 · Verifica P1 · Sprint 3 con R1–R4](2026-12-21-2/audit.md)
 - [21 dicembre 2026 · Sprint 1–3 · 6fdd1af2 · Produzione e locale](2026-12-21/audit.md)

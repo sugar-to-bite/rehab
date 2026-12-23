@@ -20,6 +20,17 @@ enable_anonymous_sign_ins = false
 [auth.email]
 enabled = true
 enable_confirmations = true
+max_frequency = "60s"
+otp_length = 8
+otp_expiry = 600
+
+[auth.email.template.confirmation]
+subject = "RE.HAB · Conferma email"
+content_path = "./supabase/confirmation.html"
+
+[auth.email.template.recovery]
+subject = "RE.HAB · Recupero password"
+content_path = "./supabase/recovery.html"
 
 [studio]
 enabled = false

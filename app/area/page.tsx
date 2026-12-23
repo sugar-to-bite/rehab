@@ -4,18 +4,53 @@ import { logout } from "./actions";
 
 export default async function Area() {
   const { db, user } = await requireUser();
-  const { data, error } = await db.from("practice_memberships")
-    .select("practice_id,role,practices!inner(name)").eq("user_id", user.id)
+  const { data, error } = await db
+    .from("practice_memberships")
+    .select("practice_id,role,is_admin,practices!inner(name)")
+    .eq("user_id", user.id)
     .order("practice_id")
-    .returns<{ practice_id: string; role: string; practices: { name: string } }[]>();
-  return <>
-    <h1>I tuoi studi</h1>
-    <p>{user.email}</p>
-    {error ? <p role="alert">Impossibile caricare gli studi. Riprova.</p> :
-      data.length ? data.map(row =>
-        <Link key={row.practice_id} className="button" href={`/area/${row.practice_id}`}>
-          {row.practices.name} · {row.role === "therapist" ? "Fisioterapista" : "Paziente"}
-        </Link>) : <p>Nessuno studio associato. Chiedi allo studio di attivare il tuo accesso.</p>}
-    <form action={logout}><Submit className="button ghost" waiting="Uscita…">Esci</Submit></form>
-  </>;
+    .returns<
+      {
+        practice_id: string;
+        role: string;
+        is_admin: boolean;
+        practices: { name: string };
+      }[]
+    >();
+  return (
+    <>
+      <h1>I tuoi studi</h1>
+      <p>{user.email}</p>
+      {error ? (
+        <p role="alert">Impossibile caricare gli studi. Riprova.</p>
+      ) : data.length ? (
+        data.map((row) => (
+          <Link
+            key={row.practice_id}
+            className="button"
+            href={`/area/${row.practice_id}`}
+          >
+            {row.practices.name} ·{" "}
+            {row.role === "therapist"
+              ? row.is_admin
+                ? "Fisioterapista e amministratore"
+                : "Fisioterapista"
+              : row.role === "admin"
+                ? "Amministratore"
+                : "Paziente"}
+          </Link>
+        ))
+      ) : (
+        <p>
+          Nessuno studio associato. Chiedi allo studio di attivare il tuo
+          accesso.
+        </p>
+      )}
+      <form action={logout}>
+        <Submit className="button ghost" waiting="Uscita…">
+          Esci
+        </Submit>
+      </form>
+    </>
+  );
 }

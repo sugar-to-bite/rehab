@@ -1,4 +1,11 @@
 "use client";
+import {
+  ApplyTemplate,
+  SaveFromPlan,
+  TemplateLibrary,
+  type Catalog,
+} from "./templates";
+import { Monitor, type Session } from "./sessions";
 import { useState } from "react";
 import { Modal, Library } from "./library";
 import { Editor } from "./editor";
@@ -21,6 +28,8 @@ export function Workspace({
   patient,
   list,
   plans,
+  records,
+  catalog,
   assessments,
 }: {
   studio: string;
@@ -32,7 +41,9 @@ export function Workspace({
     archived: boolean;
   };
   list: Exercise[];
+  catalog: Catalog | null;
   plans: Plan[];
+  records: Session[] | null;
   assessments: {
     id: string;
     recorded_at: string;
@@ -54,6 +65,16 @@ export function Workspace({
     list,
     expected: current?.revision ?? null,
   };
+  function origin(v: Plan["versions"][number]) {
+    const info = catalog?.origins[v.id];
+    return (
+      info && (
+        <p>
+          Da modello · {info.name} v{info.version}
+        </p>
+      )
+    );
+  }
   function action(operation: string, label: string, text: string) {
     return (
       <Modal
@@ -85,6 +106,7 @@ export function Workspace({
           "Valutazioni",
           "Piano",
           "Esercizi",
+          "Modelli",
           "Calendario",
           "Feedback",
           "Storico",
@@ -140,14 +162,41 @@ export function Workspace({
         </>
       )}
       {tab === "Esercizi" && <Library studio={studio} list={list} />}
+      {tab === "Modelli" &&
+        (catalog ? (
+          <TemplateLibrary
+            studio={studio}
+            list={list}
+            models={catalog.models}
+          />
+        ) : (
+          <p role="alert">Modelli non disponibili. Ricarica la pagina.</p>
+        ))}
       {tab === "Piano" && (
         <>
           <div className={s.row}>
-            <h2>{paused ? "Piano sospeso" : "Piano manuale"}</h2>
+            <h2>
+              {paused
+                ? "Piano sospeso"
+                : latest && catalog?.origins[latest.id]
+                  ? "Piano da modello"
+                  : "Piano manuale"}
+            </h2>
             {!patient.archived && (
               <>
                 {!paused && (
                   <Editor key={props.expected} {...props} source={latest} />
+                )}
+                {catalog && !paused && (!latest || latest.published) && (
+                  <ApplyTemplate {...props} models={catalog.models} />
+                )}
+                {catalog && active && (
+                  <SaveFromPlan
+                    key={active.id}
+                    studio={studio}
+                    source={active}
+                    list={list}
+                  />
                 )}
                 {active && (
                   <>
@@ -172,6 +221,19 @@ export function Workspace({
               </>
             )}
           </div>
+          {latest && origin(latest)}
+          {catalog?.models.some((model) => !model.archived) &&
+            !patient.archived &&
+            (paused || (latest && !latest.published)) && (
+              <p>
+                {paused
+                  ? "Riprendi il piano prima di applicare un modello."
+                  : "È già presente una bozza. Puoi modificarla senza sostituirla con un modello."}
+              </p>
+            )}
+          {!catalog && (
+            <p role="alert">Modelli non disponibili. Ricarica la pagina.</p>
+          )}
           {active && !latest?.published && !paused && (
             <p>Il paziente vede ancora la versione {active.version}.</p>
           )}
@@ -197,9 +259,17 @@ export function Workspace({
         ) : (
           <p>Nessuna seduta programmata.</p>
         ))}
-      {tab === "Feedback" && (
-        <p>Il monitoraggio delle sedute sarà disponibile nello Sprint 4.</p>
-      )}
+      {tab === "Feedback" &&
+        (records ? (
+          <Monitor
+            rows={records}
+            today={new Date().toLocaleDateString("sv-SE", {
+              timeZone: "Europe/Rome",
+            })}
+          />
+        ) : (
+          <p role="alert">Feedback non disponibile. Ricarica la pagina.</p>
+        ))}
       {tab === "Storico" &&
         (!plans.length ? (
           <p>Nessuna modifica registrata.</p>
@@ -222,6 +292,10 @@ export function Workspace({
                     (!latest || latest.published) && (
                       <Editor {...props} source={v} duplicate />
                     )}
+                  {origin(v)}
+                  {catalog && v.published && !patient.archived && (
+                    <SaveFromPlan studio={studio} source={v} list={list} />
+                  )}
                   <Program version={v} />
                 </details>
               ))}
