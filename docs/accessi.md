@@ -43,3 +43,9 @@ Mailpit intercetta le email locali. Aprire la casella solo sul PC. Su telefono a
 Nella [Preview protetta](sprints/sprint-7.md) lo stesso account di prova ha verificato recupero e invito professionale. Per accedere serve prima autenticarsi su Vercel. La password casuale di prova non è conservata. Usare Password dimenticata per sceglierne una nuova. Lo studio temporaneo è stato rimosso.
 
 Sospendere o revocare impedisce le richieste successive. Non cancella contenuti già caricati sul dispositivo. Chiudere le schermate aperte e uscire dall'account sui dispositivi condivisi. Tempi di conservazione, trattamento dei dati reali e procedure di cancellazione restano in PIL-01.
+
+## MAIL-01 · Gmail temporaneo per le conferme dei pazienti
+
+Solo per prove con dati fittizi, senza acquisto di dominio. In Supabase Auth configurare SMTP con smtp.gmail.com, porta 465 TLS, indirizzo Gmail come utente e mittente, password per app dedicata solo in Supabase. Il cambio riguarda tutti i flussi Auth del progetto. Mantenere conferma obbligatoria e limiti di invio. Gli inviti professionali diretti restano su Resend.
+
+Dopo la configurazione impostare REHAB_PATIENT_CONFIRMATIONS=gmail nel deployment aggiornato. Verificare invito nominativo, invio a una seconda casella di prova, reinvio e codice monouso. Il reinvio di conferma è comune agli account in attesa. Per tornare alla modalità di prova rimuovere la variabile, ridistribuire, ripristinare SMTP e revocare la password per app. Prima del pilot passare a un dominio verificato.

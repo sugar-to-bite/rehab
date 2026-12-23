@@ -31,3 +31,5 @@ L’obiettivo è consentire al fisioterapista di assegnare un programma verifica
 ## Prossima demo in clinica
 
 [Percorso a quattro ruoli](visione-demo.md) · Obiettivo proposto. DEMO-01–03 collegano assegnazione, generazione assistita (KB-01 e PRO-01), invio e dashboard. Pianificazione da definire.
+
+MAIL-01 · [Gmail temporaneo](accessi.md) per la demo, da sostituire prima del pilot. Attivazione in sospeso.

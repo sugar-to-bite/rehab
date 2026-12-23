@@ -1,7 +1,7 @@
 import process from "node:process";
 import console from "node:console";
 import assert from "node:assert/strict";
-import { mail, mailSettings } from "../lib/auth/mail.ts";
+import { mail, mailSettings, patientConfirmationAllowed } from "../lib/auth/mail.ts";
 
 const address = "test@example.test";
 Object.assign(process.env, {
@@ -10,7 +10,14 @@ Object.assign(process.env, {
   REHAB_APP_URL: "https://app.example.test",
   RESEND_API_KEY: "",
   VERCEL_ENV: "production",
+  REHAB_PATIENT_CONFIRMATIONS: "",
 });
+assert.equal(patientConfirmationAllowed("patient@example.test"), false);
+process.env.REHAB_PATIENT_CONFIRMATIONS = "gmail";
+assert.equal(patientConfirmationAllowed("patient@example.test"), true);
+assert.equal(patientConfirmationAllowed("a@b.test,c@d.test"), false);
+assert.equal(mailSettings("patient@example.test"), null);
+delete process.env.REHAB_PATIENT_CONFIRMATIONS;
 assert.equal(mailSettings(address), null);
 process.env.RESEND_API_KEY = "fake";
 assert.equal(mailSettings(address)?.local, false);

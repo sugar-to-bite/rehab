@@ -52,3 +52,5 @@ Per R5–R9 consultare le [evidenze e i criteri di accettazione](ux/risultati/20
 - DEMO-01 · Segreteria, utenti, assegnazioni e accesso del paziente.
 - DEMO-02 · Valutazione, bozza automatica, approvazione e invio. Dipende da KB-01 e PRO-01.
 - DEMO-03 · Dashboard admin e prova dei ruoli cumulabili per studio.
+
+MAIL-01 · [Gmail temporaneo](accessi.md) predisposto per le conferme. Restano attivazione, verifica esterna e sostituzione prima del pilot.

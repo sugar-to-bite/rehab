@@ -1,5 +1,14 @@
 import nodemailer from "nodemailer";
 
+// MAIL-01: Supabase Auth sends the code. SMTP credentials stay in Supabase.
+export function patientConfirmationAllowed(email: string) {
+  if (process.env.REHAB_PATIENT_CONFIRMATIONS === "gmail" &&
+      process.env.SUPABASE_URL?.startsWith("https://")) {
+    return /^[\w.+-]+@[a-z0-9.-]+\.[a-z]{2,}$/i.test(email);
+  }
+  return Boolean(mailSettings(email));
+}
+
 export function mailSettings(email: string) {
   if (!/^[\w.+-]+@[a-z0-9.-]+\.[a-z]{2,}$/i.test(email)) return null;
   const local = process.env.SUPABASE_URL === "http://127.0.0.1:56321";

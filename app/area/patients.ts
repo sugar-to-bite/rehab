@@ -1,6 +1,6 @@
 "use server";
 
-import { mailSettings } from "@/lib/auth/mail";
+import { mailSettings, patientConfirmationAllowed } from "@/lib/auth/mail";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { requireUser, serverClient } from "@/lib/auth/server";
@@ -76,7 +76,8 @@ export async function joinPractice(
         staff ? "staff_registration" : "registration_allowed",
         { secret, address: email },
       );
-      if (!allowed || !mailSettings(email)) return { error: invalid };
+      if (!allowed || !(staff ? mailSettings(email) : patientConfirmationAllowed(email)))
+        return { error: invalid };
       const { error } = await db.auth.signUp({ email, password });
       if (error)
         return {
