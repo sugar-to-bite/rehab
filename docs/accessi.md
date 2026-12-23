@@ -30,9 +30,9 @@ Per uno studio esistente, passare come terzo parametro il relativo UUID. L'opera
 
 Mailpit intercetta le email locali. Aprire la casella solo sul PC. Su telefono aprire l’app via indirizzo di rete e digitare il codice. I link generati con localhost restano utilizzabili solo sul PC. Non usare dati clinici reali.
 
-## Configurazione di prova esterna a costo zero
+## Configurazione precedente con Resend (storico)
 
-[Esiti online dello Sprint 7](sprints/sprint-7.md#verifiche-online-del-22-dicembre-2026). Auth online usa Resend per la sola casella proprietaria. Il sito pubblico precedente non gestisce i nuovi codici. Non avviare registrazioni dal sito finché non sarà allineato. Mailpit resta separato.
+[Esiti online dello Sprint 7](sprints/sprint-7.md#verifiche-online-del-22-dicembre-2026). Resend era limitato alla casella proprietaria. Per Auth è ora attiva la configurazione Gmail temporanea descritta sotto. Mailpit resta separato.
 
 1. Destinare un ambiente isolato alle prove, con accesso ristretto. Verificare che hosting e uso previsto siano compatibili con il piano gratuito. Nessun aggiornamento automatico a pagamento.
 2. In Resend Free usare Google e una chiave limitata al solo invio. Conservare la chiave nei segreti server. Con il mittente onboarding@resend.dev usare esclusivamente la casella del proprietario. Disattivare il tracciamento dei link.
