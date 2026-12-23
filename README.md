@@ -4,6 +4,8 @@
 
 Repository condiviso ufficiale per lo sviluppo dell'MVP RE.HAB.
 
+**Lavoriamo tutti su `main`** almeno fino alla [prossima demo](docs/visione-demo.md). Prima di iniziare, leggi [AGENTS.md](AGENTS.md) e aggiorna la copia locale. Avvisa il team prima di aprire un nuovo branch e concorda l’eventuale eccezione.
+
 La home apre l'area riservata. Per i test usa soltanto dati fittizi.
 
 L’[area riservata dello Sprint 1](docs/sprints/sprint-1.md) supporta autenticazione, più studi e assegnazioni tra professionisti e pazienti. Per provarla con account fittizi segui la guida locale.
