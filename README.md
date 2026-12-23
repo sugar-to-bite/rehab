@@ -22,7 +22,7 @@ Lo [Sprint 6](docs/sprints/sprint-6.md) è chiuso tecnicamente, con UX-14 e MAIL
 
 Lo [Sprint 7](docs/sprints/sprint-7.md) introduce i codici email e predispone Resend. Chiusura tecnica con verifiche manuali nel [backlog](docs/backlog.md). Vedi la [configurazione di prova](docs/accessi.md).
 
-Lo [Sprint 8](docs/sprints/sprint-8.md) propone le fondamenta del nuovo modello per cliniche. La prova completa con dati fittizi passa alla quinta fase. Gli sprint precedenti descrivono il perimetro storico.
+Lo [Sprint 8](docs/sprints/sprint-8.md) è pianificato e copre le fondamenta del nuovo modello per cliniche. La prova completa con dati fittizi passa alla quinta fase. Gli sprint precedenti descrivono il perimetro storico.
 
 ## Avvio locale
 

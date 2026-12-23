@@ -8,14 +8,14 @@ Priorità proposte al 23 dicembre 2026. P0 indica un blocco o un rischio grave, 
 
 [Visione](product-vision.md) · [Requisiti e permessi](requirements.md) · [Questioni da risolvere](open-questions.md) · [Demo](visione-demo.md)
 
-Ordine delle fasi confermato. Priorità operative e suddivisione in sprint proposte. Tutte le voci seguenti sono da realizzare o verificare nel nuovo perimetro. La colonna dei criteri descrive la prova attesa.
+Ordine delle fasi e [Sprint 8](sprints/sprint-8.md) confermati. Gli undici interventi sono pianificati, con priorità e prove nella scheda. Nessuna nuova funzionalità è verificata in questa revisione. Per S8-10 è prevista una ripartenza pulita esclusivamente locale, con dati fittizi ripristinabili e dati online preservati.
 
 | Fase | ID | Criterio di accettazione | Dipendenze |
 |---|---|---|---|
-| 1 · Fondamenta | ORG-01 | RE.HAB crea alla vendita una clinica monosede con account iniziali. Due account della stessa persona in cliniche diverse non condividono accessi o dati. Nessun cliente individuale. | Supera il modello multi-studio S1. Pianificare migrazione e identità. |
-| 1 | ORG-02 | Admin gestisce il personale, sospende e riattiva senza perdere lo storico. Verificare tutti i permessi positivi e negativi della matrice, anche sui dati. Admin legge tutto nella clinica senza operare sui pazienti. | ORG-01, ACC-01, LEG-01 per dati reali |
-| 1 | DEMO-01 | La segreteria registra, assegna e invita via email senza QR. Provare isolamento fra cliniche e colleghi, diniego dei dati clinici alla segreteria e accesso del paziente senza piano. | ORG-02, MAIL-01 |
-| 1 | PAT-01 | Un solo fisioterapista e al massimo un percorso attivo. Riassegnare conserva storico e piano, revoca subito il precedente accesso e segnala al nuovo professionista la revisione. Solo la segreteria riattiva sulla stessa scheda per un nuovo percorso. | DEMO-01, prova anche con sessione già aperta |
+| 1 · Fondamenta | ORG-01 | RE.HAB attiva la clinica monosede e gli account iniziali alla vendita. Accesso per URL della clinica, account distinti anche a parità di email. Provare isolamento e ripristino locale. | S8-01, S8-02, S8-10, S8-11 · verificare strategia Supabase |
+| 1 | ORG-02 | Ruoli cumulabili solo se attribuiti esplicitamente nella stessa clinica. Admin gestisce il personale e ha sola lettura clinica per quel ruolo. Alla sospensione del fisioterapista la segreteria riassegna i pazienti. | S8-03, S8-04, S8-05, S8-11 · ORG-01, ACC-01, LEG-01 prima dei dati reali |
+| 1 | DEMO-01 | La segreteria registra anche in attesa di assegnazione, assegna e invita via email senza QR. Provare accesso senza piano e diniego dei contenuti clinici alla sola segreteria. | S8-05, S8-06, S8-08 · ORG-02, MAIL-01 in locale |
+| 1 | PAT-01 | Al massimo un fisioterapista e al massimo un percorso attivo. Riassegnare conserva storico e piano, revoca subito il precedente accesso e segnala al nuovo professionista la revisione. Solo la segreteria riattiva sulla stessa scheda per un nuovo percorso. | S8-07, S8-09, S8-11 · DEMO-01, prova anche con sessione già aperta |
 | 2 · Demo | BRAND-01 | Logo, colori e firma Powered by RE.HAB nell'area paziente e negli inviti. Dopo la configurazione iniziale admin modifica solo i contatti. Verificare tutti i collegamenti esterni. | ORG-01, [contatti](requirements.md) |
 | 2 | DEMO-03 | Verificare le quattro aree con dati fittizi. Admin vede statistiche operative, aderenza, completamento e andamento. Segreteria vede due KPI e anagrafiche. Fisio vede attività e segnalazioni, con tab Pazienti separata. | ORG-02, PAT-01, formule da concordare |
 | 2 | RET-01 | Mostrare già alla demo anteprime di fidelizzazione, ritorno, riattivazione e confronti tra professionisti e protocolli. Grafici dimostrativi etichettati e separati dai risultati calcolati. | DEMO-03 |

@@ -6,7 +6,9 @@ Questi requisiti descrivono il prodotto da realizzare. Gli sprint 1–7 document
 
 ## Identità e responsabilità
 
-Ogni account è legato a una sola clinica. La stessa persona, paziente o professionista, usa account distinti in cliniche diverse. Schede, assegnazioni e storico rimangono separati. RE.HAB crea la clinica e gli account iniziali alla vendita.
+Ogni account è legato a una sola clinica. La stessa persona, paziente o professionista, usa account distinti in cliniche diverse. Schede, assegnazioni e storico rimangono separati. RE.HAB crea la clinica e gli account iniziali alla vendita. La stessa email è ammessa su account distinti di cliniche diverse. L'accesso avviene dall'URL dedicato alla clinica.
+
+La matrice descrive ciascun ruolo isolatamente. Nella stessa clinica si cumulano soltanto i permessi dei ruoli assegnati esplicitamente. Un amministratore anche fisioterapista può modificare i dati clinici solo dei pazienti assegnati come fisioterapista.
 
 | Ruolo | Può fare | Limiti |
 |---|---|---|
@@ -17,9 +19,9 @@ Ogni account è legato a una sola clinica. La stessa persona, paziente o profess
 
 ## Dall'ingresso al ritorno
 
-1. La segreteria registra il paziente nella struttura, assegna un fisioterapista e invia l'invito esclusivamente via email. Il paziente attiva l'account e imposta la password. Può entrare anche in attesa del piano. Nessun QR.
+1. La segreteria registra il paziente nella struttura. Può lasciarlo temporaneamente in attesa di assegnazione. Quando lo prende in carico, assegna un fisioterapista e invia l'invito esclusivamente via email. Il paziente attiva l'account e imposta la password. Può entrare anche in attesa del piano. Nessun QR.
 2. Un fisioterapista segue più pazienti. Ogni paziente in carico ha un solo fisioterapista, senza collaboratori, e al massimo un percorso attivo.
-3. Alla riassegnazione la segreteria mantiene la stessa scheda. Il precedente fisioterapista perde subito l'accesso, il nuovo eredita lo storico e riceve una segnalazione di revisione. Il piano prosegue invariato.
+3. Alla riassegnazione la segreteria mantiene la stessa scheda. Il precedente fisioterapista perde subito l'accesso, il nuovo eredita lo storico e riceve una segnalazione di revisione. Il piano prosegue invariato. Se un fisioterapista viene sospeso, i suoi pazienti passano nell'elenco da riassegnare a cura della segreteria.
 4. Alla dimissione, la cui modalità dipende da FU-03, restano disponibili account, progressi, storico e contatti. Il mantenimento consiste in una pagina statica a tempo indefinito associata al tipo di percorso concluso. Consigli generici predefiniti e da validare, senza personalizzazioni locali, prescrizioni attive, timer, feedback, notifiche, monitoraggio o interventi del fisioterapista.
 5. Solo la segreteria riattiva il paziente dimesso, assegna il professionista e apre un nuovo percorso sulla stessa anagrafica. Lo storico resta disponibile. Durate e condizioni di conservazione sono da discutere con il legale.
 

@@ -15,7 +15,7 @@ L’obiettivo è consentire al fisioterapista di assegnare un programma verifica
 | [Sprint 5 · Modelli personali](sprints/sprint-5.md) | Chiuso tecnicamente · verificato in locale | Il fisioterapista prepara una nuova bozza riutilizzando esercizi, dosi e calendario. |
 | [Sprint 6 · Account e accessi](sprints/sprint-6.md) | Chiuso tecnicamente · verificato in locale | Recuperare l’account e amministrare accessi e revoche senza perdere lo storico. |
 | [Sprint 7 · Posta e accesso da più dispositivi](sprints/sprint-7.md) | Chiuso tecnicamente · recupero e invito professionale verificati in Preview HTTPS | Ricevere inviti e completare conferma e recupero anche da telefono. |
-| [Sprint 8 · Fondamenta](sprints/sprint-8.md) | Perimetro proposto | Preparare cliniche, ruoli e continuità delle schede. |
+| [Sprint 8 · Fondamenta](sprints/sprint-8.md) | Pianificato · sviluppo da avviare | Preparare cliniche, ruoli e continuità delle schede. |
 
 ## Nuova sequenza concordata
 
@@ -29,11 +29,21 @@ L’obiettivo è consentire al fisioterapista di assegnare un programma verifica
 | 4. Seduta guidata | Esecuzione da smartphone e progressi secondo le decisioni di Fu | SES-01, PWA-01, CL-01 |
 | 5. Prova completa | Dall'ingresso alla riattivazione, con dati fittizi e risultati ripetibili | E2E-01, DEV-01, PIL-01 tecnico |
 
-È approvato l'ordine delle fasi. La ripartizione in sprint è proposta. Nessuna nuova funzionalità è stata implementata, verificata o rilasciata in questa revisione. RET-02 è futuro. COMM-01 rimane da validare.
+L'ordine delle cinque fasi e il perimetro dello [Sprint 8](sprints/sprint-8.md) sono confermati. Gli sprint successivi restano da pianificare. RET-02 è futuro. COMM-01 rimane da validare.
+
+## Sprint 8 · Cinque decisioni confermate
+
+1. **Identità** · Un account per clinica, stessa email ammessa in cliniche diverse e accesso tramite URL dedicato alla struttura.
+2. **Ruoli** · I permessi dei ruoli assegnati esplicitamente si cumulano solo nella stessa clinica.
+3. **Ingresso** · La segreteria può registrare un paziente in attesa di assegnazione.
+4. **Sospensione** · La segreteria riassegna i pazienti del fisioterapista sospeso.
+5. **Ambiente** · Ripartenza pulita solo in locale con dati fittizi ripristinabili. Dati e servizi online restano invariati.
+
+Gli undici interventi S8-01–S8-11 possono procedere indipendentemente dalle risposte di Fu. Il perimetro esclude rilascio e dati reali.
 
 ## Prossime decisioni
 
-1. Confermare il perimetro operativo dello Sprint 8 e risolvere le questioni di identità e migrazione. Le verifiche manuali MAIL-01 e UX-14 restano nel backlog. Prima del pilot completare PIL-01, inclusa la configurazione della posta esterna e la verifica delle procedure di accesso dello [Sprint 6](sprints/sprint-6.md).
+1. Verificare in locale con Supabase come separare accesso, inviti e recupero per account distinti con la stessa email. Le verifiche manuali MAIL-01 e UX-14 restano nel backlog. Prima del pilot completare PIL-01, inclusa la configurazione della posta esterna e la verifica delle procedure di accesso dello [Sprint 6](sprints/sprint-6.md).
 2. Tenere nel [backlog](backlog.md) le verifiche manuali UX-10, UX-11 e CL-01 dello Sprint 4 e UX-12 e UX-13 dello Sprint 5 e UX-14 dello Sprint 6, senza bloccare la pianificazione.
 3. Proseguire KB-01 con il collaboratore. PRO-01 richiede fonti e revisione clinica del percorso di meniscectomia.
 4. Discutere LEG-01 con il legale senza preselezionare soluzioni per privacy e consensi. Prima di una sperimentazione con dati reali, riesaminare ruoli, revoche, riservatezza, conservazione dei dati e gestione degli account. Il completamento degli sprint tecnici non attesta l’idoneità all’uso clinico.

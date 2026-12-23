@@ -32,7 +32,7 @@ Tutte le righe sono in attesa di conferma. Per ciascuna registrare esito, eccezi
 ## Decisioni di prodotto ancora aperte
 
 - **COMM-01** · Validare con cliniche campione il criterio tariffario, le fasce e il costo percepito alla crescita. Nessun listino definitivo.
-- **ORG-01** · Chiarire uso della stessa email per account distinti, eventuale cumulo di ruoli nella stessa clinica e gestione delle appartenenze preesistenti.
-- **ORG-02** · È ammessa un'anagrafica temporaneamente senza assegnatario? Chi prende in carico i pazienti se il fisioterapista viene sospeso?
+- **ORG-01 · Verifica tecnica** · Come isolare in Supabase inviti, recupero e sessioni per account distinti con la stessa email e URL per clinica? Le [cinque decisioni organizzative](sprints/sprint-8.md) sono confermate. La ripartenza pulita riguarda solo l'ambiente locale.
+- **ORG-02 · Risolto** · Ruoli cumulabili con attribuzione esplicita nella clinica. Ammessa l'attesa di assegnazione. La segreteria riassegna i pazienti del fisioterapista sospeso.
 - **MOD-01** · Definire chi crea, modifica e archivia i modelli condivisi, come migrare quelli personali e come usarli con la generazione obbligatoria.
 - **DEMO-03** · Confermare i due KPI di segreteria, periodi e denominatori delle metriche amministrative. Definire in futuro cosa conta come ritorno e come riattivazione.
