@@ -15,14 +15,28 @@ L’obiettivo è consentire al fisioterapista di assegnare un programma verifica
 | [Sprint 5 · Modelli personali](sprints/sprint-5.md) | Chiuso tecnicamente · verificato in locale | Il fisioterapista prepara una nuova bozza riutilizzando esercizi, dosi e calendario. |
 | [Sprint 6 · Account e accessi](sprints/sprint-6.md) | Chiuso tecnicamente · verificato in locale | Recuperare l’account e amministrare accessi e revoche senza perdere lo storico. |
 | [Sprint 7 · Posta e accesso da più dispositivi](sprints/sprint-7.md) | Chiuso tecnicamente · recupero e invito professionale verificati in Preview HTTPS | Ricevere inviti e completare conferma e recupero anche da telefono. |
-| [Sprint 8 · Prova completa con dati fittizi](sprints/sprint-8.md) | Proposto | Verificare il percorso dall’invito alla seduta e alla revoca prima del pilot. |
+| [Sprint 8 · Fondamenta](sprints/sprint-8.md) | Perimetro proposto | Preparare cliniche, ruoli e continuità delle schede. |
+
+## Nuova sequenza concordata
+
+[Visione](product-vision.md) · [Requisiti](requirements.md) · [Punti aperti](open-questions.md)
+
+| Ordine | Risultato da verificare | Backlog |
+|---|---|---|
+| 1. Fondamenta | Isolamento tra cliniche, personale, inviti email e riassegnazione con storico | ORG-01–02, DEMO-01, PAT-01 |
+| 2. Demo commerciale | Quattro aree, co-branding e anteprime dichiarate del ritorno dei pazienti | BRAND-01, DEMO-03, RET-01, APP-01 |
+| 3. Motore clinico | Valutazione unica, regole adattive, approvazione, invio e mantenimento statico | KB-01, PRO-01, MOD-01, DEMO-02, MAIL-02, CL-02, POST-01 |
+| 4. Seduta guidata | Esecuzione da smartphone e progressi secondo le decisioni di Fu | SES-01, PWA-01, CL-01 |
+| 5. Prova completa | Dall'ingresso alla riattivazione, con dati fittizi e risultati ripetibili | E2E-01, DEV-01, PIL-01 tecnico |
+
+È approvato l'ordine delle fasi. La ripartizione in sprint è proposta. Nessuna nuova funzionalità è stata implementata, verificata o rilasciata in questa revisione. RET-02 è futuro. COMM-01 rimane da validare.
 
 ## Prossime decisioni
 
-1. Decidere il perimetro dello Sprint 8. Le verifiche manuali MAIL-01 e UX-14 restano nel backlog. Prima del pilot completare PIL-01, inclusa la configurazione della posta esterna e la verifica delle procedure di accesso dello [Sprint 6](sprints/sprint-6.md).
+1. Confermare il perimetro operativo dello Sprint 8 e risolvere le questioni di identità e migrazione. Le verifiche manuali MAIL-01 e UX-14 restano nel backlog. Prima del pilot completare PIL-01, inclusa la configurazione della posta esterna e la verifica delle procedure di accesso dello [Sprint 6](sprints/sprint-6.md).
 2. Tenere nel [backlog](backlog.md) le verifiche manuali UX-10, UX-11 e CL-01 dello Sprint 4 e UX-12 e UX-13 dello Sprint 5 e UX-14 dello Sprint 6, senza bloccare la pianificazione.
 3. Proseguire KB-01 con il collaboratore. PRO-01 richiede fonti e revisione clinica del percorso di meniscectomia.
-4. Prima di una sperimentazione con dati reali, riesaminare ruoli, revoche, riservatezza, conservazione dei dati e gestione degli account. Il completamento degli sprint tecnici non attesta l’idoneità all’uso clinico.
+4. Discutere LEG-01 con il legale senza preselezionare soluzioni per privacy e consensi. Prima di una sperimentazione con dati reali, riesaminare ruoli, revoche, riservatezza, conservazione dei dati e gestione degli account. Il completamento degli sprint tecnici non attesta l’idoneità all’uso clinico.
 
 ## Come leggere lo stato
 
@@ -30,6 +44,10 @@ L’obiettivo è consentire al fisioterapista di assegnare un programma verifica
 
 ## Prossima demo in clinica
 
-[Percorso a quattro ruoli](visione-demo.md) · Obiettivo proposto. DEMO-01–03 collegano assegnazione, generazione assistita (KB-01 e PRO-01), invio e dashboard. Pianificazione da definire.
+[Percorso a quattro ruoli](visione-demo.md) · In fase 2 usare esempi dichiarati per i flussi futuri. La generazione effettiva DEMO-02 dipende dalla fase 3.
 
 MAIL-01 · [Gmail temporaneo](accessi.md) per la demo, da sostituire prima del pilot. SMTP attivo, verifica del percorso paziente aperta.
+
+## Verifica della revisione documentale
+
+Windows, PowerShell e Node, base Git `2e8f6415`. Confrontati documentazione e codice locale per appartenenze agli studi, inviti QR e modelli personali. Verificati 107 collegamenti locali nei nove Markdown interessati, conservazione degli ID del backlog e `git diff --check`. Solo documentazione. Nessun test applicativo, convalida clinica o legale, modifica ai servizi o rilascio.

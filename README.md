@@ -1,6 +1,6 @@
 # RE.HAB
 
-[Roadmap](docs/roadmap.md) · [Backlog](docs/backlog.md) · [Schede degli sprint](docs/sprints/) · [Documentazione UX](docs/ux/README.md)
+[Visione](docs/product-vision.md) · [Requisiti](docs/requirements.md) · [Questioni aperte](docs/open-questions.md) · [Roadmap](docs/roadmap.md) · [Backlog](docs/backlog.md) · [Schede degli sprint](docs/sprints/) · [Documentazione UX](docs/ux/README.md)
 
 Repository condiviso ufficiale per lo sviluppo dell'MVP RE.HAB.
 
@@ -22,7 +22,7 @@ Lo [Sprint 6](docs/sprints/sprint-6.md) è chiuso tecnicamente, con UX-14 e MAIL
 
 Lo [Sprint 7](docs/sprints/sprint-7.md) introduce i codici email e predispone Resend. Chiusura tecnica con verifiche manuali nel [backlog](docs/backlog.md). Vedi la [configurazione di prova](docs/accessi.md).
 
-Lo [Sprint 8](docs/sprints/sprint-8.md) propone una prova completa con dati fittizi prima del pilot.
+Lo [Sprint 8](docs/sprints/sprint-8.md) propone le fondamenta del nuovo modello per cliniche. La prova completa con dati fittizi passa alla quinta fase. Gli sprint precedenti descrivono il perimetro storico.
 
 ## Avvio locale
 

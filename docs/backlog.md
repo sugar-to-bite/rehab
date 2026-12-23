@@ -4,11 +4,41 @@
 
 Priorità proposte al 23 dicembre 2026. P0 indica un blocco o un rischio grave, P1 il lavoro essenziale per la prossima consegna, P2 un miglioramento importante, P3 una rifinitura. Gli ID rimangono stabili quando cambia lo stato.
 
-## Lavoro aperto
+## Piano per le cliniche
+
+[Visione](product-vision.md) · [Requisiti e permessi](requirements.md) · [Questioni da risolvere](open-questions.md) · [Demo](visione-demo.md)
+
+Ordine delle fasi confermato. Priorità operative e suddivisione in sprint proposte. Tutte le voci seguenti sono da realizzare o verificare nel nuovo perimetro. La colonna dei criteri descrive la prova attesa.
+
+| Fase | ID | Criterio di accettazione | Dipendenze |
+|---|---|---|---|
+| 1 · Fondamenta | ORG-01 | RE.HAB crea alla vendita una clinica monosede con account iniziali. Due account della stessa persona in cliniche diverse non condividono accessi o dati. Nessun cliente individuale. | Supera il modello multi-studio S1. Pianificare migrazione e identità. |
+| 1 | ORG-02 | Admin gestisce il personale, sospende e riattiva senza perdere lo storico. Verificare tutti i permessi positivi e negativi della matrice, anche sui dati. Admin legge tutto nella clinica senza operare sui pazienti. | ORG-01, ACC-01, LEG-01 per dati reali |
+| 1 | DEMO-01 | La segreteria registra, assegna e invita via email senza QR. Provare isolamento fra cliniche e colleghi, diniego dei dati clinici alla segreteria e accesso del paziente senza piano. | ORG-02, MAIL-01 |
+| 1 | PAT-01 | Un solo fisioterapista e al massimo un percorso attivo. Riassegnare conserva storico e piano, revoca subito il precedente accesso e segnala al nuovo professionista la revisione. Solo la segreteria riattiva sulla stessa scheda per un nuovo percorso. | DEMO-01, prova anche con sessione già aperta |
+| 2 · Demo | BRAND-01 | Logo, colori e firma Powered by RE.HAB nell'area paziente e negli inviti. Dopo la configurazione iniziale admin modifica solo i contatti. Verificare tutti i collegamenti esterni. | ORG-01, [contatti](requirements.md) |
+| 2 | DEMO-03 | Verificare le quattro aree con dati fittizi. Admin vede statistiche operative, aderenza, completamento e andamento. Segreteria vede due KPI e anagrafiche. Fisio vede attività e segnalazioni, con tab Pazienti separata. | ORG-02, PAT-01, formule da concordare |
+| 2 | RET-01 | Mostrare già alla demo anteprime di fidelizzazione, ritorno, riattivazione e confronti tra professionisti e protocolli. Grafici dimostrativi etichettati e separati dai risultati calcolati. | DEMO-03 |
+| 2 | APP-01 | Il paziente trova solo la seduta odierna in Oggi. Prossime sedute, Progressi e Percorso hanno tab proprie. Profilo e contatti sono separati. | PAT-01, FU-08 per indicatori |
+| 3 · Motore | MOD-01 | Modelli condivisi nella sola clinica. Protocolli, valutazione iniziale, esercizi e consigli comuni gestiti da Fu tramite Codex. Nessuna aggiunta locale di esercizi o pannello di caricamento. | KB-01, transizione da S3 e S5 da definire |
+| 3 | DEMO-02 | Dalle risposte al questionario unico generare una bozza adattata e tracciabile. Il fisio cambia esercizi, dosi e calendario e approva prima della pubblicazione. Escludere creazione manuale da zero. Provare dati mancanti, conflitti e aggiornamento di protocollo senza alterare piani attivi. | KB-01, PRO-01 |
+| 3 | MAIL-02 | Verificare email di attivazione, recupero, pubblicazione e aggiornamento. Nessun invio per bozze, promemoria o push. Segnalazioni al fisio solo in dashboard. | MAIL-01, DEMO-02 |
+| 3 | CL-02 | Tradurre in criteri verificabili le [otto decisioni di Fu](open-questions.md). Registrare per ogni ID l'esito e un caso di prova. | FU-01–03 per segnalazioni, rivalutazione e dimissione. FU-04–08 per sedute e progressi. Tutte aperte. |
+| 3 | POST-01 | Dopo dimissione restano storico, progressi, contatti e consigli statici per tipo di percorso senza scadenza, timer, feedback, notifiche o nuovo piano. | FU-03, contenuti validati da Fu, LEG-01 |
+| 4 · Seduta | SES-01 | Eseguire un esercizio alla volta con istruzioni testuali, timer, recuperi automatici, suoni, pausa, ripresa e salvataggio. Verificare feedback, calendario e progressi secondo le decisioni confermate. | APP-01, DEMO-02, CL-01, CL-02 |
+| 4 | PWA-01 | Provare installazione e seduta su smartphone, schermo acceso dove disponibile e ritorno dopo blocco o cambio app. Documentare limiti del timer. | SES-01, UX-10 e UX-11 |
+| 5 · Prova | E2E-01 | Ripetere il percorso completo con dati fittizi, inclusi riassegnazione, dimissione e ritorno. Registrare risultati per ruolo e versione. | Fasi 1–4, DEV-01 e PIL-01 tecnico |
+| Prima dei dati reali | LEG-01 | Ottenere e documentare il [parere legale](open-questions.md) e trasformare le decisioni in requisiti verificabili. Privacy e consensi interamente aperti. | PIL-01 resta aperto fino alle verifiche |
+| Commerciale | COMM-01 | Validare prezzo e incentivi all'adozione con le cliniche. Confrontare canone per fascia e tariffa a consumo. | [Ipotesi commerciali](product-vision.md) |
+| Futuro | RET-02 | Calcolare realmente le metriche anticipate da RET-01 dopo aver definito eventi, periodi, denominatori e visibilità. | RET-01, LEG-01 |
+
+Fuori dalla prima versione restano video, esportazioni, prenotazioni, chat e richieste interne di ricontatto. Le comunicazioni successive al contatto spettano alla clinica. Eventuali sviluppi richiedono una decisione separata.
+
+## Lavoro aperto preesistente
 
 | ID | Priorità | Funzionalità e risultato atteso | Stato o dipendenza |
 |---|---|---|---|
-| DEV-01 | P1 | Aggiornare le dipendenze di sviluppo segnalate da npm audit e ripetere i controlli | [Sprint 7](sprints/sprint-7.md) · ultimo audit con 1 critica e 8 moderate, nessuna di produzione · proposto nello Sprint 8 |
+| DEV-01 | P1 | Aggiornare le dipendenze di sviluppo segnalate da npm audit e ripetere i controlli | [Sprint 7](sprints/sprint-7.md) · ultimo audit con 1 critica e 8 moderate, nessuna di produzione · da ripianificare entro E2E-01 |
 | UX-10 | P2 | Verificare su telefono reale e secondo dispositivo compilazione, rete e sospensione (S4-A, S4-D) | [Prova fisica aperta](ux/test/sedute.md) |
 | UX-11 | P2 | Verificare VoiceOver o TalkBack, inclusa la distinzione tra campi di esercizi diversi (S4-A, S4-B, S4-C) | [Prova con lettore aperta](ux/test/sedute.md) |
 | UX-12 | P2 | Provare su telefono reale creazione, anteprima, differenze e archivio dei modelli (S5-A–D) | [Prova fisica aperta](ux/test/modelli.md) |
@@ -17,12 +47,14 @@ Priorità proposte al 23 dicembre 2026. P0 indica un blocco o un rischio grave, 
 | KB-01 | P2 | Verificare un documento di prova e identificare fonti, lacune e punti da validare | In attesa del riscontro del collaboratore |
 | PRO-01 | P2 | Trasformare il protocollo di meniscectomia in una bozza modificabile e tracciabile | Proposto · dipende da KB-01 e revisione clinica |
 | UX-14 | P2 | Verificare su telefono reale e con lettore di schermo le operazioni di accesso | [Scenari Sprint 6](ux/test/accessi.md) |
-| MAIL-01 | P1 | Configurare posta esterna, origine affidabile e ritorni su più dispositivi | [Sprint 7](sprints/sprint-7.md) · Database allineato e Auth verificato. Variabili configurate solo per Preview. Recupero e invito professionale verificati via HTTPS. Prove manuali aperte per QR e link paziente, conferma in Preview e passaggio PC–telefono. Lettore di schermo in UX-14 · [limiti attuali](accessi.md) |
-| PIL-01 | P1 | Verificare permessi, ciclo di vita dei dati e requisiti di riservatezza | Prerequisito per dati reali, parte tecnica proposta nello Sprint 8 |
+| MAIL-01 | P1 | Configurare posta esterna, origine affidabile e ritorni su più dispositivi | [Sprint 7](sprints/sprint-7.md) · Database allineato e Auth verificato. Variabili configurate solo per Preview. Recupero e invito professionale verificati via HTTPS. Prove manuali aperte per invito paziente via email, conferma in Preview e passaggio PC–telefono. Lettore di schermo in UX-14 · [limiti attuali](accessi.md) |
+| PIL-01 | P1 | Verificare permessi, ciclo di vita dei dati e requisiti di riservatezza | Prerequisito per dati reali, parte tecnica in E2E-01, riesame LEG-01 |
 
 Per R5–R9 consultare le [evidenze e i criteri di accettazione](ux/risultati/2026-12-21/audit.md). La priorità del pilot riguarda il passaggio a dati reali e non blocca le prove con dati fittizi.
 
-## Funzionalità completate
+MAIL-01 · [Gmail temporaneo](accessi.md) predisposto per le conferme. SMTP attivo. Restano verifica con seconda casella e sostituzione prima del pilot.
+
+## Funzionalità completate nel perimetro storico
 
 | ID | Consegna | Verifica |
 |---|---|---|
@@ -46,11 +78,3 @@ Per R5–R9 consultare le [evidenze e i criteri di accettazione](ux/risultati/20
 | S7-A–D | Posta, codici, inviti professionali e reinvio | [Chiusura tecnica](sprints/sprint-7.md) · MAIL-01 e UX-14 aperti |
 | UX-R1–R4 | Verifica paziente, copia settimana, Oggi e contrasto | [Rapporto P1](ux/risultati/2026-12-21-2/audit.md) |
 | UX-R5–R9 | Dosi incomplete, chiusura definitiva, modifiche da conservare, stati vuoti e settimane | [Rapporto P2 e P3](ux/risultati/2026-12-22/audit.md) |
-
-## [Prossima demo](visione-demo.md) · Da pianificare
-
-- DEMO-01 · Segreteria, utenti, assegnazioni e accesso del paziente.
-- DEMO-02 · Valutazione, bozza automatica, approvazione e invio. Dipende da KB-01 e PRO-01.
-- DEMO-03 · Dashboard admin e prova dei ruoli cumulabili per studio.
-
-MAIL-01 · [Gmail temporaneo](accessi.md) predisposto per le conferme. SMTP attivo. Restano verifica con seconda casella e sostituzione prima del pilot.

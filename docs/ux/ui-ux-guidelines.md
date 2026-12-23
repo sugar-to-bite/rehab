@@ -11,6 +11,17 @@ Questo documento è il riferimento condiviso per ogni sviluppo UI/UX dell'app. P
 - Non usare `Salva` quando l'azione rende dati visibili al paziente.
 - Il paziente vede solo contenuti esplicitamente approvati e pubblicati dal professionista.
 
+## Regole per il nuovo percorso in clinica
+
+Applicare ai prossimi sviluppi i [requisiti per ruolo](../requirements.md). Le regole seguenti prevalgono sui flussi storici di creazione manuale e selezione dello studio.
+
+- Mantenere visibile l'identità della clinica e la firma discreta Powered by RE.HAB. Verificare contrasto e leggibilità anche con i colori della struttura.
+- Separare anteprime e dati calcolati. Ogni grafico dimostrativo reca una dicitura visibile come «Anteprima · dati fittizi».
+- Dare priorità alle attività nella dashboard del fisioterapista. Tenere l'elenco assegnati nella tab Pazienti. Riservare Oggi alla seduta odierna e separare calendario, progressi e panoramica.
+- Guidare la seduta un esercizio alla volta. Mostrare il tempo anche visivamente, con comandi di pausa e ripresa. Dopo la dimissione distinguere chiaramente i consigli statici dalle sedute attive.
+- Per gli inviti paziente offrire solo l'email. Indicare quando un contatto apre un servizio esterno.
+- La creazione del piano parte dalla valutazione unica. Mostrare origine e versione della bozza generata, consentire correzioni e richiedere approvazione esplicita. Nessun avvio manuale da zero nel nuovo flusso.
+
 ## Stati dei contenuti clinici
 
 Ogni contenuto modificabile deve rendere visibile il proprio stato:
