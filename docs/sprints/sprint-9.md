@@ -4,7 +4,7 @@
 
 26/12/2026 · Consolidamento applicato su Supabase rehab e pubblicato su Vercel con `b36f2332`. Rimossi i cinque account precedenti e il vecchio studio. Confermati 39 account collegati, 30 schede, 20 piani e otto tabelle pubbliche con RLS. Nessuna tabella duplicata. Lint, typecheck, build e creazione da zero con PGlite e Auth simulata superati su Windows. Su Edge a 390 × 844 verificati accesso, pagina iniziale e uscita di admin e segreteria Aurora, fisioterapista e paziente Bosco. Scritture cliniche non riprovate.
 
-26/12/2026 · DEMO-03. Aurora e Bosco condividono le tabelle standard e le funzioni di rehab_private. Accesso da /area/demo con il codice esistente. I dati dei test persistono. Inviti via email e recupero dei profili demo esclusi. La validazione delle percentuali resta aperta.
+26/12/2026 · DEMO-03. Aurora e Bosco condividono le tabelle standard e le funzioni di rehab_private. Accesso pubblico da /area/demo con un clic su uno dei 39 profili. REHAB_DEMO_SECRET resta sul server Vercel. Chiunque può modificare i dati fittizi anche come amministratore. I dati dei test persistono. Inviti via email e recupero dei profili demo esclusi. La validazione delle percentuali resta aperta.
 
 Prima del consolidamento, verificati da Windows typecheck, build e accesso Supabase con admin Aurora e paziente Bosco. Dashboard admin HTTP 200. Entrambi vedono zero studi storici. Controllati i conteggi di 30 schede demo, uno studio e cinque utenti preesistenti. Test del deploy separato dalle verifiche del database.
 

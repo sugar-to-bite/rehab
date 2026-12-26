@@ -2,7 +2,8 @@ import { createHmac } from "node:crypto";
 import { notFound, redirect } from "next/navigation";
 import { authConfig, demoProject } from "@/lib/auth/config";
 import { serverClient } from "@/lib/auth/server";
-import { Submit } from "../feedback";
+import { ProfileButton } from "./profile-button";
+import styles from "./profiles.module.css";
 
 function profiles(count: number) {
   return [
@@ -23,7 +24,7 @@ const clinics = [
 async function enter(form: FormData) {
   "use server";
   if (authConfig()?.url !== demoProject) notFound();
-  const code = String(form.get("code") ?? "").trim();
+  const code = process.env.REHAB_DEMO_SECRET ?? "";
   const profile = String(form.get("profile"));
   const failed = "/area/demo?errore=1";
   if (!/^[\w-]{24}$/.test(code) ||
@@ -42,21 +43,17 @@ export default async function Demo({searchParams}: {searchParams: Promise<{error
   if (authConfig()?.url !== demoProject) notFound();
   return <>
     <h1>Prova RE.HAB</h1>
-    <p>Scegli un profilo per esplorare la clinica. Le modifiche sono condivise con gli altri tester. Usa solo dati fittizi.</p>
-    <form action={enter}>
-      <label className="field">Clinica e profilo
-        <select name="profile" required defaultValue="">
-          <option value="" disabled>Scegli un profilo</option>
-          {clinics.map(c => <optgroup key={c.slug} label={"Clinica " + c.name}>
-            {c.users.map(([id, label]) => <option key={id} value={c.slug + ":" + id}>{c.name} · {label}</option>)}
-          </optgroup>)}
-        </select>
-      </label>
-      <label className="field">Codice demo
-        <input type="password" name="code" autoComplete="current-password" required />
-      </label>
-      {(await searchParams).errore && <p role="alert">Accesso non riuscito. Verifica il codice e riprova.</p>}
-      <Submit waiting="Accesso…">Accedi alla demo</Submit>
+    <p>Seleziona un profilo per entrare. La demo è pubblica e le modifiche sono condivise. Usa solo dati fittizi.</p>
+    {(await searchParams).errore && <p role="alert">Accesso non riuscito. Riprova tra poco.</p>}
+    <form action={enter} className={styles.profiles}>
+      {clinics.map(({slug, name, users}) => (
+        <div key={slug} role="group" aria-labelledby={slug}>
+          <h2 id={slug}>{name}</h2>
+          {users.map(([id, label]) => (
+            <ProfileButton key={id} clinic={name} value={slug + ":" + id} label={label} />
+          ))}
+        </div>
+      ))}
     </form>
   </>;
 }

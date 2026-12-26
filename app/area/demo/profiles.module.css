@@ -1,0 +1,33 @@
+form.profiles:has(> div) {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(8px, 3vw, 16px);
+}
+.profiles > div { display: flex; flex-direction: column; gap: 8px; }
+.profiles h2 {
+  position: sticky;
+  top: 0;
+  margin: 0;
+  padding: 10px 0;
+  font-size: 1.15rem;
+  text-align: center;
+  background: white;
+  border-bottom: 3px solid #375eab;
+}
+.profiles > div:last-child h2 { border-color: #147253; }
+.profiles button {
+  padding: 10px 4px;
+  background: white;
+  color: var(--ink);
+  border: 1px solid #afbdd0;
+  font-size: clamp(.85rem, 3.5vw, .98rem);
+  line-height: 1.35;
+  cursor: pointer;
+  scroll-margin-top: 60px;
+}
+.profiles button small { display: block; font-weight: 400; }
+.profiles button:hover, .profiles button:focus-visible, .profiles button[aria-busy=true] {
+  background: var(--mint);
+  border-color: var(--teal);
+  color: var(--teal-dark);
+}
+.profiles button:disabled { cursor: wait; }
