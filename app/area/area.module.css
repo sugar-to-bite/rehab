@@ -15,3 +15,37 @@
 .area input, .area button, .area a { min-height: 44px; }
 .area [role="alert"] { color: #983d30; }
 .area :focus-visible { outline: 3px solid var(--teal-dark); outline-offset: 3px; }
+
+body:has(.area[data-sintesi]) { background:#f0f3f9; min-height:100svh; }
+.area[data-sintesi] {
+  --ink:#162c4d;
+  --muted:#485e73;
+  --teal:#006d71;
+  --teal-dark:#065257;
+  --line:#d7dfeb;
+  --mint:#dff5f4;
+  --paper:#f0f3f9;
+  color:var(--ink);
+  font-family:"Segoe UI",system-ui,sans-serif;
+}
+.area[data-sintesi] :is(section,article,dialog,input,select,textarea,button,:global(.button)) { border-radius:6px; }
+.area[data-sintesi] :is(button,:global(.button)) { font-weight:650; }
+.area[data-sintesi] :global(.panel) { box-shadow:none; }
+.area[data-sintesi]:has([data-clinic]) > header { display:none; }
+.area[data-sintesi]:has(article > [data-clinic]) { width:min(100% - 24px,740px); padding:12px 0; }
+.area[data-sintesi]:has(h1[data-clinic]) { padding-top:clamp(22px,9vh,100px); }
+.area[data-sintesi] :global(.pill) { border-radius:5px; }
+.area[data-sintesi] :global(.pill.green) { color:#204f3c; background:#e2f2e8; }
+.area[data-sintesi] :global(.pill.amber) { color:#644615; background:#fff2d6; }
+.area[data-sintesi] :global(.pill.blue) { color:#203e80; background:#e4ebff; }
+.area[data-sintesi] :global(.pill.coral) { color:#852e28; background:#ffedea; }
+.area[data-sintesi]:has(nav[aria-label="Area clinica"],nav[aria-label="Area paziente"]) {
+  width:min(100%,1480px);
+  padding:0;
+}
+.area[data-sintesi]:has(nav[aria-label="Area clinica"],nav[aria-label="Area paziente"]) > header { display:none; }
+.area[data-sintesi] > section:has(nav[aria-label="Area clinica"],nav[aria-label="Area paziente"]) {
+  padding:0; border:0; background:none;
+}
+.area[data-sintesi] :is(select,input:not([type="checkbox"],[type="radio"])) { min-height:44px; min-width:0; }
+.area[data-sintesi] :is(a,button):focus-visible { outline:3px solid #2855c2; outline-offset:2px; }

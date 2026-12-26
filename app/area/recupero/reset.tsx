@@ -2,12 +2,12 @@
 import { useState } from "react";
 import { Submit } from "../feedback";
 import { finishReset, confirmEmail } from "./actions";
-export function Reset({ confirm }: { confirm: boolean }) {
+export function Reset({ confirm, slug, type }: { confirm: boolean; slug?:string; type?:"invite"|"recovery" }) {
   const [error, set] = useState("");
   return (
     <form
       action={async (form) => {
-        set(await (confirm ? confirmEmail(form) : finishReset(form)));
+        set(await (confirm ? confirmEmail(form) : finishReset(form,slug,type)));
       }}
     >
       <label className="field">Email<input name="email" type="email" autoComplete="email" required /></label>
@@ -39,7 +39,7 @@ export function Reset({ confirm }: { confirm: boolean }) {
       </p>
       </>}
       {error && <p role="alert">{error}</p>}
-      <Submit waiting="Aggiornamento…">{confirm ? "Conferma email" : "Aggiorna password"}</Submit>
+      <Submit waiting="Aggiornamento…">{confirm ? "Conferma email" : type==="invite" ? "Attiva account" : "Aggiorna password"}</Submit>
     </form>
   );
 }

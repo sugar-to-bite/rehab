@@ -1,0 +1,24 @@
+.layout { display:grid; grid-template-columns:1fr 1.1fr; gap:32px; align-items:start; }
+.login,.profiles,.list { display:grid; gap:10px; min-width:0; }
+.login { gap:16px; }
+.login a { display:flex; align-items:center; font-weight:600; color:var(--teal); }
+.head,.card,.layout button:not(:global(.primary)) { display:flex; align-items:center; justify-content:space-between; gap:6px; }
+.layout button:not(:global(.primary)) { border:0; background:transparent; color:var(--teal); padding:0 10px; min-width:44px; cursor:pointer; }
+.layout button:not(:global(.primary)):hover { background:var(--mint); }
+.layout small { display:block; font-size:.86rem; font-weight:400; color:var(--muted); }
+.list { max-height: min(52vh,420px); overflow:auto; padding:5px; }
+.card { border:1px solid var(--line); border-radius:6px; }
+.card[data-active=true] { border-color:var(--teal); background:var(--mint); }
+.layout .card button:first-child { flex:1; text-align:left; color:var(--ink); justify-content:start; gap:12px; padding:10px; }
+.avatar { flex:none; display:grid; place-items:center; width:36px; height:36px; background:#e2ebff; border-radius:50%; font-size:.85rem; }
+.avatar[data-role="Fisioterapista"] { background:#c5eee6; }
+.avatar[data-role="Segreteria"] { background:#ffeac4; }
+.avatar[data-role="Amministratore"] { background:#eee2ff; }
+.dialog { width:min(440px,94vw); border:0; color:var(--ink); padding:24px; }
+.dialog::backdrop { background:#132b4e66; }
+.layout .head .remove { color:#983d30; }
+@media(max-width:740px) {
+  .layout { grid-template-columns:minmax(0,1fr); gap:18px; }
+  .profiles { grid-row:1; }
+  .list { max-height:210px; }
+}

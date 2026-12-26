@@ -1,0 +1,20 @@
+.brand {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-size:1.12rem;
+  font-weight:750;
+  letter-spacing:-.03em;
+  line-height:1.2;
+}
+.brand svg { flex:none; }
+.access { display:grid; grid-template-columns:minmax(0,1fr); gap:16px; }
+.access .brand { border-bottom:3px solid var(--mint); padding-bottom:20px; }
+.access h2 { margin:0; font-size:1.2rem; }
+.access > a { display:flex; align-items:center; color:var(--teal); font-weight:600; }
+.access > a:hover { text-decoration:underline; }
+.access > small { text-align:center; color:var(--muted); }
+@media (max-width:480px) {
+  .access h1.brand { font-size:1.5rem; }
+  .brand { font-size:1rem; }
+}

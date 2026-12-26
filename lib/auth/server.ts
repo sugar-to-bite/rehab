@@ -1,7 +1,8 @@
 import { createServerClient } from "@supabase/ssr";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
-import { authConfig } from "./config";
+import { authConfig, sessionCookie } from "./config";
+import { clinicMode } from "./clinic";
 
 export async function serverClient(writable = false, recovery = false) {
   const config = authConfig();
@@ -9,7 +10,7 @@ export async function serverClient(writable = false, recovery = false) {
   const jar = await cookies();
   return createServerClient(config.url, config.key, {
     cookieOptions: {
-      ...(recovery ? { name: "rehab-recovery" } : {}),
+      ...sessionCookie(config.url, recovery),
       httpOnly: true,
       sameSite: "lax",
     },
@@ -32,5 +33,11 @@ export async function requireUser() {
     error,
   } = await db.auth.getUser();
   if (error || !user) redirect("/area/accesso");
+  if (clinicMode()) {
+    const membership = await db.from("practice_memberships").select("user_id")
+      .eq("user_id",user.id).maybeSingle();
+    if (membership.error) throw new Error("Impossibile verificare l’accesso alla clinica.");
+    if (!membership.data) redirect("/area/accesso?sessione=chiusa");
+  }
   return { db, user };
 }

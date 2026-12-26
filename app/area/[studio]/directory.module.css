@@ -1,4 +1,20 @@
 .directory, .card, .share { display: grid; gap: 16px; min-width: 0; }
+[data-sintesi] .directory { gap:12px; }
+[data-sintesi] .directory .card { padding:15px; gap:10px; }
+[data-sintesi] .directory .notice { border-radius:6px; }
+[data-sintesi] .directory .card > button { justify-self:start; }
+@media(min-width:1000px) {
+  [data-sintesi] .card:has(> a:only-of-type) { grid-template-columns:1fr auto; align-items:center; gap:20px; }
+}
+.notice {
+  display: grid;
+  gap: 12px;
+  padding: 16px;
+  border-radius: 14px;
+  background: var(--mint);
+  color: var(--teal-dark);
+}
+.notice time { font-size: .875rem; }
 .directory h2, .directory h3 { margin: 0; letter-spacing: -.025em; }
 .row, .actions { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
 .row { justify-content: space-between; }

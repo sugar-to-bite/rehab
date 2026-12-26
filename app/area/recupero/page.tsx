@@ -1,10 +1,13 @@
 import Link, { Submit } from "../feedback";
 import { requestCode } from "./actions";
 import { Reset } from "./reset";
+import { clinicMode } from "@/lib/auth/clinic";
+import { redirect } from "next/navigation";
 
 export default async function Recovery({searchParams}: {
   searchParams: Promise<{ conferma?: string; inviata?: string; codice?: string; reinvio?: string }>;
 }) {
+  if (clinicMode()) redirect("/area/accesso");
   const { conferma, inviata, codice, reinvio } = await searchParams;
   const confirm = conferma === "1";
   const enter = !reinvio && (confirm || inviata || codice);

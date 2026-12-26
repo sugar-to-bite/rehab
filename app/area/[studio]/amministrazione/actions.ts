@@ -1,5 +1,6 @@
 "use server";
 import { requireUser } from "@/lib/auth/server";
+import { clinicMode, sendClinicCode } from "@/lib/auth/clinic";
 import { mail, mailSettings } from "@/lib/auth/mail";
 import { revalidatePath } from "next/cache";
 
@@ -8,6 +9,7 @@ export async function administer(
   operation: string,
   id: string,
   email?: string,
+  role?: string,
 ) {
   const { db } = await requireUser();
   if (
@@ -23,11 +25,15 @@ export async function administer(
     ].includes(operation)
   )
     return "Richiesta non valida.";
-  if (operation === "invite" && !mailSettings(email?.trim() || ""))
+  if (operation === "invite" && clinicMode()) {
+    if (role !== "therapist" && role !== "secretary") return "Seleziona un ruolo.";
+    if (!/^[a-z0-9._+-]+@example\.test$/i.test(email?.trim() ?? ""))
+      return "Per la prova locale usa un indirizzo @example.test.";
+  } else if (operation === "invite" && !mailSettings(email?.trim() || ""))
     return "Posta non configurata o destinatario non autorizzato per le prove.";
   const body =
     operation === "invite"
-      ? { email: email?.trim() }
+      ? { email: email?.trim(), role }
       : ["renew", "cancel"].includes(operation)
         ? { invite: id }
         : { member: id };
@@ -37,6 +43,7 @@ export async function administer(
     body,
   });
   if (error?.code === "P0060") return "Attendi 60 secondi dall’ultimo invio prima di riprovare.";
+  if (clinicMode() && error?.code === "23505") return "Indirizzo già associato a una scheda paziente.";
   if (error || !data)
     return "Operazione non autorizzata o dati non validi. Ricarica la pagina.";
   const errors: Record<string, string> = {
@@ -47,7 +54,18 @@ export async function administer(
     stale: "Invito non più disponibile. Ricarica la pagina.",
   };
   if (data.error) return errors[data.error] || "Operazione non disponibile.";
-  if (data.token) {
+  if (clinicMode() && data.alias) {
+    const sent = await sendClinicCode(data.alias).catch(() => false);
+    if (!sent) {
+      const failed = await db.rpc("access_console", {
+        studio, operation: "delivery_failed", body: {invite:data.id},
+      });
+      revalidatePath("/area", "layout");
+      return failed.error || failed.data?.error
+        ? "Invio non confermato. Controlla gli inviti in attesa."
+        : "Invio non riuscito. Invito revocato. Riprova dopo 60 secondi.";
+    }
+  } else if (data.token) {
     try {
       await mail(data.email, data.token);
     } catch {

@@ -24,6 +24,8 @@ const events: Record<string, string> = {
   close: "Chiusura",
 };
 export function Workspace({
+  readOnly = false,
+  clinic = false,
   studio,
   patient,
   list,
@@ -32,6 +34,8 @@ export function Workspace({
   catalog,
   assessments,
 }: {
+  readOnly?: boolean;
+  clinic?: boolean;
   studio: string;
   patient: {
     id: string;
@@ -99,6 +103,7 @@ export function Workspace({
   }
   return (
     <article className={s.stack}>
+      {readOnly && !patient.archived && <p className="pill">Sola lettura · Amministratore</p>}
       {patient.archived && <p>Scheda archiviata · sola lettura</p>}
       <div className={s.row}>
         {[
@@ -110,7 +115,7 @@ export function Workspace({
           "Calendario",
           "Feedback",
           "Storico",
-        ].map((t) => (
+        ].filter(t => !readOnly || (t !== "Esercizi" && t !== "Modelli")).map((t) => (
           <button
             key={t}
             className="button"
@@ -127,13 +132,13 @@ export function Workspace({
             {patient.email} ·{" "}
             {patient.patient_id ? "Collegato" : "Da collegare"}
           </p>
-          <p>Puoi modificare i dati dall’elenco pazienti.</p>
+          {!clinic && <p>Puoi modificare i dati dall’elenco pazienti.</p>}
         </>
       )}
       {tab === "Valutazioni" && (
         <>
-          <p>Valutazioni e note private, visibili solo a te.</p>
-          {!patient.archived && (
+          <p>{clinic ? "Valutazioni e note consultabili dal fisioterapista assegnato e dagli amministratori della clinica." : "Valutazioni e note private, visibili solo a te."}</p>
+          {!readOnly && !patient.archived && (
             <Modal
               primary
               label="Nuova valutazione"
@@ -147,7 +152,7 @@ export function Workspace({
                 <textarea required name="summary" maxLength={3000} />
               </label>
               <label>
-                Note private
+                {clinic ? "Note cliniche" : "Note private"}
                 <textarea name="notes" maxLength={4000} />
               </label>
             </Modal>
@@ -161,8 +166,8 @@ export function Workspace({
           ))}
         </>
       )}
-      {tab === "Esercizi" && <Library studio={studio} list={list} />}
-      {tab === "Modelli" &&
+      {!readOnly && tab === "Esercizi" && <Library studio={studio} list={list} />}
+      {!readOnly && tab === "Modelli" &&
         (catalog ? (
           <TemplateLibrary
             studio={studio}
@@ -182,7 +187,7 @@ export function Workspace({
                   ? "Piano da modello"
                   : "Piano manuale"}
             </h2>
-            {!patient.archived && (
+            {!readOnly && !patient.archived && (
               <>
                 {!paused && (
                   <Editor key={props.expected} {...props} source={latest} />
@@ -231,7 +236,7 @@ export function Workspace({
                   : "È già presente una bozza. Puoi modificarla senza sostituirla con un modello."}
               </p>
             )}
-          {!catalog && (
+          {!readOnly && !catalog && (
             <p role="alert">Modelli non disponibili. Ricarica la pagina.</p>
           )}
           {active && !latest?.published && !paused && (
@@ -241,8 +246,7 @@ export function Workspace({
             <Program version={latest} />
           ) : (
             <p>
-              Nessun piano in corso. Prepara la libreria in Esercizi o salva una
-              prima bozza.
+              Nessun piano in corso.{!readOnly && " Prepara la libreria in Esercizi o salva una prima bozza."}
             </p>
           )}
         </>
@@ -287,13 +291,13 @@ export function Workspace({
                       ? new Date(v.published).toLocaleString("it-IT")
                       : "Bozza"}
                   </summary>
-                  {!patient.archived &&
+                  {!readOnly && !patient.archived &&
                     !paused &&
                     (!latest || latest.published) && (
                       <Editor {...props} source={v} duplicate />
                     )}
                   {origin(v)}
-                  {catalog && v.published && !patient.archived && (
+                  {!readOnly && catalog && v.published && !patient.archived && (
                     <SaveFromPlan studio={studio} source={v} list={list} />
                   )}
                   <Program version={v} />

@@ -1,0 +1,16 @@
+{
+  "aurora": {
+    "ink": "#162c4d", "action": "#006d71", "tint": "#e4edff", "accent": "#ffd074",
+    "mark": "M9 29a15 15 0 0 1 30 0Z M22 4h4v6h-4z M7 11l3-3 5 5-3 3z M33 13l5-5 3 3-5 5z",
+    "detail": "M6 31h36v3H6z M12 37h24v3H12z"
+  },
+  "bosco": {
+    "ink": "#153f39", "action": "#076558", "tint": "#def1e7", "accent": "#bde388",
+    "mark": "M17 7 6 24h5L3 35h28l-8-11h5Z M15 34h4v7h-4Z",
+    "detail": "M32 10 25 21l4 6h-3l6 8h13l-8-11h5Z M31 33h4v8h-4Z"
+  },
+  "default": {
+    "ink": "#162c4d", "action": "#006d71", "tint": "#dff5f4", "accent": "#ffffff",
+    "mark": "M20 9h8v11h11v8H28v11h-8V28H9v-8h11Z", "detail": ""
+  }
+}

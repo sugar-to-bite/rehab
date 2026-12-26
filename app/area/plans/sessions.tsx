@@ -563,19 +563,22 @@ function Questionnaire({
 }
 export function Sessions({
   initial,
+  todayOnly = false,
   ...props
 }: {
   initial: Session[];
+  todayOnly?: boolean;
   today: string;
   user: string;
   studio: string;
 }) {
   const [rows, update] = useState(initial);
-  if (!rows.length) return null;
+  const visible = todayOnly ? rows.filter(row=>row.day===props.today) : rows;
+  if (!visible.length) return null;
   return (
     <section className={s.stack}>
-      <h2>Sedute · oggi e ultimi 7 giorni</h2>
-      {rows.map((row) => (
+      <h2>{todayOnly ? "Feedback di oggi" : "Sedute · oggi e ultimi 7 giorni"}</h2>
+      {visible.map((row) => (
         <Questionnaire
           key={row.plan + row.day}
           row={row}

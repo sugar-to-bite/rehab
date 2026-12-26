@@ -1,6 +1,8 @@
 import Link, { Submit } from "@/app/area/feedback";
 import { requireUser } from "@/lib/auth/server";
 import { logout } from "./actions";
+import { clinicMode } from "@/lib/auth/clinic";
+import { redirect } from "next/navigation";
 
 export default async function Area() {
   const { db, user } = await requireUser();
@@ -17,6 +19,10 @@ export default async function Area() {
         practices: { name: string };
       }[]
     >();
+  if (clinicMode()) {
+    if (data?.length === 1) redirect("/area/" + data[0].practice_id);
+    redirect("/area/accesso");
+  }
   return (
     <>
       <h1>I tuoi studi</h1>

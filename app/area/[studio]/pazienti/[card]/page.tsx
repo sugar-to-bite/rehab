@@ -2,6 +2,9 @@ import { requireUser } from "@/lib/auth/server";
 import { notFound } from "next/navigation";
 import Link from "@/app/area/feedback";
 import { Workspace } from "../../../plans/workspace";
+import { Assignments } from "../../assignments";
+import { clinicMode } from "@/lib/auth/clinic";
+import type { ComponentProps } from "react";
 export default async function Page({
   params,
 }: {
@@ -16,6 +19,18 @@ export default async function Page({
     .eq("id", card)
     .eq("therapist_id", user.id)
     .maybeSingle();
+  if (!data && clinicMode()) {
+    const { data: result, error } = await db.rpc("clinic_review", { studio, card });
+    const review = result as Pick<ComponentProps<typeof Workspace>,
+      "patient" | "plans" | "assessments" | "records"> | null;
+    if (error || !review) notFound();
+    return <>
+      <Link href={"/area/" + studio}>← Pazienti</Link>
+      <h1>{review.patient.full_name}</h1>
+      <small>Scheda {review.patient.id.slice(0, 8)}</small>
+      <Workspace {...review} studio={studio} list={[]} catalog={null} readOnly clinic />
+    </>;
+  }
   if (!data) notFound();
   const [list, assessments, records, plans, catalog] = await Promise.all([
     db
@@ -39,7 +54,10 @@ export default async function Page({
       <Link href={"/area/" + studio}>← Pazienti</Link>
       <h1>{data.full_name}</h1>
       <small>Scheda {data.id.slice(0, 8)}</small>
+      {clinicMode() && <Assignments studio={studio} card={card} />}
       <Workspace
+        clinic={clinicMode()}
+        readOnly={clinicMode() && data.archived}
         studio={studio}
         patient={data}
         list={list.data}

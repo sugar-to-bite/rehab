@@ -51,6 +51,7 @@ const success = {
 };
 
 export function Directory({
+  legacyInvites = true,
   cards,
   studio,
   now,
@@ -58,6 +59,7 @@ export function Directory({
   cards: Card[];
   studio: string;
   now: number;
+  legacyInvites?: boolean;
 }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const [query, setQuery] = useState("");
@@ -174,7 +176,7 @@ export function Directory({
               Azzera filtri
             </button>
           ) : (
-            <p>Aggiungi il primo paziente per preparare un invito.</p>
+            <p>{legacyInvites ? "Aggiungi il primo paziente per preparare un invito." : "Aggiungi il primo paziente."}</p>
           )}
         </div>
       )}
@@ -235,7 +237,7 @@ export function Directory({
               </button>
             ) : (
               <>
-                {!card.patient_id && (
+                {legacyInvites && !card.patient_id && (
                   <button
                     className="button"
                     onClick={() => open("invite", card)}

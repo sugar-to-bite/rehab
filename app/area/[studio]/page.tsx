@@ -3,40 +3,92 @@ import Link, { Submit } from "@/app/area/feedback";
 import { notFound } from "next/navigation";
 import { requireUser } from "@/lib/auth/server";
 import { logout } from "../actions";
+import { clinicMode } from "@/lib/auth/clinic";
 import { Directory, type Card } from "./directory";
+import { ClinicDirectory, type ClinicCard } from "./clinic-directory";
+import { Reception, type ReceptionData } from "./reception";
+import { Assignments } from "./assignments";
+import { StaffHome, PatientHome } from "./sintesi";
+import { Dashboard } from "./dashboard";
 import { date, Program, Today, type Version } from "../plans/program";
 
 export default async function Studio({
   params,
+  searchParams,
 }: {
   params: Promise<{ studio: string }>;
+  searchParams: Promise<{ vista?: string }>;
 }) {
   const { db, user } = await requireUser();
   const { studio } = await params;
   if (!/^[\da-f]{8}-(?:[\da-f]{4}-){3}[\da-f]{12}$/i.test(studio)) notFound();
   const { data: membership, error } = await db
     .from("practice_memberships")
-    .select("role,is_admin,practices!inner(name)")
+    .select(clinicMode() ? "role,is_admin,practices!inner(name,slug)" : "role,is_admin,practices!inner(name)")
     .eq("practice_id", studio)
     .eq("user_id", user.id)
     .maybeSingle<{
-      role: "therapist" | "patient" | "admin";
+      role: "therapist" | "patient" | "admin" | "secretary";
       is_admin: boolean;
-      practices: { name: string };
+      practices: { name: string; slug?: string };
     }>();
   if (error) throw new Error("Studio non disponibile");
   if (!membership) notFound();
+  const identity = {name:membership.practices.name, slug:membership.practices.slug ?? "default"};
   const administration = membership.is_admin && (
     <Link className="button" href={"/area/" + studio + "/amministrazione"}>
       Amministrazione
     </Link>
   );
+  const therapist = membership.role === "therapist";
+  if (clinicMode() && membership.role !== "patient") {
+    const admin = membership.is_admin;
+    const [overview,office,directory] = await Promise.all([
+      admin ? db.rpc("clinic_dashboard",{studio}) : null,
+      membership.role === "secretary"
+      ? db.rpc("reception", {studio,operation:"list",body:{}})
+      : null,
+      admin
+      ? db.rpc("clinic_review", { studio, card: null })
+          .then(result => ({ data: result.data as ClinicCard[] | null }))
+      : therapist
+        ? db.from("patient_cards").select("id,full_name,email,archived")
+            .eq("practice_id", studio).eq("therapist_id", user.id).order("full_name")
+        : null,
+    ]);
+    const cards = directory?.data?.map(card => ({
+      ...card, assigned: admin ? "assigned" in card && card.assigned === true : true,
+    }));
+    const metrics: [string,number][] = [];
+    if (!admin && office?.data && !office.error) {
+      const {cards: patients,therapists} = office.data as ReceptionData;
+      metrics.push(["Anagrafiche",patients.length],["Da assegnare",patients.filter(p=>!p.archived && !p.therapist).length],
+        ["Fisioterapisti disponibili",therapists.length]);
+    } else if (!admin && cards) {
+      metrics.push(["Assegnati a te",cards.length],
+        ["Schede aperte",cards.filter(c=>!c.archived).length],["Schede archiviate",cards.filter(c=>c.archived).length]);
+    }
+    return <StaffHome clinic={identity} studio={studio} admin={admin}
+      therapist={therapist} office={!!office} metrics={metrics}>
+      {admin && (overview?.data && !overview.error
+        ? <Dashboard data={overview.data}/>
+        : <p role="alert">Indicatori non disponibili. Ricarica la pagina.</p>)}
+      {therapist && <Assignments studio={studio} />}
+      {office && <div id="anagrafiche" tabIndex={-1}>{office.error || !office.data
+        ? <p role="alert">Anagrafiche non disponibili. Ricarica la pagina.</p>
+        : <Reception studio={studio} clinic={membership.practices.name}
+            data={office.data as ReceptionData} now={new Date().getTime()} />}</div>}
+      {directory && <div id="pazienti" tabIndex={-1}>{cards
+        ? <ClinicDirectory studio={studio} cards={cards} admin={admin} therapist={therapist} />
+        : <p role="alert">Elenco pazienti non disponibile. Ricarica la pagina.</p>}</div>}
+    </StaffHome>;
+  }
   if (membership.role === "admin")
     return (
       <>
         <h1>{membership.practices.name}</h1>
         {administration}
-        <Link href="/area">Tutti gli studi</Link>
+        {!clinicMode() && <Link href="/area">Tutti gli studi</Link>}
         <form action={logout}>
           <Submit className="button ghost" waiting="Uscita…">
             Esci
@@ -44,7 +96,6 @@ export default async function Studio({
         </form>
       </>
     );
-  const therapist = membership.role === "therapist";
   const [cards, result, plans] = await Promise.all([
     therapist
       ? db
@@ -76,6 +127,10 @@ export default async function Studio({
   const today = new Date().toLocaleDateString("sv-SE", {
     timeZone: "Europe/Rome",
   });
+  if (clinicMode() && membership.role==="patient" && plans && records) {
+    return <PatientHome clinic={identity} studio={studio} today={today}
+      user={user.id} plans={plans} records={records} view={(await searchParams).vista}/>;
+  }
   return (
     <>
       <p className="eyebrow">
@@ -167,14 +222,15 @@ export default async function Studio({
           <p role="alert">Elenco pazienti non disponibile.</p>
         ) : (
           <Directory
+            legacyInvites={!clinicMode()}
             cards={cards.data}
             studio={studio}
             now={new Date().getTime()}
           />
         ))}
-      <Link className="button" href="/area">
+      {!clinicMode() && <Link className="button" href="/area">
         Tutti gli studi
-      </Link>
+      </Link>}
       <form action={logout}>
         <Submit className="button ghost" waiting="Uscita…">
           Esci

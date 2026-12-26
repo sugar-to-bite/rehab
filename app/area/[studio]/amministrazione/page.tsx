@@ -1,4 +1,5 @@
 import { requireUser } from "@/lib/auth/server";
+import { clinicMode } from "@/lib/auth/clinic";
 import { notFound } from "next/navigation";
 import Link from "../../feedback";
 import { Administration } from "./panel";
@@ -25,7 +26,7 @@ export default async function AdminPage({
     <>
       <Link href={"/area/" + studio}>← Studio</Link>
       <h1>{practice.name} · Amministrazione</h1>
-      <Administration studio={studio} self={user.id} {...data} />
+      <Administration studio={studio} clinicName={practice.name} self={user.id} {...data} legacyInvites={!clinicMode()} />
     </>
   );
 }

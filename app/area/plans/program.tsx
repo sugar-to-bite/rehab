@@ -86,14 +86,16 @@ export function Dose({ item: e }: { item: Item }) {
   );
 }
 
-export function Today({ version: v, today }: { version: Version; today: string }) {
+export function Today({ version: v, today, programHref }: { version: Version; today: string; programHref?: string }) {
   const day = dayIndex(v, today);
   const scheduled = v.items.map((item, index) => ({ item, index }))
     .filter(({ item }) => item.days.includes(day));
   return (
     <div className={s.today}>
-      <h3>{v.objective}</h3>
-      <small>{v.author} · v{v.version}</small>
+      {programHref ? <h2>Seduta di oggi</h2> : <>
+        <h3>{v.objective}</h3>
+        <small>{v.author} · v{v.version}</small>
+      </>}
       {day < 0 ? <p>Il piano inizia il {date(v.starts)}.</p>
         : day >= v.weeks * 7 ? <p>Calendario terminato il {date(v.starts, v.weeks * 7 - 1)}.</p>
         : !scheduled.length ? <p>Riposo · Nessun esercizio previsto oggi.</p>
@@ -103,8 +105,8 @@ export function Today({ version: v, today }: { version: Version; today: string }
             <div className={s.task} key={index}>
               <span>{item.name}</span>
               <Dose item={item} />
-              <a href={`#exercise-${v.id}-${index}`} aria-label={`Istruzioni per ${item.name}`}>
-                Istruzioni ↓
+              <a href={`${programHref ?? ""}#exercise-${v.id}-${index}`} aria-label={`Istruzioni per ${item.name}`}>
+                Istruzioni {programHref ? "→" : "↓"}
               </a>
             </div>
           ))}

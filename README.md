@@ -2,6 +2,8 @@
 
 [Visione](docs/product-vision.md) · [Requisiti](docs/requirements.md) · [Questioni aperte](docs/open-questions.md) · [Roadmap](docs/roadmap.md) · [Backlog](docs/backlog.md) · [Schede degli sprint](docs/sprints/) · [Documentazione UX](docs/ux/README.md)
 
+[Sprint 8 · Fondamenta](docs/sprints/sprint-8.md) · [Sprint 9 · Demo commerciale](docs/sprints/sprint-9.md) · [Confronto grafico S9-01 da aprire in locale](docs/ux/s9-01/index.html)
+
 Repository condiviso ufficiale per lo sviluppo dell'MVP RE.HAB.
 
 **Lavoriamo tutti su `main`** almeno fino alla [prossima demo](docs/visione-demo.md). Prima di iniziare, leggi [AGENTS.md](AGENTS.md) e aggiorna la copia locale. Avvisa il team prima di aprire un nuovo branch e concorda l’eventuale eccezione.

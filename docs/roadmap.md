@@ -15,7 +15,8 @@ L’obiettivo è consentire al fisioterapista di assegnare un programma verifica
 | [Sprint 5 · Modelli personali](sprints/sprint-5.md) | Chiuso tecnicamente · verificato in locale | Il fisioterapista prepara una nuova bozza riutilizzando esercizi, dosi e calendario. |
 | [Sprint 6 · Account e accessi](sprints/sprint-6.md) | Chiuso tecnicamente · verificato in locale | Recuperare l’account e amministrare accessi e revoche senza perdere lo storico. |
 | [Sprint 7 · Posta e accesso da più dispositivi](sprints/sprint-7.md) | Chiuso tecnicamente · recupero e invito professionale verificati in Preview HTTPS | Ricevere inviti e completare conferma e recupero anche da telefono. |
-| [Sprint 8 · Fondamenta](sprints/sprint-8.md) | Pianificato · sviluppo da avviare | Preparare cliniche, ruoli e continuità delle schede. |
+| [Sprint 8 · Fondamenta](sprints/sprint-8.md) | Chiusura tecnica locale · S8-01–11 verificati in locale | Demo locale ripristinabile con due cliniche e 30 pazienti. Permessi e isolamento verificati tra Aurora e Bosco. Nessun rilascio. |
+| [Sprint 9 · Demo commerciale](sprints/sprint-9.md) | In corso · S9-04 operativo in locale | [C · Sintesi](ux/s9-01/c.png) con dashboard admin. Percentuali di aderenza e completamento da validare. Nessun rilascio. |
 
 ## Nuova sequenza concordata
 
@@ -29,7 +30,7 @@ L’obiettivo è consentire al fisioterapista di assegnare un programma verifica
 | 4. Seduta guidata | Esecuzione da smartphone e progressi secondo le decisioni di Fu | SES-01, PWA-01, CL-01 |
 | 5. Prova completa | Dall'ingresso alla riattivazione, con dati fittizi e risultati ripetibili | E2E-01, DEV-01, PIL-01 tecnico |
 
-L'ordine delle cinque fasi e il perimetro dello [Sprint 8](sprints/sprint-8.md) sono confermati. Gli sprint successivi restano da pianificare. RET-02 è futuro. COMM-01 rimane da validare.
+L'ordine delle cinque fasi e il perimetro dello [Sprint 8](sprints/sprint-8.md) sono confermati. Lo [Sprint 9](sprints/sprint-9.md) prepara la fase 2. Le fasi successive restano da pianificare. RET-02 è futuro. COMM-01 rimane da validare.
 
 ## Sprint 8 · Cinque decisioni confermate
 
@@ -43,7 +44,7 @@ Gli undici interventi S8-01–S8-11 possono procedere indipendentemente dalle ri
 
 ## Prossime decisioni
 
-1. Verificare in locale con Supabase come separare accesso, inviti e recupero per account distinti con la stessa email. Le verifiche manuali MAIL-01 e UX-14 restano nel backlog. Prima del pilot completare PIL-01, inclusa la configurazione della posta esterna e la verifica delle procedure di accesso dello [Sprint 6](sprints/sprint-6.md).
+1. Proseguire con S9-05 dopo i [conteggi della dashboard](sprints/sprint-9.md#s9-04-in-locale) e confermare i due KPI di segreteria. Le verifiche manuali MAIL-01 e UX-14 restano nel backlog. Prima del pilot completare PIL-01, inclusa la configurazione della posta esterna e la verifica delle procedure di accesso dello [Sprint 6](sprints/sprint-6.md).
 2. Tenere nel [backlog](backlog.md) le verifiche manuali UX-10, UX-11 e CL-01 dello Sprint 4 e UX-12 e UX-13 dello Sprint 5 e UX-14 dello Sprint 6, senza bloccare la pianificazione.
 3. Proseguire KB-01 con il collaboratore. PRO-01 richiede fonti e revisione clinica del percorso di meniscectomia.
 4. Discutere LEG-01 con il legale senza preselezionare soluzioni per privacy e consensi. Prima di una sperimentazione con dati reali, riesaminare ruoli, revoche, riservatezza, conservazione dei dati e gestione degli account. Il completamento degli sprint tecnici non attesta l’idoneità all’uso clinico.
@@ -61,3 +62,4 @@ MAIL-01 · [Gmail temporaneo](accessi.md) per la demo, da sostituire prima del p
 ## Verifica della revisione documentale
 
 Windows, PowerShell e Node, base Git `2e8f6415`. Confrontati documentazione e codice locale per appartenenze agli studi, inviti QR e modelli personali. Verificati 107 collegamenti locali nei nove Markdown interessati, conservazione degli ID del backlog e `git diff --check`. Solo documentazione. Nessun test applicativo, convalida clinica o legale, modifica ai servizi o rilascio.
+Per la demo locale sono disponibili i [profili di accesso dello Sprint 9](sprints/sprint-9.md#profili-per-la-demo-locale).

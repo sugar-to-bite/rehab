@@ -1,0 +1,102 @@
+# Sprint 9 · Demo commerciale
+
+26/12/2026 · Verifica pre-pubblicazione su Windows dopo integrazione di f6f3a989. Lint e typecheck superati. [Selettore profili](../../scripts/clinics/README.md) incluso solo nella demo locale. Istanza sulla porta 3119 spenta, accesso non riprovato in questa verifica. Nessun deploy verificato.
+
+**In corso · S9-01–03 e parte operativa di S9-04 integrati in locale. Percentuali in attesa di validazione. Nessun rilascio.**
+
+[Roadmap](../roadmap.md) · [Backlog](../backlog.md) · [Scenario](../visione-demo.md) · [Requisiti](../requirements.md) · [Regole UX](../ux/ui-ux-guidelines.md) · [Sprint 8](sprint-8.md#s8-11-in-locale)
+
+## Obiettivo
+
+Mostrare in 10–15 minuti come la clinica accoglie Alex, coordina due professionisti e mantiene il rapporto con il paziente. Quattro account separati per ruolo, un secondo fisioterapista e un secondo paziente di confronto. Lavorare sulla demo locale S8-10 con soli dati fittizi. Conservare permessi e separazione tra cliniche verificati in S8-11.
+
+## Interventi e criteri di accettazione
+
+Da implementare S9-05–12 e le percentuali di S9-04 dopo approvazione delle formule. L'ordine numerico è la sequenza proposta. Prima dei grafici definire i casi di prova di S9-11, poi completare il popolamento e la prova finale.
+
+| ID | Priorità | Backlog | Risultato verificabile |
+|---|---|---|---|
+| S9-01 | P0 | DEMO-03, APP-01 | Scegliere la direzione visiva. Definire navigazione per ruolo, tipografia, spazi, colori, stati e componenti. Verificare tastiera e mobile prima di estendere il disegno. |
+| S9-02 | P0 | BRAND-01 | RE.HAB configura nome, logo e colori distinti per Aurora e Bosco. Verificare firma Powered by RE.HAB, contrasto e coerenza tra accesso, area paziente e invito Mailpit. |
+| S9-03 | P1 | BRAND-01 | L'admin aggiorna solo recapiti e orari. Mostrare indirizzo, mappa, telefono, WhatsApp, email e sito, segnalare l'apertura esterna e verificare le destinazioni senza inviare messaggi. |
+| S9-04 | P0 | DEMO-03 | L'admin consulta pazienti, fisioterapisti e programmi attivi o conclusi. Controllare numeri e andamento rispetto al dataset. Aderenza e completamento richiedono formule approvate. Accesso clinico in lettura. |
+| S9-05 | P0 | RET-01 | Separare fidelizzazione, ritorno, riattivazione e confronti tra professionisti e protocolli. Ogni grafico mantiene «Anteprima · dati fittizi» anche se isolato. |
+| S9-06 | P1 | DEMO-03 | La segreteria vede due indicatori concordati e gestisce anagrafiche, inviti, assegnazioni e rientri. Escludere dati clinici e controllare i conteggi dopo una modifica. |
+| S9-07 | P0 | DEMO-03 | Il fisioterapista vede attività e segnalazioni, comprese le revisioni dopo riassegnazione. Le priorità cliniche non validate restano anteprime. |
+| S9-08 | P1 | DEMO-03 | Tab Pazienti separata con ricerca e filtri sugli assegnati. Aprire la scheda corretta e ritrovare filtri e storico al ritorno. Riprovare la revoca a sessione aperta. |
+| S9-09 | P0 | APP-01 | Su telefono Oggi mostra solo la giornata, Prossime sedute il calendario. Separare Profilo e Contatti. Provare attesa, riposo, pausa e dimissione simulata. |
+| S9-10 | P1 | APP-01 | Progressi e Percorso hanno viste distinte. Esporre solo versioni pubblicate, spiegare dati mancanti e distinguere gli esempi in attesa di FU-08. |
+| S9-11 | P0 | DEMO-03, RET-01 | Preparare Alex, un secondo paziente, due fisioterapisti e storico di più mesi. Ripristinare due volte e confrontare indicatori, identità e assegnazioni. |
+| S9-12 | P0 | Tutti e quattro | Eseguire la demo completa in 10–15 minuti. Registrare tempi, problemi UX, permessi, regressioni ed esiti per ID prima della chiusura. |
+
+## S9-01 · Direzione scelta
+
+Aprire in un browser il [confronto locale](../ux/s9-01/index.html). La barra superiore serve solo alla revisione. Cambiare direzione e ruolo mantenendo lo stesso scenario. I comandi disegnati nelle tavole illustrano il layout. Nessun dato viene letto o scritto nell'app.
+
+| Tavola | Scelta visiva | Aspetto da verificare |
+|---|---|---|
+| [A · Equilibrio](../ux/s9-01/a.png) | Barra laterale petrolio, superfici chiare, grafici essenziali | Leggibilità durante il cambio di ruolo e spazio disponibile per i dati |
+| [B · Studio](../ux/s9-01/b.png) | Navigazione orizzontale, fondo caldo e titoli con grazie | Identità della clinica e leggibilità delle liste dense |
+| [C · Sintesi](../ux/s9-01/c.png) | Griglia compatta, gerarchia numerica e testate a contrasto | Rapidità di scansione e chiarezza della prossima azione su mobile |
+
+Scelta confermata **C · Sintesi** per tutte le aree. [Regole comuni](../ux/ui-ux-guidelines.md#struttura-visiva). Le tavole rimangono un riferimento visivo. I conteggi nelle home derivano dalle schede visibili al ruolo. Le schede aperte includono anche chi attende la valutazione e non indicano il numero di programmi attivi. Per la segreteria i conteggi sono provvisori in attesa di S9-06.
+
+## S9-02 in locale
+
+Il nome proviene dalla clinica in Supabase. RE.HAB configura [logo e colori](../../lib/clinic-brands.json) per slug. Per la demo sono stati scelti sole e blu per Aurora, abeti e verde per Bosco. Le home del personale, l'accesso, l'area paziente e i messaggi del webhook locale usano la stessa identità. Il profilo senza configurazione ha un marchio neutro. Per i recapiti vedere S9-03.
+
+- [Prova grafica](../../scripts/clinics/test-brand.mjs) su Windows, Chromium a 320 px e Mailpit demo. Stessa email nelle due cliniche, accesso, quattro sezioni paziente e collegamento dalla mail di esempio alla pagina di attivazione. Controllati nome, firma, logo incorporato, versione testuale e colori. Contrasto minimo fra le coppie provate di testo e sfondo pari a 6,13 per Aurora e 6,97 per Bosco.
+- [Prova di attivazione](../../scripts/clinics/test-invites.mjs) con invito-demo-902 su Aurora in rehab-clinics. Verificati invio tramite hook, reinvio, invalidazione, attivazione e riuso respinto. L'account di prova resta nella sola istanza di test. Per Bosco è stato usato un invito dimostrativo senza codice valido.
+- [Guida locale](../../scripts/clinics/README.md#s9-02). Nessun rilascio o invio esterno. La compatibilità delle immagini incorporate con client email esterni resta da verificare prima del pilot.
+
+## S9-03 in locale
+
+Pagina Contatti dal menu del personale e dall'intestazione paziente, disponibile anche dopo la dimissione. RE.HAB inizializza la scheda. L'admin della clinica può aggiornare indirizzo postale, telefono, WhatsApp, email, sito HTTPS e orari. Il link Google Maps deriva dall'indirizzo. I campi vuoti sono nascosti. Nome, logo e colori rimangono gestiti da RE.HAB.
+
+- [Test SQL](../../scripts/clinics/check-contacts.sql) su Supabase locale rehab-demo, con rollback. Otto profili tra Aurora e Bosco, aggiornamento admin, blocco delle modifiche degli altri ruoli, isolamento, sospensione, revisioni concorrenti e vincoli sui campi. Provata anche la creazione di una clinica tramite service_role con rollback.
+- [Test browser](../../scripts/clinics/test-contacts.mjs) su Windows con Chromium Playwright a 320 e 1280 px. Apertura da tastiera, identità della sede, consultazione di un paziente dimesso, accesso fuori clinica negato, annullamento, numero non valido, salvataggio, lettura dal paziente e ripristino degli orari. Controllate le cinque destinazioni in entrambe le sedi senza aprire servizi esterni.
+- [Guida locale](../../scripts/clinics/README.md#s9-03). Dati dimostrativi. Nessuna verifica della reperibilità dei recapiti, delle app native o delle destinazioni online. Nessun rilascio.
+
+## S9-04 in locale
+
+Dashboard amministratore con aggregati della sola clinica, senza note o dati identificativi nel risultato della [funzione SQL](../../scripts/clinics/20261224233801_clinic_dashboard.sql). Le schede restano consultabili in lettura per il solo ruolo admin. I privilegi espliciti aggiuntivi restano distinti.
+
+| Caso di riferimento per S9-11 | Pazienti incluse schede archiviate | Fisioterapisti abilitati | Programmi attivi | Conclusi |
+|---|---:|---:|---:|---:|
+| Aurora | 15 | 3 | 8 | 2 |
+| Bosco | 15 | 2 | 7 | 3 |
+
+- I programmi attivi sono pubblicati, aperti e su schede non archiviate. Le pause hanno un conteggio separato. Le chiusure sono cumulative e non equivalgono a sedute completate.
+- Andamento per prime pubblicazioni e chiusure, su quattro intervalli di sette giorni fino a oggi oppure sei mesi di calendario incluso quello corrente. Date di Roma. Ogni programma conta una volta per evento. Una revisione non vale come nuovo programma.
+- Sedute previste negli ultimi 28 giorni incluso oggi, con e senza feedback e completate per intero in base all'ultima risposta. Escluse le interruzioni del professionista. I numeri sono calcolati sui dati fittizi di S8-10. Nessuna percentuale finché mancano formule approvate, inclusi recuperi e assenze. RET-01 resta separato in S9-05.
+- Windows, Supabase locale, Chromium Playwright. [Prova browser](../../scripts/clinics/test-dashboard.mjs) su entrambe le sedi a 1440, 1024, 390 e 320 px con selezione del periodo, dettaglio da tastiera e consultazione in lettura. [Prova SQL](../../scripts/clinics/check-dashboard.sql) con rollback per totali, limite dei 28 giorni, bozza, seconda pubblicazione, feedback corretto, pausa, chiusura e isolamento. [Comandi](../../scripts/clinics/README.md#s9-04). Nessun dispositivo fisico o rilascio.
+
+## Decisioni aperte e limiti
+
+- Confermare i due KPI di segreteria proposti, pazienti con percorso attivo e percorsi in scadenza entro sette giorni. Definire inclusione di oggi, pause e scadenze mancanti.
+- Concordare finestra, numeratore, denominatore e assenze per aderenza e completamento. Con Fu validare priorità, recuperi e indicatori di progresso (FU-01, FU-05, FU-08). Evitare percentuali ingannevoli con campioni vuoti.
+- Riservare alle fasi successive motore clinico, email di pubblicazione, PWA e seduta guidata. Dimissione simulata fino a FU-03. RET-02, LEG-01 e PIL-01 restano separati.
+
+## Prova finale prevista
+
+1. Admin, 2 minuti. Presentare la clinica e i conteggi operativi.
+2. Segreteria, 2 minuti. Registrare e invitare Alex. Verificare l'accesso senza piano.
+3. Primo fisioterapista, 3 minuti. Aprire l'assegnazione e mostrare un piano fittizio già pubblicato. Dichiarare eventuali passaggi simulati.
+4. Alex, 3 minuti. Consultare seduta, calendario, progressi e percorso dal telefono.
+5. Segreteria e secondo fisioterapista, 2 minuti. Trasferire la presa in carico preservando il piano. Verificare l'avviso e il diniego al primo professionista.
+6. Ritorno, 2 minuti. Usare lo scenario di dimissione preparato e riattivare sulla stessa scheda.
+7. Admin, 1 minuto. Distinguere risultati calcolati e anteprime commerciali.
+
+## Verifiche
+
+S9-01 · Integrazione locale nelle home della demo S8-10. [Test Sintesi](../../scripts/clinics/test-sintesi.mjs) su Windows con Chromium Playwright, Aurora e dati fittizi. Provati admin, segreteria, fisioterapista, paziente con piano e paziente in attesa a 1440, 820, 390 e 320 px. Controllati larghezza della pagina, altezza dei collegamenti di navigazione, attivazione da tastiera, passaggio fra sezioni e apertura delle istruzioni quando presenti. A 320 px l'indicatore di sviluppo intercettava Oggi. Disattivato sulle due istanze locali e ripetuta la prova. Superati anche i dieci casi [browser e API di S8-11](../../scripts/clinics/test-permissions.mjs) fra Aurora e Bosco.
+
+Il menu del personale collega le sezioni della home e le pagine esistenti. La tab separata dei pazienti resta in S9-08. La navigazione paziente utilizza il calendario e i feedback già disponibili. Per S9-09 e S9-10 restano la selezione delle sole sedute future, le viste definitive, profilo, contatti e indicatori validati. La verifica con dispositivi fisici e l'audit UX completo restano aperti.
+
+S9-01 · Prototipo HTML autonomo su Windows, Chromium via Playwright. Tre direzioni per tre viste del personale, ciascuna con anteprima paziente, a 320, 390, 1024 e 1440 px. Cambio di vista e di stile eseguito in 36 combinazioni senza overflow orizzontale nei contenitori controllati. Ispezione visiva delle tre tavole admin a 1440 px. Restano da verificare accessibilità completa, dispositivi fisici e flussi integrati.
+
+Per l'integrazione ripetere la matrice S8-11, verificare separazione delle cliniche, stato vuoto, errore, caricamento, tastiera, focus, contrasto, target di almeno 44 px e assenza di scorrimento orizzontale. Provare desktop, tablet e telefono. Registrare separatamente simulazione e dispositivi fisici.
+
+### Profili per la demo locale
+Solo in sviluppo su 127.0.0.1:3119 con Supabase demo 58421. Le card leggono gli account fittizi iniziali da credentials.json. Alla prima modifica salvano una copia per clinica in .s8-demo/profiles-<slug>.json, in chiaro e ignorata da Git. Usare solo account @example.test. Le modifiche riguardano le card e non cambiano gli account. Selezionare la card, poi Accedi.
+Verificati su Windows con TypeScript, ESLint mirato e Chromium con clinica simulata, anche a 375 px. Provati creazione, ricarica, compilazione, modifica, eliminazione e assenza su localhost e recupero. Docker spento, autenticazione reale da verificare. Nessun rilascio.

@@ -101,6 +101,9 @@ Ogni contenuto modificabile deve rendere visibile il proprio stato:
 
 ## Struttura visiva
 
+- Per tutte le aree cliniche adottare [C · Sintesi](s9-01/c.png). Usare griglia compatta, superfici chiare, blu scuro per titoli e dato principale, azioni primarie teal, raggi di 6 px e numeri tabulari nei riepiloghi. Conservare colori semantici, testo e contrasto con ogni personalizzazione.
+- Per il personale usare la barra laterale su desktop e una navigazione compatta in alto su schermi stretti. Per il paziente usare la barra inferiore con icone ed etichette Oggi, Prossime sedute, Progressi e Percorso. Evitare che la barra copra comandi o focus.
+
 - Header del pannello: titolo a sinistra; stato e azioni a destra.
 - Contenuti raggruppati in card con bordo leggero, raggio coerente e spaziatura regolare.
 - Etichette brevi sopra i valori; contenuto leggibile sotto.

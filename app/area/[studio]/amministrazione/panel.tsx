@@ -6,12 +6,12 @@ import s from "../../plans/plans.module.css";
 type Member = {
   id: string;
   email: string;
-  role: "therapist" | "patient" | "admin";
+  role: "therapist" | "patient" | "admin" | "secretary";
   admin: boolean;
   suspended: boolean;
   pending: number;
 };
-type Invite = { id: string; email: string; expires: string };
+type Invite = { id: string; email: string; expires: string; role?: "therapist" | "secretary" };
 type Event = {
   id: number;
   actor: string;
@@ -24,6 +24,7 @@ const roles = {
   therapist: "Fisioterapista",
   patient: "Paziente",
   admin: "Solo amministrazione",
+  secretary: "Segreteria",
 };
 const names: Record<string, string> = {
   bootstrap: "Primo amministratore",
@@ -31,7 +32,7 @@ const names: Record<string, string> = {
   demote: "Rimuovi privilegi",
   suspend: "Sospendi accesso",
   reactivate: "Riattiva accesso",
-  invite: "Invita fisioterapista",
+  invite: "Invito personale",
   renew: "Rigenera invito",
   cancel: "Revoca invito",
   accept: "Accettazione invito",
@@ -56,16 +57,20 @@ const time = (at: string) =>
 const day = (at: string) =>
   new Date(at).toLocaleDateString("sv-SE", { timeZone: "Europe/Rome" });
 export function Administration({
+  clinicName,
+  legacyInvites = true,
   studio,
   self,
   members,
   invites,
   events,
 }: {
+  clinicName: string;
   studio: string;
   self: string;
   members: Member[];
   invites: Invite[];
+  legacyInvites?: boolean;
   events: Event[];
 }) {
   const [filter, select] = useState("");
@@ -77,6 +82,7 @@ export function Administration({
   function command(op: string, item: Member | Invite) {
     return (
       <Modal
+        context={clinicName}
         label={names[op]}
         title={names[op]}
         accept={names[op]}
@@ -93,15 +99,50 @@ export function Administration({
         }}
       >
         <strong>{item.email}</strong>
-        <p>{descriptions[op]}</p>
+        <p>{!legacyInvites && op === "renew"
+          ? "Il codice precedente verrà disattivato. Quello nuovo sarà valido per 10 minuti. Attendi 60 secondi tra gli invii."
+          : !legacyInvites && op === "cancel"
+          ? "Il codice non sarà più valido. Potrai inviare un nuovo invito."
+          : !legacyInvites && op === "suspend"
+          ? "L’accesso verrà bloccato anche sui dispositivi già collegati. Gli inviti in attesa emessi da questa persona saranno revocati. I piani pubblicati in corso saranno sospesi e lo storico resterà disponibile. Nessun paziente verrà trasferito automaticamente. Potrai riattivare l’account."
+          : !legacyInvites && op === "reactivate"
+          ? "La persona dovrà accedere di nuovo. I piani sospesi resteranno fermi finché il fisioterapista non li riprenderà."
+          : !legacyInvites && op === "grant"
+          ? "Potrà gestire il personale e leggere tutte le schede della clinica. Potrà modificare i dati clinici solo dei pazienti assegnati come fisioterapista."
+          : descriptions[op]}</p>
       </Modal>
     );
   }
   return (
     <article className={s.stack}>
       <div className={s.row}>
-        <h2>Membri · {members.length}</h2>
-        <Modal
+        <h2>{legacyInvites ? "Membri" : "Personale"} · {members.length}</h2>
+        {!legacyInvites && <Modal
+          label="Invita personale"
+          title="Invita personale"
+          primary
+          context={clinicName}
+          accept="Invia invito"
+          onSave={async data => {
+            const email = String(data.get("email")).trim();
+            const msg = await administer(studio,"invite","",email,String(data.get("role")));
+            if (!msg) tell("Invito inviato a " + email);
+            return msg;
+          }}
+        >
+          <label>Email professionale
+            <input name="email" type="email" maxLength={254} required />
+          </label>
+          <label>Ruolo
+            <select name="role" required defaultValue="">
+              <option value="" disabled>Seleziona un ruolo</option>
+              <option value="therapist">Fisioterapista</option>
+              <option value="secretary">Segreteria</option>
+            </select>
+          </label>
+          <p>Usa un indirizzo @example.test. Il codice di attivazione arriva nella posta locale e vale 10 minuti.</p>
+        </Modal>}
+        {legacyInvites && <Modal
           label="Invita fisioterapista"
           title="Invita fisioterapista"
           primary
@@ -121,9 +162,9 @@ export function Administration({
             Il link è personale, monouso e valido 48 ore. In questo ambiente usa
             solo destinatari di prova autorizzati.
           </p>
-        </Modal>
+        </Modal>}
       </div>
-      {notice && <p role="status">{notice}{notice.includes("inviato a") && " · Servizio di posta contattato. Ricezione da verificare."}</p>}
+      {notice && <p role="status">{notice}{legacyInvites && notice.includes("inviato a") && " · Servizio di posta contattato. Ricezione da verificare."}</p>}
       {members.map((m) => (
         <div key={m.id} className={s.box}>
           <div className={s.row}>
@@ -145,12 +186,12 @@ export function Administration({
               con il professionista. Nessun trasferimento automatico.
             </p>
           )}
-          <div className={s.row}>
+          {(legacyInvites || m.role !== "patient") && <div className={s.row}>
             {!m.suspended &&
-              m.role === "therapist" &&
+              (m.role === "therapist" || m.role === "secretary") &&
               command(m.admin ? "demote" : "grant", m)}
             {command(m.suspended ? "reactivate" : "suspend", m)}
-          </div>
+          </div>}
         </div>
       ))}
       <h2>Inviti professionali</h2>
@@ -158,6 +199,7 @@ export function Administration({
       {invites.map((i) => (
         <div className={s.box} key={i.id}>
           <strong>{i.email}</strong>
+          {i.role && <p>{roles[i.role]}</p>}
           <p>Scadenza · {time(i.expires)} (Roma)</p>
           <div className={s.row}>
             {command("renew", i)}

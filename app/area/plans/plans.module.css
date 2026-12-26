@@ -130,6 +130,8 @@ label.filters,
   color: var(--ink);
 }
 .today h3 { margin: 0; }
+[data-sintesi] .today { border-radius:6px; background:var(--paper); border:1px solid var(--line); }
+[data-sintesi] .box { border-radius:6px; }
 .task {
   display: grid;
   gap: 4px;
