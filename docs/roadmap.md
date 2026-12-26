@@ -16,7 +16,7 @@ L’obiettivo è consentire al fisioterapista di assegnare un programma verifica
 | [Sprint 6 · Account e accessi](sprints/sprint-6.md) | Chiuso tecnicamente · verificato in locale | Recuperare l’account e amministrare accessi e revoche senza perdere lo storico. |
 | [Sprint 7 · Posta e accesso da più dispositivi](sprints/sprint-7.md) | Chiuso tecnicamente · recupero e invito professionale verificati in Preview HTTPS | Ricevere inviti e completare conferma e recupero anche da telefono. |
 | [Sprint 8 · Fondamenta](sprints/sprint-8.md) | Chiusura tecnica locale · S8-01–11 verificati in locale | Demo locale ripristinabile con due cliniche e 30 pazienti. Permessi e isolamento verificati tra Aurora e Bosco. Nessun rilascio. |
-| [Sprint 9 · Demo commerciale](sprints/sprint-9.md) | In corso · S9-04 operativo in locale | [C · Sintesi](ux/s9-01/c.png) con dashboard admin. Percentuali da validare. [Demo cloud di test](sprints/sprint-9.md#demo-online-per-i-test). |
+| [Sprint 9 · Demo commerciale](sprints/sprint-9.md) | In corso · S9-04 operativo in locale | [C · Sintesi](ux/s9-01/c.png) con dashboard admin. Percentuali da validare. [MVP con schema unico](sprints/sprint-9.md#demo-online-per-i-test). |
 
 ## Nuova sequenza concordata
 

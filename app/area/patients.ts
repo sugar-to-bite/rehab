@@ -13,7 +13,7 @@ export async function managePatient(
   form?: FormData,
 ) {
   const { db } = await requireUser();
-  if ((await clinicMode()) && operation === "invite")
+  if (clinicMode() && operation === "invite")
     return { error: "Usa l’invito della clinica." };
   const person = String(form?.get("person") ?? "").trim();
   const address = String(form?.get("email") ?? "")
@@ -64,7 +64,7 @@ export async function joinPractice(
 ) {
   const invalid =
     "Invito non valido, scaduto o destinato a un altro account. Chiedi un nuovo link allo studio.";
-  if ((await clinicMode()) || !/^[a-f0-9]{64}$/.test(secret)) return { error: invalid };
+  if (clinicMode() || !/^[a-f0-9]{64}$/.test(secret)) return { error: invalid };
   const db = await serverClient(true);
   const {
     data: { user },

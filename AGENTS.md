@@ -1,5 +1,10 @@
 # Istruzioni repository
 
+## Contesto MVP
+
+- Siamo due sviluppatori, senza utenti esterni né dati di produzione. Proponi prima la soluzione più semplice per il test condiviso. Evita strutture duplicate e compatibilità storica senza un'esigenza concreta.
+- Aurora e Bosco usano un solo schema applicativo. Per ogni modifica al database aggiungi una sola migrazione in `supabase/migrations`. Preserva i dati dei test salvo richiesta esplicita di azzeramento.
+
 - Sii conciso e non mostrare ragionamenti passo-passo.
 - Prima di ogni sviluppo o revisione UI/UX, leggi e applica `docs/ux/ui-ux-guidelines.md`.
 - Aggiorna `docs/ux/ui-ux-guidelines.md` quando viene concordata una nuova regola generale di interfaccia o di esperienza utente.

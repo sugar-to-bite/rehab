@@ -7,7 +7,7 @@ import { fields, keys, type Field } from "./fields";
 
 export async function saveContacts(studio:string, revision:string, form:FormData) {
   const denied = "Modifica non consentita. Verifica i tuoi permessi.";
-  if (!(await clinicMode())) return denied;
+  if (!clinicMode()) return denied;
   const {db,user} = await requireUser();
   const {data:member} = await db.from("practice_memberships").select("is_admin")
     .eq("practice_id",studio).eq("user_id",user.id).maybeSingle();

@@ -30,7 +30,7 @@ async function enter(form: FormData) {
       !clinics.some(c => c.users.some(([id]) => profile === c.slug + ":" + id))) redirect(failed);
   const derive = (field: string) => createHmac("sha256", code).update(field + ":" + profile).digest("hex");
   const id = derive("id").slice(0, 32).replace(/^(........)(....)(....)(....)(.*)$/, "$1-$2-$3-$4-$5");
-  const db = await serverClient(true, false, true);
+  const db = await serverClient(true);
   const {error} = await db.auth.signInWithPassword({
     email: id + "@auth.example.test", password: derive("password"),
   });

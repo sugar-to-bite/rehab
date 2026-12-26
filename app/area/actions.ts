@@ -5,7 +5,7 @@ import { serverClient } from "@/lib/auth/server";
 import { accountFor, clinicMode, onlineDemo } from "@/lib/auth/clinic";
 
 export async function login(form: FormData) {
-  if ((await clinicMode())) redirect("/area/accesso");
+  if (clinicMode()) redirect("/area/accesso");
   const db = await serverClient(true);
   const email = String(form.get("email") ?? "").trim();
   const password = String(form.get("password") ?? "");
@@ -36,8 +36,8 @@ export async function clinicLogin(slug: string, form: FormData) {
 export async function logout() {
   const db = await serverClient(true);
   let destination = "/area/accesso";
-  if (await onlineDemo()) destination = "/area/demo";
-  else if (await clinicMode()) {
+  if (onlineDemo()) destination = "/area/demo";
+  else if (clinicMode()) {
     const {data} = await db.from("practices").select("slug").maybeSingle();
     if (data) destination = "/area/clinica/" + data.slug;
   }

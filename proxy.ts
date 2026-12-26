@@ -1,6 +1,6 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
-import { authConfig, sessionCookie, demoCookie, demoSession } from "./lib/auth/config";
+import { authConfig, sessionCookie } from "./lib/auth/config";
 
 export const config = { matcher: ["/area/:path*"] };
 
@@ -9,7 +9,7 @@ export async function proxy(request: NextRequest) {
   let response = NextResponse.next({ request });
   if (settings) {
     const db = createServerClient(settings.url, settings.key, {
-      cookieOptions: { ...(demoSession(settings.url, request.cookies.getAll()) ? {name: demoCookie, secure: true} : sessionCookie(settings.url)), httpOnly: true, sameSite: "lax" },
+      cookieOptions: { ...sessionCookie(settings.url), httpOnly: true, sameSite: "lax" },
       cookies: {
         getAll: () => request.cookies.getAll(),
         setAll(values, headers) {

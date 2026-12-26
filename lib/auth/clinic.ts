@@ -1,22 +1,21 @@
 import { createClient } from "@supabase/supabase-js";
 import { notFound } from "next/navigation";
-import { cookies } from "next/headers";
-import { authConfig, demoSession } from "./config";
+import { authConfig, demoProject } from "./config";
 
 function localClinic() {
   return process.env.SUPABASE_URL === "http://127.0.0.1:58321" ||
     process.env.SUPABASE_URL === "http://127.0.0.1:58421";
 }
 
+export function onlineDemo() {
+  return process.env.SUPABASE_URL === demoProject;
+}
+
+export function clinicMode() {
+  return localClinic() || onlineDemo();
+}
+
 // Only resolve directory entries here. Clinical queries always use the user's session.
-export async function onlineDemo() {
-  return demoSession(authConfig()?.url ?? "", (await cookies()).getAll());
-}
-
-export async function clinicMode() {
-  return localClinic() || await onlineDemo();
-}
-
 function directory() {
   const config = authConfig();
   const key = process.env.S8_SERVICE;

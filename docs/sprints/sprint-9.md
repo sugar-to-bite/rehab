@@ -2,9 +2,9 @@
 
 ## Demo online per i test
 
-26/12/2026 · DEMO-03. Percorso `/area/demo` con codice condiviso separatamente e 39 profili fittizi. Su Supabase rehab le migrazioni `isolated_d9_clinics` e `seed_d9_test_accounts` usano tabelle e RPC `public.d9_*`, schema `d9_private` e Auth condivisa. Non eseguire il reset locale sul cloud. I dati dei test persistono. Inviti via email e recupero dei profili demo esclusi. La validazione delle percentuali resta aperta.
+26/12/2026 · DEMO-03. Aurora e Bosco condividono le tabelle standard e le funzioni di rehab_private. Accesso da /area/demo con il codice esistente. I dati dei test persistono. Inviti via email e recupero dei profili demo esclusi. La validazione delle percentuali resta aperta.
 
-Verificati da Windows typecheck, build e accesso Supabase con admin Aurora e paziente Bosco. Dashboard admin HTTP 200. Entrambi vedono zero studi storici. Controllati i conteggi di 30 schede demo, uno studio e cinque utenti preesistenti. Test del deploy separato dalle verifiche del database.
+Prima del consolidamento, verificati da Windows typecheck, build e accesso Supabase con admin Aurora e paziente Bosco. Dashboard admin HTTP 200. Entrambi vedono zero studi storici. Controllati i conteggi di 30 schede demo, uno studio e cinque utenti preesistenti. Test del deploy separato dalle verifiche del database.
 
 26/12/2026 · Verifica pre-pubblicazione su Windows dopo integrazione di f6f3a989. Lint e typecheck superati. [Selettore profili](../../scripts/clinics/README.md) incluso solo nella demo locale. Istanza sulla porta 3119 spenta, accesso non riprovato in questa verifica. Nessun deploy verificato.
 
@@ -65,7 +65,7 @@ Pagina Contatti dal menu del personale e dall'intestazione paziente, disponibile
 
 ## S9-04 in locale
 
-Dashboard amministratore con aggregati della sola clinica, senza note o dati identificativi nel risultato della [funzione SQL](../../scripts/clinics/20261224233801_clinic_dashboard.sql). Le schede restano consultabili in lettura per il solo ruolo admin. I privilegi espliciti aggiuntivi restano distinti.
+Dashboard amministratore con aggregati della sola clinica, senza note o dati identificativi nel risultato della [funzione SQL](../../supabase/migrations/20261226150311_clinics.sql). Le schede restano consultabili in lettura per il solo ruolo admin. I privilegi espliciti aggiuntivi restano distinti.
 
 | Caso di riferimento per S9-11 | Pazienti incluse schede archiviate | Fisioterapisti abilitati | Programmi attivi | Conclusi |
 |---|---:|---:|---:|---:|

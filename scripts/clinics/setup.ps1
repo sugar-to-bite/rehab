@@ -9,7 +9,6 @@ if ($Demo) {
   (Get-Content scripts/clinics/config.toml -Raw).Replace('rehab-clinics','rehab-demo').Replace('5832','5842').Replace('3109','3119').Replace('3108','3118') | Set-Content "$dir/config.toml" -Encoding ascii
 }
 Copy-Item supabase/migrations/*.sql "$dir/migrations"
-Copy-Item scripts/clinics/20*.sql "$dir/migrations"
 if (!(Test-Path "$root/.env")) {
   node -e "require('fs').writeFileSync('$root/.env','S8_SECRET=v1,whsec_'+require('crypto').randomBytes(32).toString('base64')+'\n',{flag:'wx'})"
 }

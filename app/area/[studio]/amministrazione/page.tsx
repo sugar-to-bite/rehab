@@ -26,7 +26,7 @@ export default async function AdminPage({
     <>
       <Link href={"/area/" + studio}>← Studio</Link>
       <h1>{practice.name} · Amministrazione</h1>
-      <Administration studio={studio} clinicName={practice.name} self={user.id} {...data} legacyInvites={!(await clinicMode())} />
+      <Administration studio={studio} clinicName={practice.name} self={user.id} {...data} legacyInvites={!clinicMode()} />
     </>
   );
 }

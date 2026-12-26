@@ -1,3 +1,7 @@
+## Database MVP
+
+Usare solo supabase/migrations per le modifiche allo schema. La migrazione 20261226150311 raccoglie i dodici passaggi S8 e S9 per installazioni pulite. Gli ambienti locali già aggiornati la saltano. La versione 20261226150436 registra il popolamento storico online senza copiare account o segreti. Il reset descritto sotto riguarda solo Docker locale.
+
 ## S9-04
 
 Con setup.ps1 -Demo e la demo S8-10 avviata, provare le due dashboard sui dati iniziali. Il controllo SQL usa le sessioni admin appena create e annulla le modifiche della prova. Il test permessi copre anche la nuova funzione di aggregazione.
