@@ -19,7 +19,7 @@ export default async function Page({
     .eq("id", card)
     .eq("therapist_id", user.id)
     .maybeSingle();
-  if (!data && clinicMode()) {
+  if (!data && (await clinicMode())) {
     const { data: result, error } = await db.rpc("clinic_review", { studio, card });
     const review = result as Pick<ComponentProps<typeof Workspace>,
       "patient" | "plans" | "assessments" | "records"> | null;
@@ -54,10 +54,10 @@ export default async function Page({
       <Link href={"/area/" + studio}>← Pazienti</Link>
       <h1>{data.full_name}</h1>
       <small>Scheda {data.id.slice(0, 8)}</small>
-      {clinicMode() && <Assignments studio={studio} card={card} />}
+      {(await clinicMode()) && <Assignments studio={studio} card={card} />}
       <Workspace
-        clinic={clinicMode()}
-        readOnly={clinicMode() && data.archived}
+        clinic={(await clinicMode())}
+        readOnly={(await clinicMode()) && data.archived}
         studio={studio}
         patient={data}
         list={list.data}

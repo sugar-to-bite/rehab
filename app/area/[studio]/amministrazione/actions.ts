@@ -25,7 +25,7 @@ export async function administer(
     ].includes(operation)
   )
     return "Richiesta non valida.";
-  if (operation === "invite" && clinicMode()) {
+  if (operation === "invite" && (await clinicMode())) {
     if (role !== "therapist" && role !== "secretary") return "Seleziona un ruolo.";
     if (!/^[a-z0-9._+-]+@example\.test$/i.test(email?.trim() ?? ""))
       return "Per la prova locale usa un indirizzo @example.test.";
@@ -43,7 +43,7 @@ export async function administer(
     body,
   });
   if (error?.code === "P0060") return "Attendi 60 secondi dall’ultimo invio prima di riprovare.";
-  if (clinicMode() && error?.code === "23505") return "Indirizzo già associato a una scheda paziente.";
+  if ((await clinicMode()) && error?.code === "23505") return "Indirizzo già associato a una scheda paziente.";
   if (error || !data)
     return "Operazione non autorizzata o dati non validi. Ricarica la pagina.";
   const errors: Record<string, string> = {
@@ -54,7 +54,7 @@ export async function administer(
     stale: "Invito non più disponibile. Ricarica la pagina.",
   };
   if (data.error) return errors[data.error] || "Operazione non disponibile.";
-  if (clinicMode() && data.alias) {
+  if ((await clinicMode()) && data.alias) {
     const sent = await sendClinicCode(data.alias).catch(() => false);
     if (!sent) {
       const failed = await db.rpc("access_console", {

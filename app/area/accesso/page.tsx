@@ -1,7 +1,8 @@
 import Link, { Submit } from "@/app/area/feedback";
-import { authConfig } from "@/lib/auth/config";
+import { authConfig, demoProject } from "@/lib/auth/config";
 import { login } from "../actions";
-import { clinicMode } from "@/lib/auth/clinic";
+import { clinicMode, onlineDemo } from "@/lib/auth/clinic";
+import { redirect } from "next/navigation";
 
 export default async function Accesso({
   searchParams,
@@ -9,7 +10,8 @@ export default async function Accesso({
   searchParams: Promise<{ errore?: string; recuperata?: string; confermata?: string; sessione?: string }>;
 }) {
   const { errore, recuperata, confermata, sessione } = await searchParams;
-  if (clinicMode()) return <>
+  if (await onlineDemo()) redirect("/area/demo");
+  if ((await clinicMode())) return <>
     <h1>Accedi alla tua clinica</h1>
     {sessione === "chiusa" && <p role="alert">Accesso non più attivo. Accedi di nuovo o contatta l’amministratore della clinica.</p>}
     <p>Apri il link ricevuto nell’email di invito. Se non lo trovi, chiedilo alla segreteria.</p>
@@ -57,6 +59,7 @@ export default async function Accesso({
       </form>
       <Link href="/area/recupero?conferma=1">Conferma email</Link>
       <Link href="/area/recupero">Password dimenticata?</Link>
+      {authConfig()?.url === demoProject && <Link href="/area/demo">Accedi alla demo con codice</Link>}
     </>
   );
 }

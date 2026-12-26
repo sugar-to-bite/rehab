@@ -11,3 +11,11 @@ export function authConfig() {
   if (!url || !key || !key.startsWith("sb_publishable_")) return null;
   return { url, key };
 }
+
+export const demoCookie = "rehab-d9";
+export const demoProject = "https://nwqpbygbbldqzyxfaavf.supabase.co";
+
+export function demoSession(url: string, cookies: { name: string }[]) {
+  return url === demoProject && cookies.some(({name}) =>
+    name === demoCookie || name.startsWith(demoCookie + "."));
+}

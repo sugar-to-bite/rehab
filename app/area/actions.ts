@@ -2,10 +2,10 @@
 
 import { redirect } from "next/navigation";
 import { serverClient } from "@/lib/auth/server";
-import { accountFor, clinicMode } from "@/lib/auth/clinic";
+import { accountFor, clinicMode, onlineDemo } from "@/lib/auth/clinic";
 
 export async function login(form: FormData) {
-  if (clinicMode()) redirect("/area/accesso");
+  if ((await clinicMode())) redirect("/area/accesso");
   const db = await serverClient(true);
   const email = String(form.get("email") ?? "").trim();
   const password = String(form.get("password") ?? "");
@@ -36,7 +36,8 @@ export async function clinicLogin(slug: string, form: FormData) {
 export async function logout() {
   const db = await serverClient(true);
   let destination = "/area/accesso";
-  if (clinicMode()) {
+  if (await onlineDemo()) destination = "/area/demo";
+  else if (await clinicMode()) {
     const {data} = await db.from("practices").select("slug").maybeSingle();
     if (data) destination = "/area/clinica/" + data.slug;
   }

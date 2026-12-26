@@ -19,7 +19,7 @@ export default async function Area() {
         practices: { name: string };
       }[]
     >();
-  if (clinicMode()) {
+  if ((await clinicMode())) {
     if (data?.length === 1) redirect("/area/" + data[0].practice_id);
     redirect("/area/accesso");
   }

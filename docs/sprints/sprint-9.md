@@ -1,8 +1,14 @@
 # Sprint 9 · Demo commerciale
 
+## Demo online per i test
+
+26/12/2026 · DEMO-03. Percorso `/area/demo` con codice condiviso separatamente e 39 profili fittizi. Su Supabase rehab le migrazioni `isolated_d9_clinics` e `seed_d9_test_accounts` usano tabelle e RPC `public.d9_*`, schema `d9_private` e Auth condivisa. Non eseguire il reset locale sul cloud. I dati dei test persistono. Inviti via email e recupero dei profili demo esclusi. La validazione delle percentuali resta aperta.
+
+Verificati da Windows typecheck, build e accesso Supabase con admin Aurora e paziente Bosco. Dashboard admin HTTP 200. Entrambi vedono zero studi storici. Controllati i conteggi di 30 schede demo, uno studio e cinque utenti preesistenti. Test del deploy separato dalle verifiche del database.
+
 26/12/2026 · Verifica pre-pubblicazione su Windows dopo integrazione di f6f3a989. Lint e typecheck superati. [Selettore profili](../../scripts/clinics/README.md) incluso solo nella demo locale. Istanza sulla porta 3119 spenta, accesso non riprovato in questa verifica. Nessun deploy verificato.
 
-**In corso · S9-01–03 e parte operativa di S9-04 integrati in locale. Percentuali in attesa di validazione. Nessun rilascio.**
+**In corso · S9-01–03 e parte operativa di S9-04 integrati in locale. Percentuali in attesa di validazione. Demo riservata ai test.**
 
 [Roadmap](../roadmap.md) · [Backlog](../backlog.md) · [Scenario](../visione-demo.md) · [Requisiti](../requirements.md) · [Regole UX](../ux/ui-ux-guidelines.md) · [Sprint 8](sprint-8.md#s8-11-in-locale)
 

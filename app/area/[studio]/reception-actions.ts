@@ -16,7 +16,7 @@ const errors: Record<string,string> = {
 export async function officeAction(studio:string, operation:string,
   card:{id:string;version:string} | null, form:FormData) {
   const denied = "Operazione non disponibile. Ricarica la pagina e verifica i permessi.";
-  if (!clinicMode() || !["create","edit","assign","reactivate","invite","renew","cancel"].includes(operation))
+  if (!(await clinicMode()) || !["create","edit","assign","reactivate","invite","renew","cancel"].includes(operation))
     return denied;
   const {db} = await requireUser();
   const body = {

@@ -8,7 +8,7 @@ import s from "./contacts.module.css";
 
 export default async function ContactsPage({params}:{params:Promise<{studio:string}>}) {
   const {studio}=await params;
-  if (!clinicMode() || !/^[a-f0-9-]{36}$/.test(studio)) notFound();
+  if (!(await clinicMode()) || !/^[a-f0-9-]{36}$/.test(studio)) notFound();
   const {db,user}=await requireUser();
   const {data:member}=await db.from("practice_memberships").select("is_admin,practices!inner(name,slug)")
     .eq("practice_id",studio).eq("user_id",user.id)

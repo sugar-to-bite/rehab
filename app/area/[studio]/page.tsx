@@ -24,7 +24,7 @@ export default async function Studio({
   if (!/^[\da-f]{8}-(?:[\da-f]{4}-){3}[\da-f]{12}$/i.test(studio)) notFound();
   const { data: membership, error } = await db
     .from("practice_memberships")
-    .select(clinicMode() ? "role,is_admin,practices!inner(name,slug)" : "role,is_admin,practices!inner(name)")
+    .select((await clinicMode()) ? "role,is_admin,practices!inner(name,slug)" : "role,is_admin,practices!inner(name)")
     .eq("practice_id", studio)
     .eq("user_id", user.id)
     .maybeSingle<{
@@ -41,7 +41,7 @@ export default async function Studio({
     </Link>
   );
   const therapist = membership.role === "therapist";
-  if (clinicMode() && membership.role !== "patient") {
+  if ((await clinicMode()) && membership.role !== "patient") {
     const admin = membership.is_admin;
     const [overview,office,directory] = await Promise.all([
       admin ? db.rpc("clinic_dashboard",{studio}) : null,
@@ -88,7 +88,7 @@ export default async function Studio({
       <>
         <h1>{membership.practices.name}</h1>
         {administration}
-        {!clinicMode() && <Link href="/area">Tutti gli studi</Link>}
+        {!(await clinicMode()) && <Link href="/area">Tutti gli studi</Link>}
         <form action={logout}>
           <Submit className="button ghost" waiting="Uscita…">
             Esci
@@ -127,7 +127,7 @@ export default async function Studio({
   const today = new Date().toLocaleDateString("sv-SE", {
     timeZone: "Europe/Rome",
   });
-  if (clinicMode() && membership.role==="patient" && plans && records) {
+  if ((await clinicMode()) && membership.role==="patient" && plans && records) {
     return <PatientHome clinic={identity} studio={studio} today={today}
       user={user.id} plans={plans} records={records} view={(await searchParams).vista}/>;
   }
@@ -222,13 +222,13 @@ export default async function Studio({
           <p role="alert">Elenco pazienti non disponibile.</p>
         ) : (
           <Directory
-            legacyInvites={!clinicMode()}
+            legacyInvites={!(await clinicMode())}
             cards={cards.data}
             studio={studio}
             now={new Date().getTime()}
           />
         ))}
-      {!clinicMode() && <Link className="button" href="/area">
+      {!(await clinicMode()) && <Link className="button" href="/area">
         Tutti gli studi
       </Link>}
       <form action={logout}>

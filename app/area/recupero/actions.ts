@@ -9,7 +9,7 @@ function address(form: FormData) {
 }
 
 export async function requestCode(confirm: boolean, form: FormData) {
-  if (clinicMode()) redirect("/area/accesso");
+  if ((await clinicMode())) redirect("/area/accesso");
   const email = address(form);
   if (confirm ? patientConfirmationAllowed(email) : mailSettings(email)) {
     const db = await serverClient(true, true);
@@ -22,7 +22,7 @@ export async function requestCode(confirm: boolean, form: FormData) {
 const invalid = "Codice non valido, scaduto o già usato. Verifica email e codice o richiedine uno nuovo.";
 
 async function verify(form: FormData, type: "signup" | "recovery") {
-  if (clinicMode()) return null;
+  if ((await clinicMode())) return null;
   const email = address(form);
   const token = String(form.get("token") ?? "").trim();
   const allowed = type === "signup" ? patientConfirmationAllowed(email) : mailSettings(email);
