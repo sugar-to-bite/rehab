@@ -20,6 +20,8 @@ Mostrare in 10–15 minuti come la clinica accoglie Alex, coordina due professio
 
 ## Interventi e criteri di accettazione
 
+Assegnazione del 27 dicembre 2026: S9-09 e S9-10, nell'ambito del percorso di esercizi del paziente, passano a Fu su questo Codex. Perimetro e criteri restano quelli della tabella; le attività condivise S9-11/S9-12 richiedono integrazione con il lavoro del collega. [Responsabilità complessive e sequenza del ciclo clinico](../roadmap.md#responsabilità-di-sviluppo--decisione-del-27-dicembre-2026). Questa assegnazione non completa gli interventi né approva le formule dei progressi.
+
 S9-06 in prova locale con KPI da confermare. S9-07 e S9-08 verificati in locale. Da completare S9-09–12 e le percentuali di S9-04 dopo approvazione delle formule. L'ordine numerico è la sequenza proposta. Definiti i casi di prova di S9-11, restano da completare il popolamento e la prova finale.
 
 | ID | Priorità | Backlog | Risultato verificabile |

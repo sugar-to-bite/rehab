@@ -1,6 +1,6 @@
 # Roadmap RE.HAB
 
-Aggiornata il 23 dicembre 2026. Sprint 4, 5 e 6 verificati in locale sulla base `d4439b1b` con modifiche locali. Usare soltanto dati fittizi.
+Responsabilità e metodo di lavoro aggiornati il 27 dicembre 2026. Sprint 4, 5 e 6 verificati in locale sulla base `d4439b1b` con modifiche locali. Usare soltanto dati fittizi.
 
 L’obiettivo è consentire al fisioterapista di assegnare un programma verificato e seguire ciò che il paziente riesce a svolgere. Per priorità e singole funzionalità consulta il [backlog](backlog.md).
 
@@ -17,6 +17,29 @@ L’obiettivo è consentire al fisioterapista di assegnare un programma verifica
 | [Sprint 7 · Posta e accesso da più dispositivi](sprints/sprint-7.md) | Chiuso tecnicamente · recupero e invito professionale verificati in Preview HTTPS | Ricevere inviti e completare conferma e recupero anche da telefono. |
 | [Sprint 8 · Fondamenta](sprints/sprint-8.md) | Chiusura tecnica locale · S8-01–11 verificati in locale | Demo locale ripristinabile con due cliniche e 30 pazienti. Permessi e isolamento verificati tra Aurora e Bosco. Nessun rilascio. |
 | [Sprint 9 · Demo commerciale](sprints/sprint-9.md) | In corso · S9-04 operativo e S9-05 verificati in locale, S9-06 in prova, [S9-07 e S9-08 verificati in locale](sprints/sprint-9.md#s9-08-in-locale) | [C · Sintesi](ux/s9-01/c.png) con dashboard admin. Percentuali da validare. [MVP con schema unico e accesso diretto](sprints/sprint-9.md#demo-online-per-i-test). |
+
+## Responsabilità di sviluppo · decisione del 27 dicembre 2026
+
+Fu (Fulvio), con questo Codex, segue lo sviluppo completo del ciclo valutazione → generazione del piano → revisione e pubblicazione del fisioterapista → esecuzione e riscontro del paziente. L'incarico comprende codice, interfacce, persistenza e test del percorso, oltre alla preparazione dei contenuti clinici. La responsabilità di sviluppo non costituisce approvazione delle singole regole cliniche.
+
+| Ambito affidato a Fu su questo Codex | Riferimenti mantenuti |
+|---|---|
+| KU e protocolli, tabelle decisionali, valutazione strutturata, catalogo esercizi, generazione deterministica e gestione dei casi non coperti | KB-01, PRO-01, MOD-01, DEMO-02 |
+| Revisione del fisio, dosi e calendario, approvazione, versioni, aggiornamento del piano e relativo evento email | DEMO-02, MAIL-02 per pubblicazione/aggiornamento |
+| Area paziente per svolgere gli esercizi: Oggi, prossime sedute, istruzioni, timer, recuperi, pausa/ripresa, salvataggio, feedback, progressi e percorso; PWA pertinente | APP-01, SES-01, PWA-01, CL-01, CL-02; S9-09 e S9-10 |
+| Monitoraggio del fisio, rivalutazione, dimissione e contenuti di mantenimento secondo le decisioni cliniche confermate | CL-01, CL-02, POST-01 |
+| Prova completa dal questionario alla seduta e al riscontro del fisio | E2E-01 per questo ciclo, con integrazione alla prova generale |
+
+Le altre attività conservano l'assegnazione corrente. Account, ruoli, assegnazioni, dashboard, posta, schema database e componenti comuni richiedono coordinamento con Federico quando una modifica del percorso li coinvolge. Concordare prima il perimetro dei file e il contratto dei dati, evitando lavori simultanei sugli stessi punti. Deploy e servizi online restano in carico al collega.
+
+La sequenza delle cinque fasi rimane valida. Fu può preparare tabelle decisionali e casi di prova in parallelo alla demo commerciale; gli sviluppi della seduta dipendono dal formato verificato del piano. Le nuove responsabilità non chiudono gli ID aperti e non riaprono il check clinico sospeso. I prossimi blocchi operativi sono:
+
+1. Definire le tabelle KU → input → decisione → esercizi/dosi/calendario e i casi attesi, segnalando le decisioni cliniche ancora aperte.
+2. Derivare gli input strutturati della valutazione e il formato versionato del piano; implementare il primo percorso coperto fino alla bozza verificabile.
+3. Collegare revisione, pubblicazione e visualizzazione del paziente, mantenendo distinte le versioni.
+4. Realizzare esecuzione, ripresa, feedback e monitoraggio; verificare il ciclo completo con dati fittizi e poi su telefono reale.
+
+**Metodo concordato:** sviluppo e prove in locale con Docker/Supabase quando necessari. Codex gestisce i passaggi tecnici di Git e, a ogni versione stabile, ricorda a Fu commit e push indicando esattamente cosa è pronto e cosa manca. [Guida di lavoro condiviso](sviluppo-condiviso.md). Nessun promemoria periodico o monitoraggio automatico attivato.
 
 ## Nuova sequenza concordata
 
@@ -71,3 +94,5 @@ MAIL-01 · [Gmail temporaneo](accessi.md) per la demo, da sostituire prima del p
 
 Windows, PowerShell e Node, base Git `2e8f6415`. Confrontati documentazione e codice locale per appartenenze agli studi, inviti QR e modelli personali. Verificati 107 collegamenti locali nei nove Markdown interessati, conservazione degli ID del backlog e `git diff --check`. Solo documentazione. Nessun test applicativo, convalida clinica o legale, modifica ai servizi o rilascio.
 Per la demo locale sono disponibili i [profili di accesso dello Sprint 9](sprints/sprint-9.md#profili-per-la-demo-locale).
+
+27 dicembre 2026 · Aggiornamento organizzativo di responsabilità e lavoro locale su Windows/PowerShell, base `9e37259`. Fetch riuscito, HEAD allineato a origin/main al controllo; preservate le modifiche locali preesistenti. Verificati 185 collegamenti locali nei sette Markdown del repository interessati e `git diff --check`. Aggiornate anche le istruzioni della biblioteca locale per la continuità fra sessioni. Nessun test applicativo necessario per questa sola modifica documentale, nessuna nuova funzionalità, commit, push o deploy eseguito in questo aggiornamento.

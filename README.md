@@ -6,6 +6,8 @@
 
 Repository condiviso ufficiale per lo sviluppo dell'MVP RE.HAB.
 
+[Responsabilità e piano di lavoro aggiornati](docs/roadmap.md) · [Sviluppo locale, versioni stabili e sincronizzazione GitHub](docs/sviluppo-condiviso.md). Fu segue su questo Codex il ciclo di generazione del programma e svolgimento degli esercizi del paziente.
+
 **Lavoriamo tutti su `main`** almeno fino alla [prossima demo](docs/visione-demo.md). Prima di iniziare, leggi [AGENTS.md](AGENTS.md) e aggiorna la copia locale. Avvisa il team prima di aprire un nuovo branch e concorda l’eventuale eccezione.
 
 La home apre l'area riservata. Per i test usa soltanto dati fittizi.

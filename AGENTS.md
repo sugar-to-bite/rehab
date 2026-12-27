@@ -19,6 +19,10 @@
 
 ## Continuità del progetto
 
+- Decisione del 27 dicembre 2026: Fu, su questo Codex, sviluppa l'intero ciclo valutazione/generazione/revisione/pubblicazione del piano e svolgimento degli esercizi/feedback/monitoraggio. Leggi la mappa di responsabilità in `docs/roadmap.md` e il flusso in `docs/sviluppo-condiviso.md`; coordina con Federico gli interventi su componenti, schema e servizi comuni.
+- Preferire sviluppo e test locali, con Docker/Supabase quando necessari e soli dati fittizi. Non azzerare dati locali o cambiare servizi online per predisporre una prova senza la specifica autorizzazione pertinente.
+- A ogni versione stabile ricorda esplicitamente a Fu di fare commit e push: indica modifiche pronte, controlli superati, pendenze e stato di sincronizzazione. Gestisci tu i comandi Git quando autorizzati; non aspettarti che Fu li esegua a mano. Non dedurre l'autorizzazione al deploy dalla stabilità o dal promemoria; verifica gli effetti automatici del push e rispetta le autorizzazioni già ricevute.
+
 - Prima di ogni sviluppo leggi `docs/roadmap.md`, `docs/backlog.md` e la scheda pertinente in `docs/sprints/`. Confronta lo stato documentato con il codice e le modifiche locali.
 - Durante lo sviluppo mantieni allineati roadmap, backlog e scheda dello sprint quando cambiano funzionalità, priorità, dipendenze o decisioni. Mantieni gli ID del backlog e collega i documenti interessati.
 - Per ogni nuovo sprint crea `docs/sprints/sprint-N.md` con obiettivo, stato, funzionalità, criteri di accettazione, decisioni aperte e test. Aggiorna i collegamenti nel README.

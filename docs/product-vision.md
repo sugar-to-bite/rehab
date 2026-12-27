@@ -22,4 +22,4 @@ La proposta da verificare è un canone fisso per fascia dimensionale, ad esempio
 
 ## Ordine di lavoro concordato
 
-Fondamenta → demo commerciale → motore clinico → seduta guidata → prova completa con dati fittizi. Fu può preparare i protocolli in parallelo. La [roadmap](roadmap.md) distingue obiettivi e verifiche storiche. Prima dell'uso con dati reali restano aperte le verifiche cliniche, tecniche e legali.
+Fondamenta → demo commerciale → motore clinico → seduta guidata → prova completa con dati fittizi. Dal 27 dicembre 2026 Fu, su questo Codex, sviluppa l'intero ciclo dalla valutazione e generazione del piano fino all'esecuzione degli esercizi, al feedback e al monitoraggio del fisioterapista. Protocolli e tabelle decisionali possono procedere in parallelo alla demo. La [roadmap](roadmap.md) definisce responsabilità, dipendenze e verifiche storiche; la [guida condivisa](sviluppo-condiviso.md) descrive lavoro locale e consegna. Prima dell'uso con dati reali restano aperte le verifiche cliniche, tecniche e legali.

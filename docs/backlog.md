@@ -6,6 +6,8 @@ Priorità proposte al 23 dicembre 2026. P0 indica un blocco o un rischio grave, 
 
 ## Piano per le cliniche
 
+Responsabilità aggiornate il 27 dicembre 2026: il ciclo completo di generazione del programma da parte del fisio ed esecuzione/feedback del paziente è affidato a Fu su questo Codex, inclusi gli sviluppi applicativi. [Mappa degli ID e dipendenze nella roadmap](roadmap.md#responsabilità-di-sviluppo--decisione-del-27-dicembre-2026). Gli ID e gli stati sotto restano invariati. [Flusso locale e consegna delle versioni stabili](sviluppo-condiviso.md).
+
 [Visione](product-vision.md) · [Requisiti e permessi](requirements.md) · [Questioni da risolvere](open-questions.md) · [Demo](visione-demo.md)
 
 Ordine delle fasi e [Sprint 8](sprints/sprint-8.md) confermati. S8-01–11 verificati nell’app locale con dati fittizi. La demo S8-10 è separata dai test precedenti e ripristinabile in locale. [Sprint 9](sprints/sprint-9.md) in corso. S9-01–03, conteggi S9-04 e anteprime S9-05 in locale. S9-06 in prova con KPI da confermare. S9-07 e S9-08 in locale. S9-11 e S9-12 trasversali per dati e collaudo.
