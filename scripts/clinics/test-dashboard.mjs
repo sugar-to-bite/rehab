@@ -17,6 +17,12 @@ try {
     const range=chart.getByRole("combobox");
     for (const width of [1440,1024,390,320]) {
       await page.setViewportSize({width,height:900});
+      for (const title of ["Fidelizzazione","Ritorno","Riattivazione","Confronto tra fisioterapisti","Confronto tra protocolli"]) {
+        const preview=page.getByRole("article",{name:title,exact:true});
+        await expect(preview.getByText("Anteprima · dati fittizi",{exact:true})).toBeVisible();
+        await expect(preview.locator("dd")).toHaveCount(title.endsWith("fisioterapisti")?2:3);
+        expect(await preview.evaluate(el=>el.scrollWidth<=el.clientWidth)).toBe(true);
+      }
       if (process.argv.includes("--preview") && width===1440)
         await page.screenshot({path:".s8-demo/"+slug+"-dashboard.png"});
       await chart.locator("summary").focus();

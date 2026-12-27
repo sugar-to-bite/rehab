@@ -8,6 +8,7 @@ import { Directory, type Card } from "./directory";
 import { ClinicDirectory, type ClinicCard } from "./clinic-directory";
 import { Reception, type ReceptionData } from "./reception";
 import { Assignments } from "./assignments";
+import { RefreshAssignments } from "./patient-navigation";
 import { StaffHome, PatientHome } from "./sintesi";
 import { Dashboard } from "./dashboard";
 import { date, Program, Today, type Version } from "../plans/program";
@@ -43,6 +44,7 @@ export default async function Studio({
   const therapist = membership.role === "therapist";
   if (clinicMode() && membership.role !== "patient") {
     const admin = membership.is_admin;
+    const patientsView = therapist && !admin && (await searchParams).vista === "pazienti";
     const [overview,office,directory] = await Promise.all([
       admin ? db.rpc("clinic_dashboard",{studio}) : null,
       membership.role === "secretary"
@@ -51,7 +53,7 @@ export default async function Studio({
       admin
       ? db.rpc("clinic_review", { studio, card: null })
           .then(result => ({ data: result.data as ClinicCard[] | null }))
-      : therapist
+      : patientsView
         ? db.from("patient_cards").select("id,full_name,email,archived")
             .eq("practice_id", studio).eq("therapist_id", user.id).order("full_name")
         : null,
@@ -60,20 +62,23 @@ export default async function Studio({
       ...card, assigned: admin ? "assigned" in card && card.assigned === true : true,
     }));
     const metrics: [string,number][] = [];
-    if (!admin && office?.data && !office.error) {
-      const {cards: patients,therapists} = office.data as ReceptionData;
-      metrics.push(["Anagrafiche",patients.length],["Da assegnare",patients.filter(p=>!p.archived && !p.therapist).length],
-        ["Fisioterapisti disponibili",therapists.length]);
+    const receptionMetrics = (office?.data as ReceptionData | null)?.metrics;
+    if (receptionMetrics && !office?.error) {
+      metrics.push(["Pazienti con percorso attivo",receptionMetrics.active],
+        ["Percorsi in scadenza entro 7 giorni (oggi incluso)",receptionMetrics.ending]);
     } else if (!admin && cards) {
       metrics.push(["Assegnati a te",cards.length],
         ["Schede aperte",cards.filter(c=>!c.archived).length],["Schede archiviate",cards.filter(c=>c.archived).length]);
     }
     return <StaffHome clinic={identity} studio={studio} admin={admin}
-      therapist={therapist} office={!!office} metrics={metrics}>
+      therapist={therapist} patientsView={patientsView} office={!!office} metrics={metrics}>
+      {therapist && <RefreshAssignments/>}
+      {therapist && !patientsView && <Assignments studio={studio} therapist={user.id} />}
+      {office && !office.error && !receptionMetrics &&
+        <p role="alert">Indicatori di segreteria non disponibili. Ricarica la pagina.</p>}
       {admin && (overview?.data && !overview.error
         ? <Dashboard data={overview.data}/>
         : <p role="alert">Indicatori non disponibili. Ricarica la pagina.</p>)}
-      {therapist && <Assignments studio={studio} />}
       {office && <div id="anagrafiche" tabIndex={-1}>{office.error || !office.data
         ? <p role="alert">Anagrafiche non disponibili. Ricarica la pagina.</p>
         : <Reception studio={studio} clinic={membership.practices.name}

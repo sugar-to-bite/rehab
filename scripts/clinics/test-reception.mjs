@@ -155,6 +155,8 @@ try {
   await patient.reload();
   await expect(patient.locator("main")).toContainText("Nessun piano pubblicato");
   log("Cambio assegnazione a sessioni aperte OK");
+  await previous.evaluate(()=>globalThis.dispatchEvent(new globalThis.Event("focus")));
+  await expect(previous.getByRole("heading",{name:"Luca Demo"})).toHaveCount(0,{timeout:15000});
   expect((await previous.reload()).status()).toBe(404);
   await previous.goto(home);
   await expect(previous.locator("main")).not.toContainText("Luca Demo");
@@ -167,6 +169,7 @@ try {
   await expect(notice(incoming)).toHaveCount(0);
   await incoming.goto(home);
   await expect(incoming.getByRole("link",{name:"Consulta assegnazione di Luca Demo"})).toHaveCount(0);
+  await incoming.getByRole("link",{name:"Pazienti",exact:true}).click();
   await expect(incoming.getByRole("link",{name:"Apri scheda di Luca Demo"})).toBeVisible();
   // Restore the original assignment. This is a new notice for the first clinician.
   await button(row,"Riassegna").click();
@@ -174,8 +177,8 @@ try {
   await submit("Riassegna");
   await previous.reload();
   await expect(notice(previous)).toContainText("Luca Demo");
-  await incoming.reload();
-  await expect(incoming.locator("main")).not.toContainText("Luca Demo");
+  await incoming.evaluate(()=>globalThis.dispatchEvent(new globalThis.Event("focus")));
+  await expect(incoming.getByRole("link",{name:"Apri scheda di Luca Demo"})).toHaveCount(0,{timeout:15000});
   log("Avviso, lettura persistente e ritorno al primo fisioterapista OK");
 } finally {
   await browser.close();

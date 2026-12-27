@@ -53,3 +53,23 @@
   .group { font-size:.76rem; }
   .card table { font-size:.76rem; }
 }
+.previews { border-top:1px solid var(--line); padding-top:20px; }
+.previews h2 { font-size:1.25rem; }
+.previews h3,.previews p { margin:0; }
+.previews h3 { font-size:1.08rem; }
+.previews > p { margin:6px 0 16px; }
+.charts { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:16px; }
+.charts article { grid-column:span 2; padding-bottom:16px; break-inside:avoid; }
+.charts article:nth-child(n+4) { grid-column:span 3; }
+.charts .badge { align-self:flex-start; background:#edf1ff; color:#304981; }
+.charts dl { margin-top:auto; font-size:.88rem; }
+.charts dl div { position:relative; margin-top:8px; }
+.charts dt { padding-right:3ch; }
+.charts dd { text-align:right; font-weight:700; position:absolute; inset:0; }
+.charts dl div::after,.charts dd span { display:block; height:8px; border-radius:3px; }
+.charts dl div::after { content:""; background:#edf1ff; margin-top:5px; }
+.charts dd span { position:absolute; bottom:0; background:var(--closed); }
+@media(max-width:1050px) {
+  .charts { grid-template-columns:repeat(auto-fit,minmax(min(100%,265px),1fr)); }
+  .charts article:nth-child(n) { grid-column:auto; }
+}

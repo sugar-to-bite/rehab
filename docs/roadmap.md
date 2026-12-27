@@ -16,7 +16,7 @@ L’obiettivo è consentire al fisioterapista di assegnare un programma verifica
 | [Sprint 6 · Account e accessi](sprints/sprint-6.md) | Chiuso tecnicamente · verificato in locale | Recuperare l’account e amministrare accessi e revoche senza perdere lo storico. |
 | [Sprint 7 · Posta e accesso da più dispositivi](sprints/sprint-7.md) | Chiuso tecnicamente · recupero e invito professionale verificati in Preview HTTPS | Ricevere inviti e completare conferma e recupero anche da telefono. |
 | [Sprint 8 · Fondamenta](sprints/sprint-8.md) | Chiusura tecnica locale · S8-01–11 verificati in locale | Demo locale ripristinabile con due cliniche e 30 pazienti. Permessi e isolamento verificati tra Aurora e Bosco. Nessun rilascio. |
-| [Sprint 9 · Demo commerciale](sprints/sprint-9.md) | In corso · S9-04 operativo in locale | [C · Sintesi](ux/s9-01/c.png) con dashboard admin. Percentuali da validare. [MVP con schema unico e accesso diretto](sprints/sprint-9.md#demo-online-per-i-test). |
+| [Sprint 9 · Demo commerciale](sprints/sprint-9.md) | In corso · S9-04 operativo e S9-05 verificati in locale, S9-06 in prova, [S9-07 e S9-08 verificati in locale](sprints/sprint-9.md#s9-08-in-locale) | [C · Sintesi](ux/s9-01/c.png) con dashboard admin. Percentuali da validare. [MVP con schema unico e accesso diretto](sprints/sprint-9.md#demo-online-per-i-test). |
 
 ## Nuova sequenza concordata
 
@@ -44,7 +44,7 @@ Gli undici interventi S8-01–S8-11 possono procedere indipendentemente dalle ri
 
 ## Prossime decisioni
 
-1. Proseguire con S9-05 dopo i [conteggi della dashboard](sprints/sprint-9.md#s9-04-in-locale) e confermare i due KPI di segreteria. Le verifiche manuali MAIL-01 e UX-14 restano nel backlog. Prima del pilot completare PIL-01, inclusa la configurazione della posta esterna e la verifica delle procedure di accesso dello [Sprint 6](sprints/sprint-6.md).
+1. Confermare i due KPI di segreteria [in prova in S9-06](sprints/sprint-9.md#s9-06-in-locale). Le verifiche manuali MAIL-01 e UX-14 restano nel backlog. Prima del pilot completare PIL-01, inclusa la configurazione della posta esterna e la verifica delle procedure di accesso dello [Sprint 6](sprints/sprint-6.md).
 2. Tenere nel [backlog](backlog.md) le verifiche manuali UX-10, UX-11 e CL-01 dello Sprint 4 e UX-12 e UX-13 dello Sprint 5 e UX-14 dello Sprint 6, senza bloccare la pianificazione.
 3. Proseguire KB-01 con il collaboratore. PRO-01 richiede fonti e revisione clinica del percorso di meniscectomia.
 4. Discutere LEG-01 con il legale senza preselezionare soluzioni per privacy e consensi. Prima di una sperimentazione con dati reali, riesaminare ruoli, revoche, riservatezza, conservazione dei dati e gestione degli account. Il completamento degli sprint tecnici non attesta l’idoneità all’uso clinico.

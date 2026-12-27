@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import Link from "@/app/area/feedback";
 import { Workspace } from "../../../plans/workspace";
 import { Assignments } from "../../assignments";
+import { RefreshAssignments } from "../../patient-navigation";
 import { clinicMode } from "@/lib/auth/clinic";
 import type { ComponentProps } from "react";
 export default async function Page({
@@ -51,9 +52,11 @@ export default async function Page({
   ]);
   return (
     <>
-      <Link href={"/area/" + studio}>← Pazienti</Link>
+      <Link href={"/area/" + studio + (clinicMode() ? "?vista=pazienti" : "")}>← Pazienti</Link>
+      {clinicMode() && <Link href={"/area/" + studio}>Attività</Link>}
       <h1>{data.full_name}</h1>
       <small>Scheda {data.id.slice(0, 8)}</small>
+      {clinicMode() && <RefreshAssignments/>}
       {clinicMode() && <Assignments studio={studio} card={card} />}
       <Workspace
         clinic={clinicMode()}

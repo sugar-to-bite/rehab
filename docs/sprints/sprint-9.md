@@ -10,7 +10,7 @@ Prima del consolidamento, verificati da Windows typecheck, build e accesso Supab
 
 26/12/2026 · Verifica pre-pubblicazione su Windows dopo integrazione di f6f3a989. Lint e typecheck superati. [Selettore profili](../../scripts/clinics/README.md) incluso solo nella demo locale. Istanza sulla porta 3119 spenta, accesso non riprovato in questa verifica. Nessun deploy verificato.
 
-**In corso · S9-01–03 e parte operativa di S9-04 integrati in locale. Percentuali in attesa di validazione. Demo riservata ai test.**
+**In corso · S9-01–03, parte operativa di S9-04 e anteprime S9-05 integrati in locale. Percentuali in attesa di validazione. Demo riservata ai test.**
 
 [Roadmap](../roadmap.md) · [Backlog](../backlog.md) · [Scenario](../visione-demo.md) · [Requisiti](../requirements.md) · [Regole UX](../ux/ui-ux-guidelines.md) · [Sprint 8](sprint-8.md#s8-11-in-locale)
 
@@ -20,7 +20,7 @@ Mostrare in 10–15 minuti come la clinica accoglie Alex, coordina due professio
 
 ## Interventi e criteri di accettazione
 
-Da implementare S9-05–12 e le percentuali di S9-04 dopo approvazione delle formule. L'ordine numerico è la sequenza proposta. Prima dei grafici definire i casi di prova di S9-11, poi completare il popolamento e la prova finale.
+S9-06 in prova locale con KPI da confermare. S9-07 e S9-08 verificati in locale. Da completare S9-09–12 e le percentuali di S9-04 dopo approvazione delle formule. L'ordine numerico è la sequenza proposta. Definiti i casi di prova di S9-11, restano da completare il popolamento e la prova finale.
 
 | ID | Priorità | Backlog | Risultato verificabile |
 |---|---|---|---|
@@ -47,7 +47,7 @@ Aprire in un browser il [confronto locale](../ux/s9-01/index.html). La barra sup
 | [B · Studio](../ux/s9-01/b.png) | Navigazione orizzontale, fondo caldo e titoli con grazie | Identità della clinica e leggibilità delle liste dense |
 | [C · Sintesi](../ux/s9-01/c.png) | Griglia compatta, gerarchia numerica e testate a contrasto | Rapidità di scansione e chiarezza della prossima azione su mobile |
 
-Scelta confermata **C · Sintesi** per tutte le aree. [Regole comuni](../ux/ui-ux-guidelines.md#struttura-visiva). Le tavole rimangono un riferimento visivo. I conteggi nelle home derivano dalle schede visibili al ruolo. Le schede aperte includono anche chi attende la valutazione e non indicano il numero di programmi attivi. Per la segreteria i conteggi sono provvisori in attesa di S9-06.
+Scelta confermata **C · Sintesi** per tutte le aree. [Regole comuni](../ux/ui-ux-guidelines.md#struttura-visiva). Le tavole rimangono un riferimento visivo. I conteggi nelle home derivano dalle schede visibili al ruolo. Le schede aperte includono anche chi attende la valutazione e non indicano il numero di programmi attivi. Per la segreteria vedi i due indicatori in prova in S9-06.
 
 ## S9-02 in locale
 
@@ -79,6 +79,40 @@ Dashboard amministratore con aggregati della sola clinica, senza note o dati ide
 - Sedute previste negli ultimi 28 giorni incluso oggi, con e senza feedback e completate per intero in base all'ultima risposta. Escluse le interruzioni del professionista. I numeri sono calcolati sui dati fittizi di S8-10. Nessuna percentuale finché mancano formule approvate, inclusi recuperi e assenze. RET-01 resta separato in S9-05.
 - Windows, Supabase locale, Chromium Playwright. [Prova browser](../../scripts/clinics/test-dashboard.mjs) su entrambe le sedi a 1440, 1024, 390 e 320 px con selezione del periodo, dettaglio da tastiera e consultazione in lettura. [Prova SQL](../../scripts/clinics/check-dashboard.sql) con rollback per totali, limite dei 28 giorni, bozza, seconda pubblicazione, feedback corretto, pausa, chiusura e isolamento. [Comandi](../../scripts/clinics/README.md#s9-04). Nessun dispositivo fisico o rilascio.
 
+## S9-05 in locale
+
+Cinque grafici statici separati dai conteggi admin. Definizioni e valori illustrativi identici nelle due cliniche, senza formule approvate o letture aggiuntive dal database.
+
+26/12/2026 · Windows, Next dev e Supabase locale rehab-demo. [Test dashboard](../../scripts/clinics/test-dashboard.mjs) superato in Chromium su Aurora e Bosco a 1440, 1024, 390 e 320 px. Verificati etichette, numero di valori, larghezza delle schede, intervalli e sola lettura. Dispositivi fisici e lettore di schermo da provare. Nessun rilascio.
+
+Casi proposti per S9-11, da popolare e riprovare dopo due ripristini in entrambe le cliniche
+
+- Alex continua lo stesso percorso da settembre a novembre con il primo fisioterapista. Verificare continuità senza ritorno né riattivazione.
+- Un secondo paziente conclude a settembre, torna in clinica a ottobre e viene riattivato dalla segreteria a novembre con il secondo fisioterapista. Verificare le date distinte, lo storico e i due protocolli.
+
+## S9-06 in locale
+
+La [migrazione](../../supabase/migrations/20261226233503_reception_metrics.sql) aggiunge solo due totali alla lista autorizzata della segreteria. Proposta da confermare per la demo
+
+- Pazienti con percorso attivo secondo S9-04. Scheda non archiviata e programma aperto con almeno una pubblicazione, anche se il calendario è terminato. Esclusi pause, chiusure e sole bozze.
+- Tra questi, percorsi con ultimo giorno di calendario da oggi a oggi + 6 inclusi (Roma). Si usa la durata in settimane dell’ultima versione pubblicata.
+
+26/12/2026 · Windows, Next dev e Supabase locale rehab-demo. Lint e TypeScript superati. [Chromium](../../scripts/clinics/test-reception-metrics.mjs) a 1440, 820, 390 e 320 px su Aurora (8 attivi, 8 in scadenza) e Bosco (7 e 7). [SQL con rollback](../../scripts/clinics/check-reception-metrics.sql) su ieri, oggi, +6, +7, pausa e accesso tra cliniche. Superati anche i dieci [test dei permessi UI e API](../../scripts/clinics/test-permissions.mjs). Flussi di gestione di S8 invariati, scritture da interfaccia non riprovate. Nessun rilascio.
+
+## S9-07 in locale
+
+La home del fisioterapista mostra prima le riassegnazioni da rivedere, poi le nuove assegnazioni. La conferma di lettura resta nella scheda. Seguono le schede aperte assegnate al professionista e prive di valutazione, senza duplicare gli avvisi. Le segnalazioni cliniche sono esempi separati senza associazione ai pazienti, in attesa di FU-01. Nessuna modifica al database.
+
+Anticipata la vista Pazienti separata per il fisioterapista. Chi ha anche il ruolo admin mantiene la directory della clinica con filtro per assegnazione. Filtri, persistenza al ritorno e revoca verificati in S9-08.
+
+Windows, Next dev e Supabase locale rehab-demo. Lint e TypeScript superati. [Navigazione](../../scripts/clinics/test-sintesi.mjs) su cinque profili Aurora e [attività](../../scripts/clinics/test-activities.mjs) in Chromium sui quattro fisioterapisti Aurora e Bosco a 1440, 820, 390 e 320 px. Test SQL su Aurora con ruolo authenticated e rollback per prima assegnazione, trasferimento, revoca e conferma di lettura. Riassegnazione completa riprovata in S9-08. Dispositivi fisici da provare. Nessun rilascio.
+
+## S9-08 in locale
+
+La tab Pazienti del fisioterapista cerca per nome, email e codice breve. Il filtro distingue schede aperte e archiviate. Per il doppio ruolo resta disponibile Assegnati a me. La navigazione interna conserva in memoria ricerca, filtri e ultima scheda aperta su Storico. Un ricaricamento completo azzera le preferenze. La ricerca non entra nell’URL.
+
+Windows, Next dev e Chromium. [Test pazienti](../../scripts/clinics/test-patients.mjs) su Aurora e Bosco con Supabase rehab-demo, larghezze 1440, 820, 390 e 320 px. Verificati ricerca, filtri, apertura da tastiera, identità, storico, ritorno da link e browser, nessun risultato e azzeramento. [Riassegnazione](../../scripts/clinics/test-reception.mjs) su rehab-clinics con account fittizi a sessioni aperte. Verificati revoca immediata lato database, scomparsa della scheda e della voce in elenco al focus simulato, risposta 404, lettura avviso e ripristino assegnazione. Le viste visibili si aggiornano anche ogni 30 secondi, intervallo non cronometrato. Nessuna migrazione o pubblicazione per S9-08.
+
 ## Decisioni aperte e limiti
 
 - Confermare i due KPI di segreteria proposti, pazienti con percorso attivo e percorsi in scadenza entro sette giorni. Definire inclusione di oggi, pause e scadenze mancanti.
@@ -99,7 +133,7 @@ Dashboard amministratore con aggregati della sola clinica, senza note o dati ide
 
 S9-01 · Integrazione locale nelle home della demo S8-10. [Test Sintesi](../../scripts/clinics/test-sintesi.mjs) su Windows con Chromium Playwright, Aurora e dati fittizi. Provati admin, segreteria, fisioterapista, paziente con piano e paziente in attesa a 1440, 820, 390 e 320 px. Controllati larghezza della pagina, altezza dei collegamenti di navigazione, attivazione da tastiera, passaggio fra sezioni e apertura delle istruzioni quando presenti. A 320 px l'indicatore di sviluppo intercettava Oggi. Disattivato sulle due istanze locali e ripetuta la prova. Superati anche i dieci casi [browser e API di S8-11](../../scripts/clinics/test-permissions.mjs) fra Aurora e Bosco.
 
-Il menu del personale collega le sezioni della home e le pagine esistenti. La tab separata dei pazienti resta in S9-08. La navigazione paziente utilizza il calendario e i feedback già disponibili. Per S9-09 e S9-10 restano la selezione delle sole sedute future, le viste definitive, profilo, contatti e indicatori validati. La verifica con dispositivi fisici e l'audit UX completo restano aperti.
+Il menu del personale collega le sezioni della home e le pagine esistenti. La tab Pazienti è separata per il fisioterapista. La navigazione paziente utilizza il calendario e i feedback già disponibili. Per S9-09 e S9-10 restano la selezione delle sole sedute future, le viste definitive, profilo, contatti e indicatori validati. La verifica con dispositivi fisici e l'audit UX completo restano aperti.
 
 S9-01 · Prototipo HTML autonomo su Windows, Chromium via Playwright. Tre direzioni per tre viste del personale, ciascuna con anteprima paziente, a 320, 390, 1024 e 1440 px. Cambio di vista e di stile eseguito in 36 combinazioni senza overflow orizzontale nei contenitori controllati. Ispezione visiva delle tre tavole admin a 1440 px. Restano da verificare accessibilità completa, dispositivi fisici e flussi integrati.
 

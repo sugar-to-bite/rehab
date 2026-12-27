@@ -38,7 +38,10 @@ try {
         await expect(page.locator('[id^="exercise-"]:target')).toBeVisible();
       }
     } else {
-      await expect(page.locator(":target")).toBeVisible();
+      if (role==="fisio1") {
+        await expect(link).toHaveAttribute("aria-current","page");
+        await expect(page.getByRole("heading",{name:"Pazienti assegnati"})).toBeVisible();
+      } else await expect(page.locator(":target")).toBeVisible();
       await expect(nav.getByText("Amministrazione")).toHaveCount(role==="admin"?1:0);
     }
     await page.close();

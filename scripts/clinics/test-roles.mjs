@@ -51,6 +51,7 @@ try {
   await review(dual,"");
   const therapist = await login("fisio");
   await expect(therapist.getByRole("link",{name:"Amministrazione"})).toHaveCount(0);
+  await therapist.getByRole("link",{name:"Pazienti",exact:true}).click();
   await expect(therapist.getByRole("link",{name:/Apri scheda di paziente/})).toHaveCount(1);
   expect((await therapist.goto(url("2"))).status()).toBe(404);
   for (const role of ["segreteria","paziente"]) {

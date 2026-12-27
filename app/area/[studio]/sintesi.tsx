@@ -29,7 +29,8 @@ function Exit() {
 
 const signature = <small className={s.signature}>Powered by <b>RE.HAB</b></small>;
 
-export function StaffHome({clinic,studio,admin,therapist,office,metrics,children}: {
+export function StaffHome({clinic,studio,admin,therapist,patientsView,office,metrics,children}: {
+  patientsView:boolean;
   clinic:ClinicIdentity; studio:string; admin:boolean; therapist:boolean; office:boolean;
   metrics:[string, number][]; children:React.ReactNode;
 }) {
@@ -38,9 +39,12 @@ export function StaffHome({clinic,studio,admin,therapist,office,metrics,children
     <div className={s.rail}>
       <ClinicBrand clinic={clinic}/>
       <nav aria-label="Area clinica">
-        <a href="#panoramica" className={s.overview}><Icon name="grid"/>Panoramica</a>
+        {therapist && !admin ? <>
+          <Link href={home} aria-current={!patientsView?"page":undefined} className={!patientsView?s.overview:undefined}><Icon name="grid"/>Attività</Link>
+          <Link href={home+"?vista=pazienti"} aria-current={patientsView?"page":undefined} className={patientsView?s.overview:undefined}><Icon name="people"/>Pazienti</Link>
+        </> : <a href="#panoramica" className={s.overview}><Icon name="grid"/>Panoramica</a>}
         {office && <a href="#anagrafiche"><Icon name="people"/>Anagrafiche</a>}
-        {(admin || therapist) && <a href="#pazienti"><Icon name="people"/>Pazienti</a>}
+        {admin && <a href="#pazienti"><Icon name="people"/>Pazienti</a>}
         {admin && <Link href={home+"/amministrazione"}><Icon name="team"/>Amministrazione</Link>}
         {therapist && <>
           <Link href={home+"/modelli"}><Icon name="calendar"/>Modelli personali</Link>
@@ -52,7 +56,7 @@ export function StaffHome({clinic,studio,admin,therapist,office,metrics,children
     </div>
     <div className={s.content} id="panoramica" tabIndex={-1}>
       <div><p className="eyebrow">{[admin && "Amministratore",therapist && "Fisioterapista",office && "Segreteria"].filter(Boolean).join(" · ")}</p>
-        <h1>{therapist && !admin ? "Attività" : office && !admin ? "Accoglienza" : "Panoramica"}</h1></div>
+        <h1>{patientsView ? "Pazienti" : therapist && !admin ? "Attività" : office && !admin ? "Accoglienza" : "Panoramica"}</h1></div>
       {metrics.length>0 && <dl className={s.stats}>{metrics.map(([label,value])=>
         <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>}
       {children}

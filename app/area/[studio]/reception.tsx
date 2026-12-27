@@ -11,6 +11,7 @@ type Patient = {
   active:boolean; expires:string|null; retry_at:string|null; archived:boolean;
 };
 export type ReceptionData = {
+  metrics:{active:number;ending:number};
   therapists:{id:string;email:string}[];
   cards:Patient[];
 };

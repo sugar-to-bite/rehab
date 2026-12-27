@@ -7,6 +7,7 @@ import {
 } from "./templates";
 import { Monitor, type Session } from "./sessions";
 import { useState } from "react";
+import { usePatientNavigation } from "../[studio]/patient-navigation";
 import { Modal, Library } from "./library";
 import { Editor } from "./editor";
 import { save } from "./actions";
@@ -55,7 +56,8 @@ export function Workspace({
     notes: string;
   }[];
 }) {
-  const [tab, select] = useState("Piano");
+  const {state,update} = usePatientNavigation();
+  const [tab, select] = useState(clinic && state.historyCard===patient.id ? "Storico" : "Piano");
   const current = plans.find((p) => p.state !== "closed"),
     latest = current?.versions[0],
     active = current?.versions.find((v) => v.published),
@@ -120,7 +122,10 @@ export function Workspace({
             key={t}
             className="button"
             aria-pressed={t === tab}
-            onClick={() => select(t)}
+            onClick={() => {
+              select(t);
+              if (clinic) update({historyCard:t==="Storico" ? patient.id : ""});
+            }}
           >
             {t}
           </button>

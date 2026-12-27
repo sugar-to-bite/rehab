@@ -62,6 +62,43 @@ function Trend({data}:{data:Overview}) {
   </article>;
 }
 
+const months = ["Settembre", "Ottobre", "Novembre"];
+const previews = [
+  {title:"Fidelizzazione", description:"Pazienti che proseguono il percorso iniziato il mese precedente.",
+    labels:months, values:[14,18,16]},
+  {title:"Ritorno", description:"Pazienti tornati in clinica dopo la fine di un percorso.",
+    labels:months, values:[5,8,7]},
+  {title:"Riattivazione", description:"Pazienti riattivati dalla segreteria per un nuovo percorso.",
+    labels:months, values:[4,5,6]},
+  {title:"Confronto tra fisioterapisti", description:"Pazienti riattivati per professionista assegnato.",
+    labels:["Fisioterapista A","Fisioterapista B"], values:[9,6]},
+  {title:"Confronto tra protocolli", description:"Pazienti riattivati per protocollo del nuovo percorso.",
+    labels:["Ginocchio","Spalla","Caviglia"], values:[7,5,3]},
+];
+
+function RetentionPreviews() {
+  return <section className={s.previews} aria-label="Anteprime sulla continuità dei percorsi">
+    <h2>Continuità dei percorsi</h2>
+    <p className={s.note}>Esempio illustrativo indipendente dai conteggi della clinica.</p>
+    <div className={s.charts}>
+      {previews.map(({title,description,labels,values}) =>
+        <article key={title} aria-label={title} className={s.card}>
+          <span className={s.badge}>Anteprima · dati fittizi</span>
+          <h3>{title}</h3>
+          <p className={s.note}>{description}</p>
+          <dl>
+            {labels.map((label,i)=><div key={label}>
+              <dt>{label}</dt>
+              <dd><span aria-hidden="true" style={{width:values[i]*5+"%"}}/>{values[i]}</dd>
+            </div>)}
+          </dl>
+          <small className={s.note}>Set–nov 2026 · Scala 0–20 pazienti</small>
+        </article>
+      )}
+    </div>
+  </section>;
+}
+
 export function Dashboard({data}:{data:Overview}) {
   const {scheduled,reported,complete}=data.sessions;
   const counts=[
@@ -97,5 +134,6 @@ export function Dashboard({data}:{data:Overview}) {
         </details>
       </article>
     </div>
+    <RetentionPreviews/>
   </div>;
 }
