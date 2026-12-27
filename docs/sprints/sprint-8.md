@@ -129,6 +129,8 @@ Chiusura tecnica con dati fittizi su Windows, Docker Desktop, Supabase locale, C
 
 ## Verifiche aperte e limiti
 
+Lavorazione separata autorizzata il 26 dicembre: [prototipo della valutazione meniscale](../ux/prototipo-valutazione-menisco.md), collegato a PRO-01. Integrato nella tab Valutazioni; usa bozze nella sessione del browser. Non realizza gli interventi S8-01–S8-11 né il motore clinico; nessuna modifica a database, servizi o regole cliniche.
+
 - La mappatura è persistente nel progetto dedicato. Prima di un rilascio restano posta esterna, protezioni antiabuso e trattamento dei vecchi account. L’operatore locale prepara gli account iniziali.
 
 - Dashboard definitive, co-branding, anteprime commerciali, motore clinico, seduta guidata, PWA e fatturazione restano fuori perimetro. Usare percorsi fittizi già conclusi per la riattivazione, senza anticipare FU-03.
@@ -169,6 +171,12 @@ Conservare gli ID originari per E2E-01. S8-C è aggiornato alla nuova matrice de
 | S8-D | PIL-01 · Dati | Per account, inviti, schede, piani, sedute e registri distinguere comportamento attuale, decisioni mancanti e responsabilità. Registrare i blocchi prima del pilot. |
 
 ### Test della fase 5
+
+PRO-01 · decisioni del 26 dicembre 2026 registrate nel [backlog](../backlog.md): sostituire free text decisionali con risposte chiuse e controlli fra risposte; mantenere forza quantitativa facoltativa nel primo piano APM. Requisiti pianificati per il motore, senza modifica del perimetro S8-01–S8-11 o approvazione di dosi/regole. Conversione dei campi e generazione non implementate da questa nota.
+
+Automazione aggiunta il 26 dicembre: [valutazione meniscale completa senza salvataggio](../testing/valutazione-meniscale-locale.md), sulla stessa scheda fittizia del piano, con pausa nel browser per il controllo dell'utente. Primo test automatico superato; non completa gli interventi dello sprint o la prova del motore clinico.
+
+Prima automazione locale del 26 dicembre: [compilazione del piano paziente con Playwright](../testing/piano-paziente-locale.md). Riutilizza il server già avviato e salva soltanto una bozza su una scheda fittizia dedicata nel flusso S3. Non è la prova completa S8-B o un ripristino S8-10; da adattare e ricollaudare dopo il prossimo aggiornamento della struttura dell'app.
 
 Prevedere audit npm, lint, TypeScript, build, test SQL, posta e accessi, Playwright con sessioni separate. Verificare invito riutilizzato, sessione aperta durante la revoca e doppio invio. Annotare ambiente, esiti e limiti per ciascun criterio.
 

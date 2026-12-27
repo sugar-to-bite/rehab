@@ -1,6 +1,7 @@
 .next/
 .next-demo/
 node_modules/
+.npm-cache/
 .env*.local
 *.log
 *.tsbuildinfo

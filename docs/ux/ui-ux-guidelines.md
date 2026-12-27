@@ -21,6 +21,7 @@ Applicare ai prossimi sviluppi i [requisiti per ruolo](../requirements.md). Le r
 - Guidare la seduta un esercizio alla volta. Mostrare il tempo anche visivamente, con comandi di pausa e ripresa. Dopo la dimissione distinguere chiaramente i consigli statici dalle sedute attive.
 - Per gli inviti paziente offrire solo l'email. Indicare quando un contatto apre un servizio esterno.
 - La creazione del piano parte dalla valutazione unica. Mostrare origine e versione della bozza generata, consentire correzioni e richiedere approvazione esplicita. Nessun avvio manuale da zero nel nuovo flusso.
+- Decisione di Fulvio del 26 dicembre 2026: i dati che alimentano logiche devono avere risposte chiuse; le misure conservano valori numerici strutturati, unità e metodo. Sostituire i free text decisionali e riservare le note narrative alla documentazione, senza effetti automatici. Prevedere sconosciuto/non rilevato/non applicabile quando pertinenti, dipendenze e controlli fra risposte; non inventare categorie o cut-off clinici. Conversione del prototipo ancora da implementare, tracciata in PRO-01.
 
 ## Stati dei contenuti clinici
 

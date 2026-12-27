@@ -17,6 +17,8 @@ export function Modal({
   isDirty,
   validate,
   reset,
+  draftOnly = false,
+  dialogClassName,
 }: {
   label: string;
   title: string;
@@ -30,6 +32,8 @@ export function Modal({
   isDirty?: () => boolean;
   validate?: (publish: boolean) => boolean;
   reset?: () => void;
+  draftOnly?: boolean;
+  dialogClassName?: string;
 }) {
   const [approved, approve] = useState(false);
   const contextId = useId();
@@ -65,7 +69,7 @@ export function Modal({
         {label}
       </button>
       <dialog
-        className={s.dialog}
+        className={[s.dialog, dialogClassName].filter(Boolean).join(" ")}
         aria-label={title}
         ref={ref}
         onCancel={(e) => {
@@ -76,6 +80,7 @@ export function Modal({
       >
         {open && (
           <form
+            noValidate={draftOnly}
             onSubmit={(e) => {
               e.preventDefault();
               if (busy) return;
@@ -165,7 +170,7 @@ export function Modal({
                   {destructive && accept==="Chiudi definitivamente" ? "Chiusura…" : destructive || accept === "Conferma" ? "Aggiornamento…" : "Salvataggio…"}
                 </span> : accept}
               </button>
-              {accept === "Salva bozza" && (
+              {accept === "Salva bozza" && !draftOnly && (
                 <button
                   value="publish"
                   aria-busy={busy && publishing}

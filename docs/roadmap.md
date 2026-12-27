@@ -20,6 +20,8 @@ L’obiettivo è consentire al fisioterapista di assegnare un programma verifica
 
 ## Nuova sequenza concordata
 
+26 dicembre 2026: su richiesta di Fulvio aggiunto il [prototipo locale della valutazione meniscale](ux/prototipo-valutazione-menisco.md), nella scheda paziente del fisioterapista → Valutazioni. È una prova di raccolta dati collegata a PRO-01, con sola bozza di sessione e senza generazione del programma. Non completa la fase del motore clinico e non modifica il perimetro dello Sprint 8.
+
 [Visione](product-vision.md) · [Requisiti](requirements.md) · [Punti aperti](open-questions.md)
 
 | Ordine | Risultato da verificare | Backlog |
@@ -43,6 +45,12 @@ L'ordine delle cinque fasi e il perimetro dello [Sprint 8](sprints/sprint-8.md) 
 Gli undici interventi S8-01–S8-11 possono procedere indipendentemente dalle risposte di Fu. Il perimetro esclude rilascio e dati reali.
 
 ## Prossime decisioni
+
+PRO-01 · 26 dicembre 2026: confermato l'obiettivo di risposte chiuse per tutti i campi che guidano logiche, con misure numeriche strutturate e controlli fra risposte. Forza quantitativa facoltativa per ora, senza blocco del primo piano dovuto alla sua sola assenza. [Criteri e limiti nel backlog](backlog.md); conversione e motore non implementati da questa registrazione. Regole/dosi restano da verificare.
+
+26 dicembre 2026: aggiunto lo [script della valutazione meniscale locale](testing/valutazione-meniscale-locale.md), con compilazione del caso fittizio e pausa prima del salvataggio. Verificata la compilazione di 61 campi; resta una prova dell'interfaccia, senza attivazione del motore clinico.
+
+26 dicembre 2026: predisposta una [compilazione Playwright del piano locale](testing/piano-paziente-locale.md) con scheda dedicata e dati fittizi, come primo strumento per E2E-01. Copre il piano manuale attuale; non completa il percorso dalla valutazione al programma e richiederà adattamento dopo le modifiche di Federico.
 
 1. Confermare i due KPI di segreteria [in prova in S9-06](sprints/sprint-9.md#s9-06-in-locale). Le verifiche manuali MAIL-01 e UX-14 restano nel backlog. Prima del pilot completare PIL-01, inclusa la configurazione della posta esterna e la verifica delle procedure di accesso dello [Sprint 6](sprints/sprint-6.md).
 2. Tenere nel [backlog](backlog.md) le verifiche manuali UX-10, UX-11 e CL-01 dello Sprint 4 e UX-12 e UX-13 dello Sprint 5 e UX-14 dello Sprint 6, senza bloccare la pianificazione.

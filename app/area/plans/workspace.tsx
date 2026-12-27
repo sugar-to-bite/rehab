@@ -11,6 +11,7 @@ import { usePatientNavigation } from "../[studio]/patient-navigation";
 import { Modal, Library } from "./library";
 import { Editor } from "./editor";
 import { save } from "./actions";
+import { MeniscusAssessment } from "../assessments/meniscus";
 import { Calendar, Program, type Exercise, type Plan } from "./program";
 import s from "./plans.module.css";
 const events: Record<string, string> = {
@@ -34,10 +35,16 @@ export function Workspace({
   records,
   catalog,
   assessments,
+  clinicianName = "Fisioterapista connesso",
+  userScope,
+  assessmentPreview = false,
 }: {
   readOnly?: boolean;
   clinic?: boolean;
   studio: string;
+  clinicianName?: string;
+  userScope: string;
+  assessmentPreview?: boolean;
   patient: {
     id: string;
     full_name: string;
@@ -57,7 +64,7 @@ export function Workspace({
   }[];
 }) {
   const {state,update} = usePatientNavigation();
-  const [tab, select] = useState(clinic && state.historyCard===patient.id ? "Storico" : "Piano");
+  const [tab, select] = useState(assessmentPreview ? "Valutazioni" : clinic && state.historyCard===patient.id ? "Storico" : "Piano");
   const current = plans.find((p) => p.state !== "closed"),
     latest = current?.versions[0],
     active = current?.versions.find((v) => v.published),
@@ -108,7 +115,7 @@ export function Workspace({
       {readOnly && !patient.archived && <p className="pill">Sola lettura · Amministratore</p>}
       {patient.archived && <p>Scheda archiviata · sola lettura</p>}
       <div className={s.row}>
-        {[
+        {(assessmentPreview ? ["Valutazioni"] : [
           "Anagrafica",
           "Valutazioni",
           "Piano",
@@ -117,7 +124,7 @@ export function Workspace({
           "Calendario",
           "Feedback",
           "Storico",
-        ].filter(t => !readOnly || (t !== "Esercizi" && t !== "Modelli")).map((t) => (
+        ]).filter(t => !readOnly || (t !== "Esercizi" && t !== "Modelli")).map((t) => (
           <button
             key={t}
             className="button"
@@ -142,10 +149,12 @@ export function Workspace({
       )}
       {tab === "Valutazioni" && (
         <>
+          {!readOnly && <MeniscusAssessment studio={studio} card={patient.id} patientName={patient.full_name} clinicianName={clinicianName} userScope={userScope} archived={patient.archived} />}
+          {!assessmentPreview && <>
+          <h2>Valutazioni e note cliniche</h2>
           <p>{clinic ? "Valutazioni e note consultabili dal fisioterapista assegnato e dagli amministratori della clinica." : "Valutazioni e note private, visibili solo a te."}</p>
           {!readOnly && !patient.archived && (
             <Modal
-              primary
               label="Nuova valutazione"
               title="Nuova valutazione"
               onSave={(data) =>
@@ -169,6 +178,7 @@ export function Workspace({
               <p>{a.notes}</p>
             </div>
           ))}
+          </>}
         </>
       )}
       {!readOnly && tab === "Esercizi" && <Library studio={studio} list={list} />}

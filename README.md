@@ -37,6 +37,8 @@ Apri `http://localhost:3000`.
 
 ## Verifiche
 
+Per la nuova scheda di prova: **Pazienti → scheda assegnata al fisioterapista → Valutazioni → Apri valutazione meniscale**. La [guida al prototipo](docs/ux/prototipo-valutazione-menisco.md) descrive anche l’anteprima locale con dati fittizi, senza database. Il vecchio prototipo `/demo` resta ritirato.
+
 Consulta la [documentazione UX](docs/ux/README.md) per le regole di interfaccia, il prompt di audit, i test di usabilità e i risultati.
 
 ```bash

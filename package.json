@@ -3,6 +3,12 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
+    "test:assessment:local": "playwright test --config playwright.intake.config.ts",
+    "demo:assessment:local": "playwright test --config playwright.intake.config.ts --headed",
+    "test:plan:local": "playwright test --config playwright.plan.config.ts",
+    "demo:plan:local": "playwright test --config playwright.plan.config.ts --headed --debug",
+    "test:assessment": "node --experimental-strip-types --test scripts/test-assessment.mjs",
+    "test:assessment:ui": "playwright test --config playwright.assessment.config.ts",
     "test:mail": "node scripts/test-mail.mjs",
     "test:access": "node scripts/test-access.mjs",
     "supabase:start": "supabase start",

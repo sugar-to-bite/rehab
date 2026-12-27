@@ -36,6 +36,12 @@ Fuori dalla prima versione restano video, esportazioni, prenotazioni, chat e ric
 
 ## Lavoro aperto preesistente
 
+E2E-01 · 26 dicembre 2026: [script locale per compilare una bozza del piano](testing/piano-paziente-locale.md), con paziente dedicato e dati fittizi. Primo scenario sul flusso S3 corrente; non chiude E2E-01 o S8-10. Stato del collaudo e limiti nella guida.
+
+PRO-01 / E2E-01 · stessa data: [script della valutazione meniscale](testing/valutazione-meniscale-locale.md), 61 campi del caso fittizio, controllo di completezza e pausa prima di salvare. Test automatico superato; nessuna generazione o approvazione clinica.
+
+PRO-01 · decisioni di Fulvio del 26 dicembre 2026: sostituire i campi free text che alimentano logiche con risposte chiuse; mantenere misure numeriche strutturate con unità/metodo, senza introdurre cut-off non verificati. Le note narrative non guidano automatismi. Definire dipendenze e controlli fra risposte, distinguendo sconosciuto/non rilevato/non applicabile. Per ora la forza quantitativa è facoltativa e la sua sola assenza non blocca il primo piano APM; nessuna forza normale o clearance dedotta dal vuoto. Criteri di accettazione: nessun ramo decisionale dipende da testo libero, combinazioni incoerenti richiedono riconciliazione, primo piano proponibile senza misura di forza quando le altre dipendenze sono risolte. **Pianificato, non implementato**; regole/dosi e altri requisiti clinici non approvati da queste decisioni.
+
 | ID | Priorità | Funzionalità e risultato atteso | Stato o dipendenza |
 |---|---|---|---|
 | DEV-01 | P1 | Aggiornare le dipendenze di sviluppo segnalate da npm audit e ripetere i controlli | [Sprint 7](sprints/sprint-7.md) · ultimo audit con 1 critica e 8 moderate, nessuna di produzione · da ripianificare entro E2E-01 |
@@ -45,7 +51,7 @@ Fuori dalla prima versione restano video, esportazioni, prenotazioni, chat e ric
 | UX-13 | P2 | Verificare con lettore di schermo selezione del modello, dosi, conferme e ritorno del focus | [Prova con lettore aperta](ux/test/modelli.md) |
 | CL-01 | P1 | Validare con il fisioterapista questionario, dosi parziali e indicatori (S4-B, S4-C) | [Revisione aperta](ux/test/sedute.md) prima del pilot |
 | KB-01 | P2 | Verificare un documento di prova e identificare fonti, lacune e punti da validare | In attesa del riscontro del collaboratore |
-| PRO-01 | P2 | Trasformare il protocollo di meniscectomia in una bozza modificabile e tracciabile | Proposto · dipende da KB-01 e revisione clinica |
+| PRO-01 | P2 | Trasformare il protocollo di meniscectomia in una bozza modificabile e tracciabile | Prototipo della raccolta dati nella tab Valutazioni, 26 dicembre: [perimetro e prove](ux/prototipo-valutazione-menisco.md). Generazione e regole cliniche non attivate; dipende da KB-01 e revisione clinica |
 | UX-14 | P2 | Verificare su telefono reale e con lettore di schermo le operazioni di accesso | [Scenari Sprint 6](ux/test/accessi.md) |
 | MAIL-01 | P1 | Configurare posta esterna, origine affidabile e ritorni su più dispositivi | [Sprint 7](sprints/sprint-7.md) · Database allineato e Auth verificato. Variabili configurate solo per Preview. Recupero e invito professionale verificati via HTTPS. Prove manuali aperte per invito paziente via email, conferma in Preview e passaggio PC–telefono. Lettore di schermo in UX-14 · [limiti attuali](accessi.md) |
 | PIL-01 | P1 | Verificare permessi, ciclo di vita dei dati e requisiti di riservatezza | Prerequisito per dati reali, parte tecnica in E2E-01, riesame LEG-01 |

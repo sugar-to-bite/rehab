@@ -29,7 +29,7 @@ export default async function Page({
       <Link href={"/area/" + studio}>← Pazienti</Link>
       <h1>{review.patient.full_name}</h1>
       <small>Scheda {review.patient.id.slice(0, 8)}</small>
-      <Workspace {...review} studio={studio} list={[]} catalog={null} readOnly clinic />
+      <Workspace {...review} studio={studio} list={[]} catalog={null} userScope={user.id} readOnly clinic />
     </>;
   }
   if (!data) notFound();
@@ -68,6 +68,8 @@ export default async function Page({
         plans={plans.data}
         catalog={catalog.error ? null : catalog.data}
         records={records.error ? null : records.data}
+        clinicianName={typeof user.user_metadata?.full_name === "string" ? user.user_metadata.full_name : "Fisioterapista connesso"}
+        userScope={user.id}
       />
     </>
   );
