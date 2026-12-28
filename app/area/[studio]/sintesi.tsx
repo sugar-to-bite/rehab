@@ -1,6 +1,7 @@
 import Link, { Submit } from "../feedback";
 import { logout } from "../actions";
-import { Calendar, date, Program, Today, type Version } from "../plans/program";
+import { date, Dose, Today, type Version } from "../plans/program";
+import { Progress, Journey, type Publication } from "./patient-journey";
 import { Sessions, type Session } from "../plans/sessions";
 import s from "./sintesi.module.css";
 import { ClinicBrand, clinicStyle, type ClinicIdentity } from "../clinic-brand";
@@ -69,38 +70,73 @@ const tabs=[
   ["progressi","Progressi","chart"],["percorso","Percorso","path"],
 ] as const;
 
-export function PatientHome({clinic,studio,user,today,view,plans,records}: {
+function Upcoming({version,today}:{version:Version;today:string}) {
+  const offset=(Date.parse(today)-Date.parse(version.starts))/86400000;
+  const days=[...new Set(version.items.flatMap(item=>item.days))]
+    .filter(day=>day>offset && day<version.weeks*7).sort((a,b)=>a-b);
+  if (!days.length) return <div><h2>Nessuna seduta futura</h2>
+    <p>Il calendario pubblicato non prevede altre sedute dopo oggi.</p></div>;
+  return <section className={s.upcoming} aria-label="Calendario delle prossime sedute">
+    {days.map((day,index)=>{
+      const items=version.items.filter(item=>item.days.includes(day));
+      return <details key={day} open={index===0}>
+        <summary>{date(version.starts,day)} · {items.length} {items.length===1?"esercizio":"esercizi"}</summary>
+        {items.map((item,i)=><div key={i}><span>{item.name}</span><Dose item={item}/></div>)}
+      </details>;
+    })}
+  </section>;
+}
+
+export function PatientHome({clinic,studio,user,today,view,plans,records,profile,journey}: {
+  journey:Publication[]|null;
+  profile:{name:string;email:string;archived:boolean}|null;
   clinic:ClinicIdentity; studio:string; user:string; today:string; view?:string;
-  plans:{data:{current:Version|null}[]|null;error:unknown};
+  plans:{data:{id:string;current:Version|null}[]|null;error:unknown};
   records:{data:Session[]|null;error:unknown};
 }) {
-  const [key,title]=tabs.find(([id])=>id===view) ?? tabs[0];
+  const [key,title]=view==="profilo" ? ["profilo","Profilo"] : tabs.find(([id])=>id===view) ?? tabs[0];
   const plan=plans.data?.[0];
-  const v=plan?.current;
-  const history=records.data ?? [];
+  const v=plan?.current?.published ? plan.current : null;
+  const history=key==="oggi" ? (records.data ?? []).filter(row=>row.day===today && row.plan===plan?.id) : records.data ?? [];
   const home="/area/"+studio;
   return <div className={s.patient} style={clinicStyle(clinic.slug)}>
     <div className={s.head}><ClinicBrand clinic={clinic}/>
-      <div className={s.account}><Link href={home+"/contatti"}>Contatti</Link><Exit/></div>
+      <div className={s.account}>
+        <Link href={home+"?vista=profilo"} aria-current={key==="profilo"?"page":undefined}>Profilo</Link>
+        <Link href={home+"/contatti"}>Contatti</Link><Exit/>
+      </div>
     </div>
-    <div><p className="eyebrow">{date(today)}</p><h1>{title}</h1></div>
-    {key==="progressi" ? <>
-      <p>Qui trovi le sedute recenti e i feedback inviati.</p>
-      {!records.error && !history.length && <p>Nessuna seduta recente.</p>}
-    </> : plans.error ? <p role="alert">Piani non disponibili. Ricarica la pagina.</p>
+    <div>{key==="oggi" && <p className="eyebrow">{date(today)}</p>}<h1>{title}</h1></div>
+    {!profile ? <p role="alert">Profilo non disponibile. Ricarica la pagina.</p>
+    : key==="profilo" ? <div>
+      <dl className={s.profile}>
+        <dt>Nome e cognome</dt><dd>{profile.name}</dd>
+        <dt>Email di accesso</dt><dd>{profile.email}</dd>
+        <dt>Clinica</dt><dd>{clinic.name}</dd>
+      </dl>
+      <p>Per correggere i tuoi dati, contatta la segreteria.</p>
+    </div>
+    : key==="progressi" ? <Progress publications={journey} archived={profile.archived}/>
+    : key==="percorso" ? <Journey publications={journey} archived={profile.archived}
+        current={v} paused={!!plan && !plan.current} failed={!!plans.error} today={today}/>
+    : profile.archived ? <div><h2>Percorso concluso</h2>
+      <p>Non ci sono sedute attive. Per iniziare un nuovo percorso, contatta la segreteria.</p>
+      <Link className="button" href={home+"/contatti"}>Contatta la clinica</Link></div>
+    : plans.error ? <p role="alert">Piani non disponibili. Ricarica la pagina.</p>
       : !plan ? <div><h2>Nessun piano pubblicato</h2><p>Il piano sarà disponibile dopo la pubblicazione da parte del fisioterapista.</p></div>
       : !v ? <div><h2>Piano sospeso</h2><p>Contatta la clinica per sapere quando riprendere.</p></div>
-      : key==="calendario" ? <Calendar version={v} today={today}/>
-      : key==="percorso" ? <Program version={v} today={today}/>
+      : key==="calendario" ? <Upcoming version={v} today={today}/>
       : <article className={s.day}>
         <div className={s.hero}>
           <div className={s.art} aria-hidden="true"/>
           <div><span className="pill green">Piano attivo · v{v.version}</span>
             <h2>{v.objective}</h2><p>{v.author}{v.published && " · Pubblicato il "+new Date(v.published).toLocaleDateString("it-IT",{timeZone:"Europe/Rome"})}</p></div>
         </div>
-        <Today version={v} today={today} programHref={home+"?vista=percorso"}/>
+        {history.some(row=>row.started && row.vid!==v.id)
+          ? <p>La seduta iniziata oggi segue una versione precedente. Consulta il feedback di oggi.</p>
+          : <Today version={v} today={today} programHref={home+"?vista=percorso"}/>}
       </article>}
-    {(key==="oggi" || key==="progressi") && (records.error
+    {profile && !profile.archived && ((key==="oggi" && v && !plans.error) || key==="progressi") && (records.error
       ? <p role="alert">Sedute non disponibili. Ricarica la pagina.</p>
       : <Sessions key={key} initial={history} user={user} studio={studio} today={today} todayOnly={key==="oggi"}/>)}
     {signature}

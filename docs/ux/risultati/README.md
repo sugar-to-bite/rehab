@@ -4,6 +4,8 @@ Per ogni audit crea una cartella `AAAA-MM-GG/` con `audit.md` ed eventuali immag
 
 ## Rapporti
 
+- [27 dicembre 2026 · Sprint 9 · Collaudo locale S9-12 su c603e795 con modifiche locali](2026-12-27/audit.md)
+
 - [22 dicembre 2026 · Sprint 7 · Codici e posta di prova](../../sprints/sprint-7.md#verifiche-locali)
 
 - [22 dicembre 2026 · Sprint 6 · Accessi e recupero password](../../sprints/sprint-6.md#verifiche-locali)

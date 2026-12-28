@@ -101,6 +101,19 @@ export default async function Studio({
         </form>
       </>
     );
+  const today = new Date().toLocaleDateString("sv-SE", {timeZone:"Europe/Rome"});
+  if (clinicMode() && membership.role==="patient") {
+    const view=(await searchParams).vista;
+    const [profile,plans,records,journey]=await Promise.all([
+      db.rpc("patient_profile",{studio}),
+      view==="profilo" || view==="progressi" ? {data:null,error:null} : db.rpc("read_plans",{studio,card:null}),
+      ["profilo","percorso","calendario"].includes(view ?? "")
+        ? {data:null,error:null} : db.rpc("sessions",{studio,card:null}),
+      view==="progressi" || view==="percorso" ? db.rpc("patient_journey",{studio}) : null,
+    ]);
+    return <PatientHome clinic={identity} studio={studio} today={today} profile={profile.data}
+      user={user.id} plans={plans} records={records} journey={journey?.data ?? null} view={view}/>;
+  }
   const [cards, result, plans] = await Promise.all([
     therapist
       ? db
@@ -129,13 +142,6 @@ export default async function Studio({
   const records = therapist
     ? null
     : await db.rpc("sessions", { studio, card: null });
-  const today = new Date().toLocaleDateString("sv-SE", {
-    timeZone: "Europe/Rome",
-  });
-  if (clinicMode() && membership.role==="patient" && plans && records) {
-    return <PatientHome clinic={identity} studio={studio} today={today}
-      user={user.id} plans={plans} records={records} view={(await searchParams).vista}/>;
-  }
   return (
     <>
       <p className="eyebrow">

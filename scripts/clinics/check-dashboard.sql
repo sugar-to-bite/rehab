@@ -18,9 +18,9 @@ end $$;
 set local role authenticated;
 do $$
 begin
-  if not (pg_temp.summary('aurora') @> '{"patients":15,"archived":2,"therapists":3,"active":8,"closed":2,"paused":0}'
-    and pg_temp.summary('bosco') @> '{"patients":15,"archived":3,"therapists":2,"active":7,"closed":3,"paused":0}')
-    then raise exception 'Unexpected S8-10 totals'; end if;
+  if not (pg_temp.summary('aurora') @> '{"patients":15,"archived":2,"therapists":3,"active":8,"closed":3,"paused":0}'
+    and pg_temp.summary('bosco') @> '{"patients":15,"archived":3,"therapists":2,"active":7,"closed":4,"paused":0}')
+    then raise exception 'Unexpected S9-11 totals'; end if;
 end $$;
 create temp table baseline as select pg_temp.summary('aurora') a,pg_temp.summary('bosco') b;
 reset role;
@@ -70,7 +70,7 @@ set local role authenticated;
 do $$
 declare x jsonb:=pg_temp.summary('aurora');
 begin
-  if not x @> '{"active":8,"paused":0,"closed":3}' or
+  if not x @> '{"active":8,"paused":0,"closed":4}' or
     (x#>>'{weeks,3,finished}')::int<>(select (a#>>'{weeks,3,finished}')::int+1 from baseline)
     then raise exception 'Closure'; end if;
 end $$;

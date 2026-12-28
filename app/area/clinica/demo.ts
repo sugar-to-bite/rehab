@@ -29,7 +29,8 @@ function entries(slug: string): Entry[] {
     const login = key.slice(slug.length + 1);
     const role = login === "admin" ? "Amministratore" : login === "segreteria" ? "Segreteria" :
       login.startsWith("fisio") ? "Fisioterapista" : "Paziente";
-    return { id: key, name: login[0].toUpperCase() + login.slice(1) + " Demo",
+    const name=login==="paziente1" ? "Alex Riva" : login==="paziente2" ? "Giulia Serra" : login[0].toUpperCase() + login.slice(1) + " Demo";
+    return { id: key, name,
       role, email: login + "@example.test", password: passwords[key] };
   });
 }

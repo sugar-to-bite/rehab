@@ -39,6 +39,8 @@ async function api(c,other,role) {
   expect(checked(await db.from("practice_memberships").select("practice_id"))).toEqual([{practice_id:c.id}]);
   for (const [name,args,allowed] of [
     ["clinic_dashboard",{},role==="admin"],
+    ["patient_profile",{},role==="paziente1"],
+    ["patient_journey",{},role==="paziente1"],
     ["access_console",{operation:"overview",body:{}},role==="admin"],
     ["clinic_review",{card:c.card},role==="admin"],
     ["reception",{operation:"list",body:{}},role==="segreteria"],
@@ -51,6 +53,12 @@ async function api(c,other,role) {
     if (allowed) {
       const data=checked(await rpc(name,args));
       if (name==="clinic_dashboard") expect(data.patients).toBe(c.cards.length);
+      else if (name==="patient_journey") {
+        expect(data).toHaveLength(2);
+        expect(data[0].published).toBeTruthy();
+        expect(data[0].id).toBe(checked(await rpc("read_plans",{card:null}))[0].current.id);
+      }
+      else if (name==="patient_profile") expect(data).toEqual({name:expect.any(String),email:"paziente1@example.test",archived:false});
       else if (name==="clinic_review") expect(data.patient.id).toBe(c.card);
       else if (name==="access_console") expect(data.members.every(m=>m.role!=="patient")).toBe(true);
       else if (name==="reception") expect(data.cards.map(r=>r.id).sort()).toEqual(c.cards.map(r=>r.id).sort());
@@ -81,7 +89,7 @@ async function ui(browser,c,other,role) {
   await access(home+"/amministrazione",role==="admin");
   await access(home+"/pazienti/"+c.card,role==="admin" || role==="fisio1");
   if (role==="admin") await expect(page.getByText("Sola lettura · Amministratore")).toBeVisible();
-  if (role==="fisio1") await expect(page.getByText("Paziente1 Demo "+(c.slug==="aurora"?"Aurora":"Bosco"),{exact:true}).first()).toBeVisible();
+  if (role==="fisio1") await expect(page.getByRole("heading",{name:"Alex Riva",exact:true})).toBeVisible();
   for (const url of [foreign,foreign+"/amministrazione",foreign+"/pazienti/"+other.card,home+"/pazienti/"+other.card])
     await access(url,false);
   await access(home,true);

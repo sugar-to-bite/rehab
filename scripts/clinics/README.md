@@ -71,7 +71,44 @@ Nel riquadro **Profili demo** scegli un utente e premi **Accedi**. Usa i link es
 | Aurora | admin, segreteria, fisio1–3 | paziente1–8 | paziente9–10 | paziente11–15 |
 | Bosco | admin, segreteria, fisio1–2 | paziente1–7 | paziente8–10 | paziente11–15 |
 
-Per la verifica automatica, con app avviata, eseguire in un secondo terminale `. ./scripts/clinics/setup.ps1 -Demo` e poi `node scripts/clinics/test-demo.mjs`. La prova ripristina la demo due volte. Usare solo dati fittizi. Le date dei piani attivi seguono il giorno del ripristino in Italia.
+### S9-11 · Storico dimostrativo
+
+Per una verifica senza modifiche alla demo eseguire `node scripts/clinics/test-history.mjs` dalla radice. Il test esegue tutte le migrazioni e due ripristini con lo stesso [popolamento](demo-seed.mjs) in PGlite, con Auth simulata. Confronta gli account per clinica ed email, le assegnazioni, le pubblicazioni, le risposte e gli indicatori. Gli UUID tecnici cambiano a ogni ripristino.
+
+Su entrambe le cliniche scegliere i seguenti profili locali. Le date seguono il mese del ripristino in Italia.
+
+| Profilo | Account | Cosa mostrare |
+|---|---|---|
+| Alex Riva | paziente1 | Fisio1, un percorso per il ginocchio e due pubblicazioni. Seduta il giorno del ripristino e appuntamenti successivi. |
+| Giulia Serra | paziente2 | Primo percorso concluso con Fisio1, rientro il mese successivo e riattivazione con Fisio2 il mese dopo. Nuovo percorso per la spalla. |
+| In attesa | paziente15 | Accesso senza piano pubblicato. |
+| Dimesso | paziente10 | Storico in sola lettura. |
+
+Il rientro è un evento sintetico dello storico di segreteria. Le anteprime commerciali restano statiche. I programmi conclusi includono quello precedente di Giulia, quindi sono tre in Aurora e quattro in Bosco.
+
+Per la verifica integrale con Auth reale locale, ad app avviata, eseguire in un secondo terminale `. ./scripts/clinics/setup.ps1 -Demo` e poi `node scripts/clinics/test-demo.mjs` solo se si desidera azzerare la demo. La prova ripristina due volte il database e cancella i messaggi Mailpit della demo.
+
+### S9-12 · Prova della demo
+
+Usare l’app locale su `127.0.0.1:3119` con i profili iniziali di S9-11, senza azzerare il database. Verificare che Alex sia assegnato a fisio1, Giulia a fisio2 con avviso di revisione da leggere e paziente10 ancora archiviato. Se i profili sono stati modificati, confrontare i dati prima di interpretare un errore come regressione.
+
+Da PowerShell sulla radice di main
+
+```powershell
+node scripts/clinics/test-tour-access.mjs
+node scripts/clinics/test-tour.mjs
+node scripts/clinics/test-tour.mjs --bosco
+```
+
+Il primo test controlla attesa, errore e HTML dell’invito senza inviarlo. Il secondo esegue le sette tappe con Aurora, il terzo con Bosco. Aggiungere `--guide --headed` per provare la presentazione con browser visibile, note nel terminale e 10 minuti e 30 secondi complessivi riservati alla spiegazione. Senza `--guide` si misurano le sole operazioni automatiche. Usare `--shots` per salvare le schermate locali con dati fittizi in `.s8-demo`. Si possono ripetere singole tappe, ad esempio `node scripts/clinics/test-tour.mjs 4 7`.
+
+La prova browser apre i moduli e annulla prima del salvataggio. Per verificare anche gli effetti delle scritture, ripetere la matrice S8-11 indicata sopra e poi eseguire le prove seguenti sul solo container locale. Servono le sessioni create dai test dei permessi.
+
+```powershell
+Get-Content scripts/clinics/check-invites.sql,scripts/clinics/check-tour.sql | docker exec -i supabase_db_rehab-demo psql -X -U postgres -v ON_ERROR_STOP=1
+```
+
+Le transazioni verificano creazione, invito, riassegnazione di Alex, revoca, lettura dell’avviso e riattivazione di paziente10, poi annullano le modifiche. Non parte alcuna email.
 
 # S8-01 e S8-02 in locale
 

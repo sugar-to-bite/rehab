@@ -41,7 +41,7 @@ try {
     await expect(page.getByText("Scheda "+code,{exact:true})).toBeVisible();
     const history=page.getByRole("button",{name:"Storico",exact:true});
     await history.click();
-    await expect(page.locator("summary").filter({hasText:"Percorso dimostrativo"}).first()).toBeVisible();
+    await expect(page.locator("summary").filter({hasText:"Ginocchio · continuità del movimento"}).first()).toBeVisible();
     await page.getByRole("link",{name:"← Pazienti"}).click();
     await expect(search).toHaveValue(code);
     await expect(status).toHaveValue("open");

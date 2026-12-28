@@ -20,7 +20,19 @@
 .patient { width:min(100%,680px); margin:auto; padding:20px 20px 0; min-height:100svh; grid-template-rows:auto auto 1fr; background:white; align-items:start; }
 .head { justify-content:space-between; flex-wrap:wrap; }
 .account,.account a { display:flex; align-items:center; gap:14px; }
-.account { margin-left:auto; }
+.account { margin-left:auto; flex-wrap:wrap; gap:10px; }
+.account a { min-height:44px; }
+.account a[aria-current] { color:var(--ink); text-decoration-thickness:3px; }
+.profile,.upcoming details { border:1px solid var(--line); border-radius:6px; padding:16px; }
+.profile { margin:0 0 16px; }
+.profile dt { color:var(--muted); font-size:.875rem; }
+.profile dd { margin:4px 0 16px; font-weight:650; overflow-wrap:anywhere; }
+.profile dd:last-child { margin-bottom:0; }
+.patient .upcoming { display:grid; gap:12px; }
+.upcoming details { padding:0 14px; }
+.upcoming summary { cursor:pointer; padding:14px 0; min-height:44px; color:var(--teal-dark); font-weight:650; }
+.upcoming details div { display:grid; gap:4px; padding:12px 0; border-top:1px solid var(--line); overflow-wrap:anywhere; }
+.upcoming strong { font-size:.875rem; }
 .account a { color:var(--teal); font-weight:650; text-decoration:underline; }
 .patient h2 { font-size:1.28rem; margin:0 0 8px; }
 .patient > section { padding:0; gap:8px; }

@@ -5,7 +5,7 @@ import process from "node:process";
 const passwords=JSON.parse(readFileSync(".s8-demo/credentials.json","utf8"));
 const browser=await chromium.launch();
 try {
-  for (const [slug,expected] of [["aurora",["15","3","8","2"]],["bosco",["15","2","7","3"]]]) {
+  for (const [slug,expected] of [["aurora",["15","3","8","3"]],["bosco",["15","2","7","4"]]]) {
     const page=await browser.newPage();
     await page.goto("http://127.0.0.1:3119/area/clinica/"+slug);
     await page.locator("[name=email]").fill("admin@example.test");
@@ -34,7 +34,7 @@ try {
       }
       await chart.locator("summary").click();
     }
-    await page.getByRole("link",{name:/Apri scheda di Paziente1 Demo/}).first().click();
+    await page.getByRole("link",{name:/Apri scheda di Alex Riva/}).click();
     await expect(page.getByText("Sola lettura · Amministratore")).toBeVisible({timeout:15000});
     await expect(page.getByRole("button",{name:"Modifica",exact:true})).toHaveCount(0);
     await page.close();

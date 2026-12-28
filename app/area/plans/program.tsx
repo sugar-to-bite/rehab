@@ -142,7 +142,7 @@ export function Calendar({ version: v, today }: { version: Draft; today?: string
     </div>
   );
 }
-export function Program({ version: v, today }: { version: Version; today?: string }) {
+export function Program({ version: v, today, showCalendar=true }: { version: Version; today?: string; showCalendar?:boolean }) {
   return (
     <div className={s.stack}>
       <div>
@@ -173,7 +173,7 @@ export function Program({ version: v, today }: { version: Version; today?: strin
           <p>{e.notes}</p>
         </div>
       ))}
-      <Calendar version={v} today={today} />
+      {showCalendar && <Calendar version={v} today={today} />}
     </div>
   );
 }

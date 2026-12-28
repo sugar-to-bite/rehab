@@ -31,7 +31,7 @@ try {
         await nav.getByRole("link",{name:title,exact:true}).click();
         await expect(page.locator("h1")).toHaveText(title);
       }
-      await expect(page.locator("main")).toContainText(role==="paziente1"?"Percorso dimostrativo":"Nessun piano pubblicato");
+      await expect(page.locator("main")).toContainText(role==="paziente1"?"Ginocchio · continuità del movimento":"Nessun piano pubblicato");
       const instruction=page.getByRole("link",{name:/Istruzioni per/}).first();
       if (await instruction.count()) {
         await instruction.click();

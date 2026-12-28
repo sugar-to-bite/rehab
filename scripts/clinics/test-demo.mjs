@@ -36,7 +36,7 @@ const browser=await chromium.launch();
 try {
   for (const [slug,login,content] of [
     ["aurora","segreteria","Anagrafiche pazienti"],["bosco","segreteria","Anagrafiche pazienti"],
-    ["aurora","paziente1","Percorso dimostrativo"],["bosco","paziente15","Nessun piano pubblicato"],
+    ["aurora","paziente1","Ginocchio · continuità del movimento"],["bosco","paziente15","Nessun piano pubblicato"],
   ]) {
     const page=await browser.newPage({viewport:{width:390,height:840}});
     await page.goto(origin+"/area/clinica/"+slug);

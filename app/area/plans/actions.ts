@@ -84,6 +84,7 @@ export async function sessionAction(
     expected,
     answers,
   });
+  if (!error && answers) revalidatePath("/area/" + studio);
   return error
     ? {
         error:
